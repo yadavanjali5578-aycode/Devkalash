@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+dist/
+*/dist/
+build/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+*.local
+*secret*
+*secrets*
+*credentials*
+*.pem
+*.key
+.supabase/
+supabase/.temp/
+supabase/.branches/
+
+# Local SQLite database runtime files & logs
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
