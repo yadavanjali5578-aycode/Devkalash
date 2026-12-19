@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import { CheckCircle2, Printer, ArrowRight, PackageCheck } from 'lucide-react';
-import { apiFetch, formatINR } from '../lib/api';
+import { apiFetch, formatINR, resolveImageUrl } from '../lib/api';
 import { Order } from '../types';
 
 export const OrderConfirmationPage: React.FC = () => {
@@ -90,7 +90,7 @@ export const OrderConfirmationPage: React.FC = () => {
                 <div key={item.id} className="flex items-center justify-between gap-4 p-3.5 text-xs bg-[#FDF8F0]/40">
                   <div className="flex items-center gap-3 min-w-0">
                     <img
-                      src={item.product_image}
+                      src={resolveImageUrl(item.product_image)}
                       alt={item.product_title}
                       className="w-12 h-12 rounded-lg object-cover bg-[#F7EFE3] shrink-0"
                     />

@@ -1,5 +1,24 @@
 const TOKEN_KEY = 'dk_token';
 
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+
+export function resolveApiUrl(path: string): string {
+  if (!API_BASE_URL || /^https?:\/\//i.test(path)) {
+    return path;
+  }
+  return `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function resolveImageUrl(src: string): string {
+  if (!src || /^https?:\/\//i.test(src) || src.startsWith('data:') || !API_BASE_URL) {
+    return src;
+  }
+  if (src.startsWith('/images/')) {
+    return `${API_BASE_URL}${src}`;
+  }
+  return src;
+}
+
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
 }
@@ -23,7 +42,7 @@ export async function apiFetch<T>(url: string, options: RequestInit = {}): Promi
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  const res = await fetch(url, {
+  const res = await fetch(resolveApiUrl(url), {
     ...options,
     headers,
     credentials: 'include',

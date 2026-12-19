@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { X, Plus, Minus, Trash2, Truck, Tag, ArrowRight, ShoppingBag } from 'lucide-react';
 import { useStore, FREE_SHIPPING_THRESHOLD } from '../context/StoreContext';
-import { formatINR } from '../lib/api';
+import { formatINR, resolveImageUrl } from '../lib/api';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -121,7 +121,7 @@ export const CartDrawer: React.FC = () => {
                   onClick={() => setCartDrawerOpen(false)}
                   className="w-20 h-20 rounded-lg overflow-hidden bg-white border border-[#C89B3C]/20 p-1 flex items-center justify-center shrink-0"
                 >
-                  <img src={item.image} alt={item.title} className="w-full h-full object-contain" />
+                  <img src={resolveImageUrl(item.image)} alt={item.title} className="w-full h-full object-contain" />
                 </Link>
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between gap-2">

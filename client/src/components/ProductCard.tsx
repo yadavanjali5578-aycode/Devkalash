@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Star } from 'lucide-react';
 import { Product } from '../types';
-import { formatINR } from '../lib/api';
+import { formatINR, resolveImageUrl } from '../lib/api';
 import { useStore } from '../context/StoreContext';
 
 interface ProductCardProps {
@@ -37,7 +37,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         className="relative aspect-square overflow-hidden bg-white p-4 border-b border-[#C89B3C]/15 flex items-center justify-center"
       >
         <img
-          src={product.images[0]}
+          src={resolveImageUrl(product.images[0])}
           alt={product.title}
           loading="lazy"
           className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"

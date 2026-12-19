@@ -11,7 +11,7 @@ import {
   Star,
   Check,
 } from 'lucide-react';
-import { apiFetch, formatINR } from '../lib/api';
+import { apiFetch, formatINR, resolveImageUrl } from '../lib/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { ProductGridSkeleton } from '../components/Skeletons';
@@ -113,7 +113,7 @@ export const HomePage: React.FC = () => {
         {HERO_SLIDES.map((item, idx) => (
           <img
             key={item.title}
-            src={item.image}
+            src={resolveImageUrl(item.image)}
             alt={item.title}
             className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ${
               idx === slide ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
@@ -248,7 +248,7 @@ export const HomePage: React.FC = () => {
             >
               <div className="aspect-[4/3] overflow-hidden bg-[#F7EFE3]">
                 <img
-                  src={cat.image_url}
+                  src={resolveImageUrl(cat.image_url)}
                   alt={cat.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -309,7 +309,7 @@ export const HomePage: React.FC = () => {
                 >
                   <div className="relative aspect-square overflow-hidden bg-white p-3 border-b border-[#C89B3C]/15 flex items-center justify-center">
                     <img
-                      src={kit.images[0]}
+                      src={resolveImageUrl(kit.images[0])}
                       alt={kit.title}
                       className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />

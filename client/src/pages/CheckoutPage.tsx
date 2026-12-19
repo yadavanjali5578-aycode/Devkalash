@@ -13,7 +13,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useStore } from '../context/StoreContext';
 import { useToast } from '../context/ToastContext';
-import { apiFetch, formatINR } from '../lib/api';
+import { apiFetch, formatINR, resolveImageUrl } from '../lib/api';
 import { Address, Order } from '../types';
 
 export const CheckoutPage: React.FC = () => {
@@ -473,7 +473,7 @@ export const CheckoutPage: React.FC = () => {
             <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
               {cart.map((item) => (
                 <div key={item.id} className="flex items-center gap-3 text-xs">
-                  <img src={item.image} alt={item.title} className="w-12 h-12 rounded-lg object-cover bg-[#F7EFE3]" />
+                  <img src={resolveImageUrl(item.image)} alt={item.title} className="w-12 h-12 rounded-lg object-cover bg-[#F7EFE3]" />
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-[#2A1810] truncate">{item.title}</p>
                     <p className="text-[#6E5A4F]">
