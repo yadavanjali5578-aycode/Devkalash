@@ -5,6 +5,14 @@ import { AuthRequest, requireAuth, signToken } from '../middleware/auth.js';
 
 const router = Router();
 
+const isProd = process.env.NODE_ENV === 'production';
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: (isProd ? 'none' : 'lax') as 'none' | 'lax',
+  secure: isProd,
+  maxAge: 7 * 86400 * 1000,
+};
+
 router.post('/signup', (req, res: Response) => {
   const { name, email, password, phone } = req.body as {
     name?: string;
@@ -39,7 +47,7 @@ router.post('/signup', (req, res: Response) => {
   };
 
   const token = signToken(user);
-  res.cookie('dk_token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 86400 * 1000 });
+  res.cookie('dk_token', token, cookieOptions);
   res.status(201).json({ user, token });
 });
 
@@ -70,12 +78,16 @@ router.post('/login', (req, res: Response) => {
   };
 
   const token = signToken(user);
-  res.cookie('dk_token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 86400 * 1000 });
+  res.cookie('dk_token', token, cookieOptions);
   res.json({ user, token });
 });
 
 router.post('/logout', (_req, res: Response) => {
-  res.clearCookie('dk_token');
+  res.clearCookie('dk_token', {
+    httpOnly: true,
+    sameSite: cookieOptions.sameSite,
+    secure: cookieOptions.secure,
+  });
   res.json({ ok: true });
 });
 
