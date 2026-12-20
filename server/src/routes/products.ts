@@ -7,8 +7,10 @@ const router = Router();
 export interface DbProductRow {
   id: number;
   slug: string;
+  sku: string;
   title: string;
   category_id: number;
+  category_code: string;
   category_name: string;
   category_slug: string;
   short_description: string;
@@ -16,6 +18,7 @@ export interface DbProductRow {
   material: string;
   dimensions: string;
   weight: string;
+  unit: string;
   origin: string;
   usage_tip: string;
   whats_inside_json: string;
@@ -35,11 +38,15 @@ export interface DbProductRow {
 
 export function serializeProduct(row: DbProductRow) {
   const discountPercent = row.mrp > row.price ? Math.round(((row.mrp - row.price) / row.mrp) * 100) : 0;
+  const images = JSON.parse(row.images_json || '[]') as string[];
   return {
     id: row.id,
     slug: row.slug,
+    sku: row.sku || `DK-${String(row.id).padStart(3, '0')}`,
     title: row.title,
+    name: row.title,
     categoryId: row.category_id,
+    categoryCode: row.category_code || '',
     categoryName: row.category_name,
     categorySlug: row.category_slug,
     shortDescription: row.short_description,
@@ -47,18 +54,23 @@ export function serializeProduct(row: DbProductRow) {
     material: row.material,
     dimensions: row.dimensions,
     weight: row.weight,
+    unit: row.unit || row.weight || '1 Piece',
     origin: row.origin,
     usageTip: row.usage_tip,
     whatsInside: JSON.parse(row.whats_inside_json || '[]') as string[],
     mrp: row.mrp,
     price: row.price,
+    priceInr: row.price,
     discountPercent,
+    discountPct: discountPercent,
     stock: row.stock,
+    inStock: row.stock > 0,
     rating: Number(row.rating.toFixed(1)),
     reviewCount: row.review_count,
     tags: JSON.parse(row.tags_json || '[]') as string[],
-    variants: JSON.parse(row.variants_json || '[]') as Array<{ label: string; price: number; mrp: number }>,
-    images: JSON.parse(row.images_json || '[]') as string[],
+    variants: JSON.parse(row.variants_json || '[]') as Array<{ label: string; price: number; mrp: number; image?: string }>,
+    images,
+    image: images[0] || '/images/devkalash/sacred-placeholder.jpg',
     isFeatured: Boolean(row.is_featured),
     isBestseller: Boolean(row.is_bestseller),
     isNewArrival: Boolean(row.is_new_arrival),
@@ -100,14 +112,14 @@ router.get('/products', (req: Request, res: Response) => {
   if (q && q.trim()) {
     const term = `%${q.trim().toLowerCase()}%`;
     where.push(
-      `(LOWER(p.title) LIKE ? OR LOWER(p.short_description) LIKE ? OR LOWER(p.material) LIKE ? OR LOWER(c.name) LIKE ? OR LOWER(p.tags_json) LIKE ?)`
+      `(LOWER(p.title) LIKE ? OR LOWER(p.sku) LIKE ? OR LOWER(p.short_description) LIKE ? OR LOWER(p.material) LIKE ? OR LOWER(c.name) LIKE ? OR LOWER(p.tags_json) LIKE ?)`
     );
-    params.push(term, term, term, term, term);
+    params.push(term, term, term, term, term, term);
   }
 
   if (category && category !== 'all') {
-    where.push('c.slug = ?');
-    params.push(category);
+    where.push('(c.slug = ? OR c.code = ?)');
+    params.push(category, category);
   }
 
   if (material && material !== 'all') {
@@ -174,7 +186,7 @@ router.get('/products', (req: Request, res: Response) => {
   const total = totalRow.cnt;
 
   const pageNum = Math.max(1, Number(page || 1));
-  const limitNum = limit && Number(limit) > 0 ? Math.min(Number(limit), 500) : 0;
+  const limitNum = limit && Number(limit) > 0 ? Math.min(Number(limit), 1000) : 0;
   const offsetNum = limitNum > 0 ? (pageNum - 1) * limitNum : 0;
   const limitClause = limitNum > 0 ? `LIMIT ${limitNum} OFFSET ${offsetNum}` : '';
 

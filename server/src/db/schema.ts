@@ -31,6 +31,7 @@ export function initSchema(): void {
 
     CREATE TABLE IF NOT EXISTS categories (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
+      code TEXT NOT NULL DEFAULT '',
       slug TEXT NOT NULL UNIQUE,
       name TEXT NOT NULL,
       tagline TEXT NOT NULL DEFAULT '',
@@ -43,13 +44,16 @@ export function initSchema(): void {
     CREATE TABLE IF NOT EXISTS products (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT NOT NULL UNIQUE,
+      sku TEXT NOT NULL DEFAULT '',
       title TEXT NOT NULL,
       category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+      category_code TEXT NOT NULL DEFAULT '',
       short_description TEXT NOT NULL,
       description TEXT NOT NULL,
       material TEXT NOT NULL,
       dimensions TEXT NOT NULL DEFAULT '',
       weight TEXT NOT NULL DEFAULT '',
+      unit TEXT NOT NULL DEFAULT '1 Piece',
       origin TEXT NOT NULL DEFAULT 'Varanasi, India',
       usage_tip TEXT NOT NULL DEFAULT '',
       whats_inside_json TEXT NOT NULL DEFAULT '[]',
@@ -160,4 +164,20 @@ export function initSchema(): void {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
+
+  const catCols = (db.prepare('PRAGMA table_info(categories)').all() as Array<{ name: string }>).map((c) => c.name);
+  if (!catCols.includes('code')) {
+    db.exec("ALTER TABLE categories ADD COLUMN code TEXT NOT NULL DEFAULT ''");
+  }
+
+  const prodCols = (db.prepare('PRAGMA table_info(products)').all() as Array<{ name: string }>).map((c) => c.name);
+  if (!prodCols.includes('sku')) {
+    db.exec("ALTER TABLE products ADD COLUMN sku TEXT NOT NULL DEFAULT ''");
+  }
+  if (!prodCols.includes('category_code')) {
+    db.exec("ALTER TABLE products ADD COLUMN category_code TEXT NOT NULL DEFAULT ''");
+  }
+  if (!prodCols.includes('unit')) {
+    db.exec("ALTER TABLE products ADD COLUMN unit TEXT NOT NULL DEFAULT '1 Piece'");
+  }
 }

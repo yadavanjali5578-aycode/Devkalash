@@ -15,7 +15,7 @@ import adminRoutes from './routes/admin.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Auto-initialize schema & seed 51 products + demo accounts on first boot
+// Auto-initialize schema & seed 700 products across 33 categories on first boot
 seedDatabase(false);
 
 const app = express();
@@ -57,7 +57,11 @@ app.use(express.json({ limit: '5mb' }));
 app.use(cookieParser());
 
 const publicImagesDir = path.resolve(__dirname, '../public/images');
+const rootPublicImagesDir = path.resolve(__dirname, '../../public/images');
 app.use('/images', express.static(publicImagesDir, { maxAge: '5m' }));
+if (fs.existsSync(rootPublicImagesDir)) {
+  app.use('/images', express.static(rootPublicImagesDir, { maxAge: '5m' }));
+}
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', brand: 'DevKalash', timestamp: new Date().toISOString() });

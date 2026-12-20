@@ -14,34 +14,34 @@ import {
 import { apiFetch, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
-import { ProductGridSkeleton } from '../components/Skeletons';
+import { CategoryGridSkeleton, ProductGridSkeleton } from '../components/Skeletons';
 
 const HERO_SLIDES = [
   {
     eyebrow: 'SACRED HERITAGE & HOME MANDIRS',
     title: 'Craft Your Home Sanctum with Timeless Devotion',
     subtitle:
-      'Temple-grade pure brass murtis, Moradabad engraved thalis, and lab-tested daily pooja essentials sourced directly from Kashi, Haridwar, and Kannauj.',
-    image: '/images/hero-mandir.jpg',
-    primaryCta: { label: 'Shop Essentials', to: '/shop?category=daily-pooja-tilak-samagri' },
-    secondaryCta: { label: 'Explore Festival Kits', to: '/shop?category=complete-ready-to-use-pooja-kits' },
+      '700 temple-grade pooja offerings across 33 sacred categories — pure brass murtis, Moradabad engraved thalis, and lab-tested daily essentials.',
+    image: '/images/devkalash/home-mandir.jpg',
+    primaryCta: { label: 'Shop Essentials', to: '/shop?category=01-daily-pooja-tilak-chandan' },
+    secondaryCta: { label: 'Explore Festival Kits', to: '/shop?category=13-festival-special-pooja-kits' },
   },
   {
     eyebrow: 'CURATED CEREMONY & FESTIVAL TRUNKS',
     title: 'Complete Pooja Boxes Vetted by Vedic Acharyas',
     subtitle:
-      'From ₹499 Vahan & Daily Pooja Kits to ₹9,999 Royal Vivah & Griha Pravesh Trunks — packaged cleanly in heirloom maroon velvet keepsake boxes.',
-    image: '/images/hero-diwali-kit.jpg',
-    primaryCta: { label: 'Explore Festival Kits', to: '/shop?category=complete-ready-to-use-pooja-kits' },
-    secondaryCta: { label: 'Shop Diwali Editions', to: '/product/diwali-mahalakshmi-pooja-kit' },
+      'From daily worship kits to grand Vivah & Griha Pravesh trunks — packaged cleanly in heirloom maroon velvet keepsake boxes.',
+    image: '/images/devkalash/diwali-puja-kit.jpg',
+    primaryCta: { label: 'Explore Festival Kits', to: '/shop?category=13-festival-special-pooja-kits' },
+    secondaryCta: { label: 'Shop Diwali Editions', to: '/product/diwali-lakshmi-pooja-kit' },
   },
   {
     eyebrow: 'MORADABAD & KUMBAKONAM ARTISAN METALWARE',
     title: 'Heavy-Gauge Brass & 999 Pure Copper Craft',
     subtitle:
       'Hand-hammered copper kalash, resonant Garuda bells, and floating lotus urlis built to grace generations of morning Sandhya and Aarti.',
-    image: '/images/prod-brass-urli-panchpatra.jpg',
-    primaryCta: { label: 'Shop Pooja Bartan', to: '/shop?category=pooja-bartan-utensils' },
+    image: '/images/devkalash/brass-urli-vessel.jpg',
+    primaryCta: { label: 'Shop Pooja Bartan', to: '/shop?category=03-pooja-bartan-accessories' },
     secondaryCta: { label: 'View All Offerings', to: '/shop' },
   },
 ];
@@ -77,6 +77,7 @@ export const HomePage: React.FC = () => {
   const [kits, setKits] = useState<Product[]>([]);
   const [premiumCollection, setPremiumCollection] = useState<Product[]>([]);
   const [newArrivals, setNewArrivals] = useState<Product[]>([]);
+  const [showAllCats, setShowAllCats] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -90,7 +91,7 @@ export const HomePage: React.FC = () => {
     Promise.all([
       apiFetch<{ categories: Category[] }>('/api/categories'),
       apiFetch<{ products: Product[] }>('/api/products?bestseller=true&limit=8'),
-      apiFetch<{ products: Product[] }>('/api/products?category=complete-ready-to-use-pooja-kits&limit=6'),
+      apiFetch<{ products: Product[] }>('/api/products?category=13-festival-special-pooja-kits&limit=6'),
       apiFetch<{ products: Product[] }>('/api/products?minPrice=1500&sort=price_desc&limit=4'),
       apiFetch<{ products: Product[] }>('/api/products?newArrival=true&limit=4'),
     ])
@@ -225,7 +226,7 @@ export const HomePage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D96B27]">
-              Eleven Sacred Verticals
+              Thirty-Three Sacred Verticals
             </span>
             <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#5B1A1A] mt-1">
               Shop by Category
@@ -235,45 +236,63 @@ export const HomePage: React.FC = () => {
             to="/shop"
             className="text-xs font-bold uppercase tracking-wider text-[#5B1A1A] hover:text-[#D96B27] inline-flex items-center gap-1.5"
           >
-            <span>Browse Full Catalog (328 Items)</span>
+            <span>Browse Full Catalog (700 Items)</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              to={`/shop?category=${cat.slug}`}
-              className="group relative rounded-2xl overflow-hidden bg-white border border-[#C89B3C]/25 shadow-sm hover:shadow-xl transition-all"
-            >
-              <div className="aspect-[4/3] overflow-hidden bg-[#F7EFE3]">
-                <img
-                  src={resolveImageUrl(cat.image_url)}
-                  alt={cat.name}
-                  onError={handleImageError}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+        {loading ? (
+          <CategoryGridSkeleton count={8} />
+        ) : (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {(showAllCats ? categories : categories.slice(0, 12)).map((cat) => (
+                <Link
+                  key={cat.id}
+                  to={`/shop?category=${cat.slug}`}
+                  className="group relative rounded-2xl overflow-hidden bg-white border border-[#C89B3C]/25 shadow-sm hover:shadow-xl transition-all"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-[#F7EFE3]">
+                    <img
+                      src={resolveImageUrl(cat.image_url)}
+                      alt={cat.name}
+                      onError={handleImageError}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="text-[11px] font-bold text-[#D96B27] tracking-wide">
+                        {cat.price_range}
+                      </span>
+                      <span className="text-[11px] text-[#6E5A4F]">
+                        {cat.product_count} offerings
+                      </span>
+                    </div>
+                    <h3 className="font-display text-base font-bold text-[#2A1810] group-hover:text-[#5B1A1A] transition-colors">
+                      {cat.name}
+                    </h3>
+                    <p className="text-xs text-[#6E5A4F] line-clamp-2 mt-1 leading-relaxed">
+                      {cat.tagline}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {categories.length > 12 && (
+              <div className="mt-8 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllCats((v) => !v)}
+                  className="px-6 py-2.5 rounded-xl border border-[#5B1A1A] text-[#5B1A1A] hover:bg-[#5B1A1A] hover:text-white text-xs font-bold tracking-wide transition-colors cursor-pointer"
+                >
+                  {showAllCats ? 'Show Featured 12 Categories' : `View All ${categories.length} Categories`}
+                </button>
               </div>
-              <div className="p-4">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-[11px] font-bold text-[#D96B27] tracking-wide">
-                    {cat.price_range}
-                  </span>
-                  <span className="text-[11px] text-[#6E5A4F]">
-                    {cat.product_count} offerings
-                  </span>
-                </div>
-                <h3 className="font-display text-base font-bold text-[#2A1810] group-hover:text-[#5B1A1A] transition-colors">
-                  {cat.name}
-                </h3>
-                <p className="text-xs text-[#6E5A4F] line-clamp-2 mt-1 leading-relaxed">
-                  {cat.tagline}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
+            )}
+          </>
+        )}
       </section>
 
       {/* 4. Curated Festival & Ceremony Kits */}
@@ -292,7 +311,7 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
             <Link
-              to="/shop?category=complete-ready-to-use-pooja-kits"
+              to="/shop?category=13-festival-special-pooja-kits"
               className="px-5 py-2.5 rounded-xl bg-[#5B1A1A] text-white text-xs font-semibold tracking-wide hover:bg-[#3F1010] transition-colors self-start sm:self-auto"
             >
               View All Kits

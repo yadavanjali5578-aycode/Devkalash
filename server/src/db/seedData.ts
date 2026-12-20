@@ -1,21 +1,60 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RAW_CATALOG_328, RawItemTuple } from './catalog328.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const manifestCandidates = [
-  path.join(__dirname, 'productImagesManifest.json'),
-  path.resolve(__dirname, '../../src/db/productImagesManifest.json'),
+export interface Catalog700CategoryRaw {
+  code: string;
+  slug: string;
+  name: string;
+}
+
+export interface Catalog700ProductRaw {
+  id: number;
+  slug: string;
+  sku: string;
+  categoryCode: string;
+  categorySlug: string;
+  categoryName: string;
+  name: string;
+  priceInr: number;
+  mrp: number;
+  discountPct: number;
+  unit: string;
+  material: string;
+  rating: number;
+  reviewCount: number;
+  inStock: boolean;
+  image: string;
+}
+
+interface Catalog700File {
+  brand: string;
+  totalCategories: number;
+  totalProducts: number;
+  categories: Catalog700CategoryRaw[];
+  products: Catalog700ProductRaw[];
+}
+
+const catalogCandidates = [
+  path.join(__dirname, 'devkalash-700.json'),
+  path.resolve(__dirname, '../../../data/devkalash-700.json'),
+  path.resolve(__dirname, '../../data/devkalash-700.json'),
+  path.resolve(process.cwd(), 'data/devkalash-700.json'),
+  path.resolve(process.cwd(), '../data/devkalash-700.json'),
 ];
-const manifestFile = manifestCandidates.find((p) => fs.existsSync(p));
-const PRODUCT_IMAGES_MANIFEST: Record<string, string> = manifestFile
-  ? JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
-  : {};
+
+const catalogFile = catalogCandidates.find((p) => fs.existsSync(p));
+if (!catalogFile) {
+  throw new Error(`Unable to locate data/devkalash-700.json. Checked: ${catalogCandidates.join(', ')}`);
+}
+
+const CATALOG_DATA = JSON.parse(fs.readFileSync(catalogFile, 'utf8')) as Catalog700File;
 
 export interface CategorySeed {
+  code: string;
   slug: string;
   name: string;
   tagline: string;
@@ -33,14 +72,18 @@ export interface ProductVariant {
 }
 
 export interface ProductSeed {
+  id: number;
   slug: string;
+  sku: string;
   title: string;
+  categoryCode: string;
   categorySlug: string;
   short_description: string;
   description: string;
   material: string;
   dimensions: string;
   weight: string;
+  unit: string;
   origin: string;
   usage_tip: string;
   whats_inside: string[];
@@ -52,255 +95,177 @@ export interface ProductSeed {
   tags: string[];
   variants: ProductVariant[];
   images: string[];
-  is_featured?: boolean;
-  is_bestseller?: boolean;
-  is_new_arrival?: boolean;
+  is_featured: boolean;
+  is_bestseller: boolean;
+  is_new_arrival: boolean;
 }
 
-export const CATEGORIES: CategorySeed[] = [
-  {
-    slug: 'daily-pooja-tilak-samagri',
-    name: 'Daily Pooja & Tilak Samagri',
-    tagline: 'Pure Kumkum, Chandan, Akshat, Kalava & Sacred Waters',
-    description: '34 authentic temple-grade daily pooja and tilak essentials sourced from Kashi, Mysuru, Kannauj, and Haridwar.',
-    image_url: '/images/prod-gangajal-attar.jpg',
-    price_range: '₹25 – ₹449',
-    sort_order: 1,
-  },
-  {
-    slug: 'diya-batti-tel-ghee',
-    name: 'Diya, Batti, Tel & Ghee',
-    tagline: 'Pooja Oils, Cow Ghee, Cotton Wicks & Brass Lamps',
-    description: '32 illumination essentials spanning pure A2 ghee, panchdeepam oil, hand-rolled wicks, terracotta diyas, and Moradabad brass lamps.',
-    image_url: '/images/cat-diyas-lamps.jpg',
-    price_range: '₹35 – ₹2,299',
-    sort_order: 2,
-  },
-  {
-    slug: 'agarbatti-dhoop-kapoor-fragrance',
-    name: 'Agarbatti, Dhoop, Kapoor & Fragrance',
-    tagline: 'Natural Incense, Sambrani Cups, Bhimseni Camphor & Dhuni',
-    description: '30 charcoal-free floral agarbattis, resin loban, Bhimseni karpoor, and handcrafted brass & wooden censers.',
-    image_url: '/images/cat-incense-dhoop.jpg',
-    price_range: '₹119 – ₹699',
-    sort_order: 3,
-  },
-  {
-    slug: 'havan-yagya-samagri',
-    name: 'Havan & Yagya Samagri',
-    tagline: 'Copper & Brass Kunds, Navagraha Samidha, Herbs & Dry Fruits',
-    description: '61 Vedic fire-ritual items including Kunds, 9-planet Samidha twigs, cow dung uplas, Ayurvedic roots, spices, and wooden ladles.',
-    image_url: '/images/cat-havan-yagna.jpg',
-    price_range: '₹49 – ₹2,999',
-    sort_order: 4,
-  },
-  {
-    slug: 'pooja-bartan-utensils',
-    name: 'Pooja Bartan / Utensils',
-    tagline: 'Brass & Copper Thalis, Kalash, Bells, Shankh & Urlis',
-    description: '30 heirloom metalware and ritual vessels crafted in Moradabad, Kumbakonam, and Rameswaram.',
-    image_url: '/images/cat-brass-copper.jpg',
-    price_range: '₹89 – ₹2,199',
-    sort_order: 5,
-  },
-  {
-    slug: 'kapde-vastra-aasan-mandir',
-    name: 'Kapde, Vastra, Aasan & Mandir Setup',
-    tagline: 'Chowki Cloths, Chunri, Asan Mats, Chowkis & Home Mandirs',
-    description: '26 sanctuary textiles, Kusha/wool meditation mats, carved teakwood chowkis, and wall/floor home mandirs.',
-    image_url: '/images/hero-mandir.jpg',
-    price_range: '₹75 – ₹10,999',
-    sort_order: 6,
-  },
-  {
-    slug: 'mala-rudraksha-jap-sacred',
-    name: 'Mala, Rudraksha, Jap & Sacred Items',
-    tagline: 'Certified Nepali Rudraksha, Tulsi, Sphatik, Gomti Chakra & Kadas',
-    description: '30 authentic japa malas, lab-tested Mukhi Rudrakshas, Bhojpatra, kaudis, Darbha Kusha, and sacred kadas.',
-    image_url: '/images/cat-rudraksha.jpg',
-    price_range: '₹59 – ₹3,499',
-    sort_order: 7,
-  },
-  {
-    slug: 'dry-leaves-herbs-prasad-vrat',
-    name: 'Dry Leaves, Herbs, Prasad & Vrat Samagri',
-    tagline: 'Tulsi & Bel Patra, Panchmeva, Batasha & Vrat Flours',
-    description: '20 pure botanical offerings, traditional temple prasad sweets, modak moulds, and fasting flours.',
-    image_url: '/images/cat-tulsi-leaves.jpg',
-    price_range: '₹59 – ₹249',
-    sort_order: 8,
-  },
-  {
-    slug: 'festival-vrat-sanskar-items',
-    name: 'Festival, Vrat & Sanskar Specific Items',
-    tagline: 'Ghatasthapana Clayware, Chhath Bamboo, Karwa Chauth & Pitari',
-    description: '15 authentic seasonal and lifecycle ritual essentials for Navratri, Chhath Puja, Karwa Chauth, Rakhi, and Nirmalya care.',
-    image_url: '/images/prod-brass-urli-panchpatra.jpg',
-    price_range: '₹45 – ₹699',
-    sort_order: 9,
-  },
-  {
-    slug: 'complete-ready-to-use-pooja-kits',
-    name: 'Complete Ready-to-Use Pooja Kits',
-    tagline: 'All-In-One Vrat, Sanskar, Griha Pravesh & Vivah Trunks',
-    description: '27 priest-vetted complete ceremony boxes spanning daily worship, Satyanarayan Katha, festivals, and grand weddings.',
-    image_url: '/images/cat-festival-kits.jpg',
-    price_range: '₹499 – ₹9,999',
-    sort_order: 10,
-  },
-  {
-    slug: 'religious-books-chanting-devices',
-    name: 'Religious Books & Chanting Devices',
-    tagline: 'Gita, Ramcharitmanas, Vrat Kathas, Panchang & Mantra Boxes',
-    description: '23 bold-print sacred scriptures, Vrat Katha texts, Vikram Samvat calendars, and devotional chanting devices.',
-    image_url: '/images/prod-marble-ram-yantra.jpg',
-    price_range: '₹45 – ₹1,499',
-    sort_order: 11,
-  },
-];
-
-function makeSlug(title: string, usedSlugs: Set<string>): string {
-  const base = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-  let slug = base;
-  let counter = 2;
-  while (usedSlugs.has(slug)) {
-    slug = `${base}-${counter++}`;
-  }
-  usedSlugs.add(slug);
-  return slug;
-}
-
-const EXTRA_GALLERY_BY_SLUG: Record<string, string[]> = {
-  'digital-finger-tally-counter': [
-    '/images/products/digital-finger-tally-counter.jpg',
-    '/images/products/digital-finger-tally-counter-gold.jpg',
-  ],
-  'brass-akhand-jyot-diya-glass-chimney': [
-    '/images/products/brass-akhand-jyot-diya-glass-chimney.jpg',
-    '/images/products/brass-kuber-diya.jpg',
-    '/images/products/brass-pancharti-diya-5-wick-aarti.jpg',
-  ],
-  '5-mukhi-rudraksha-mala': [
-    '/images/products/5-mukhi-rudraksha-mala.jpg',
-    '/images/products/rudraksha-bracelet.jpg',
-    '/images/products/1-mukhi-to-14-mukhi-rudraksha-beads.jpg',
-  ],
-  'kumkum-powder-red': [
-    '/images/products/kumkum-powder-red.jpg',
-    '/images/products/kumkum-powder-maroon.jpg',
-    '/images/products/roli-powder.jpg',
-  ],
-  'brass-pooja-ghanti-bell': [
-    '/images/products/brass-pooja-ghanti-bell.jpg',
-    '/images/products/brass-hanging-temple-bell.jpg',
-  ],
-  'copper-havan-kund': [
-    '/images/products/copper-havan-kund.jpg',
-    '/images/products/brass-havan-kund.jpg',
-  ],
+const CATEGORY_COPY: Record<string, { tagline: string; image: string }> = {
+  '01': { tagline: 'Pure Kumkum, Chandan, Roli, Akshat & Bhasma', image: '/images/devkalash/kumkum-tilak.jpg' },
+  '02': { tagline: 'Cotton Battis, Brass Diyas, Cow Ghee & Agarbatti', image: '/images/devkalash/brass-diya.jpg' },
+  '03': { tagline: 'Brass, Copper & Silver Thalis, Kalash & Bells', image: '/images/devkalash/brass-thali.jpg' },
+  '04': { tagline: 'Wooden & Marble Home Mandirs, Chowkis & Torans', image: '/images/devkalash/home-mandir.jpg' },
+  '05': { tagline: 'Garlands, Bel Patra, Tulsi, Durva & Sacred Leaves', image: '/images/devkalash/flowers-tulsi-leaves.jpg' },
+  '06': { tagline: 'Mishri, Batasha, Panchmeva, Dry Fruits & Bhog', image: '/images/devkalash/panchmeva-prasad.jpg' },
+  '07': { tagline: 'Gangajal, Mauli, Janeu, Coins & Sankalp Samagri', image: '/images/devkalash/sacred-water-ittar.jpg' },
+  '08': { tagline: 'Handcrafted Marble, Brass & Ashtadhatu Deity Murtis', image: '/images/devkalash/marble-idols-yantra.jpg' },
+  '09': { tagline: 'Poshaks, Chunris, Mukuts, Bansuri & Shringar Sets', image: '/images/devkalash/vivah-kit.jpg' },
+  '10': { tagline: 'Narmadeshwar Shivlings, Jaladhari, Trishul & Kits', image: '/images/devkalash/shivling-shiva.jpg' },
+  '11': { tagline: 'Rudraksha, Tulsi, Sphatik Malas & Jaap Counters', image: '/images/devkalash/rudraksha-mala.jpg' },
+  '12': { tagline: 'Havan Kunds, Samidha Wood, Guggul, Loban & Herbs', image: '/images/devkalash/copper-havan-kund.jpg' },
+  '13': { tagline: 'All-In-One Festival, Vrat & Griha Pravesh Kits', image: '/images/devkalash/festival-pooja-kit.jpg' },
+  '14': { tagline: 'Gita, Ramcharitmanas, Puranas, Chalisas & Panchang', image: '/images/devkalash/sacred-grantha.jpg' },
+  '15': { tagline: 'Energised Yantras, Om, Swastik & Temple Wall Decor', image: '/images/devkalash/tilak-stamps-coins.jpg' },
+  '16': { tagline: 'Samagri Boxes, Danis, Pitambari & Pooja Care', image: '/images/devkalash/haldi-turmeric.jpg' },
+  '17': { tagline: 'Shankh Stands, Charan Paduka & Sacred Statues', image: '/images/devkalash/brass-urli-vessel.jpg' },
+  '18': { tagline: 'Heavy-Gauge Silver, Brass & Copper Temple Vessels', image: '/images/devkalash/panchpatra-achmani.jpg' },
+  '19': { tagline: 'Akhand Battis, Panchdeep Oil, Dhoop Cones & Loban', image: '/images/devkalash/incense-agarbatti.jpg' },
+  '20': { tagline: 'Crystal & Black Stone Shivlings, Jalhari & Frames', image: '/images/devkalash/shivling-shiva.jpg' },
+  '21': { tagline: 'Laddu Gopal Dresses, Brass Jhulas & Mor Pankh Sets', image: '/images/devkalash/shivling-shiva.jpg' },
+  '22': { tagline: 'Banarasi Chunris, Cholas, Crowns & Shringar Boxes', image: '/images/devkalash/navratri-kit.jpg' },
+  '23': { tagline: 'Eco Ganesh, Ram Darbar, Hanuman & Navgraha Idols', image: '/images/devkalash/marble-idols-yantra.jpg' },
+  '24': { tagline: 'Ekadashi, Pradosh, Chhath & Pitru Tarpan Kits', image: '/images/devkalash/satyanarayan-kit.jpg' },
+  '25': { tagline: 'Gauri Shankar Rudraksha, Sphatik & Mantra Lockets', image: '/images/devkalash/rudraksha-mala.jpg' },
+  '26': { tagline: 'Temple Pillars, Brass Domes, Bells & Rangoli Setup', image: '/images/devkalash/home-mandir.jpg' },
+  '27': { tagline: 'Upanishads, Vedas, Stotras & Digital Mantra Players', image: '/images/devkalash/sacred-grantha.jpg' },
+  '28': { tagline: 'Chimneys, Netras, Sankalp Plates & Grinding Stones', image: '/images/devkalash/chandan-stone.jpg' },
+  '29': { tagline: 'Marble & Wood Temple Pillars, Deep Stambh & Dhwaja', image: '/images/devkalash/home-mandir.jpg' },
+  '30': { tagline: 'Cotton & Silk Dhotis, Sarees, Angavastram & Asans', image: '/images/devkalash/vivah-kit.jpg' },
+  '31': { tagline: 'Maharashtrian, Bengali, Gujarati & South Indian Pooja', image: '/images/devkalash/brass-bhog-plate.jpg' },
+  '32': { tagline: 'Pure Silver & Heirloom Brass Pooja Offerings & Gift Sets', image: '/images/devkalash/steel-thali.jpg' },
+  '33': { tagline: 'Vivah, Griha Pravesh, Namkaran & Sanskar Kits', image: '/images/devkalash/diwali-puja-kit.jpg' },
 };
 
-function buildVariants(item: RawItemTuple, slug: string): ProductVariant[] {
-  const labels = item.variantLabels && item.variantLabels.length > 0 ? item.variantLabels : [item.weight];
-  const extraGallery = EXTRA_GALLERY_BY_SLUG[slug];
-  return labels.map((label, idx) => {
-    const multiplier = idx === 0 ? 1 : idx === 1 ? 1.85 : 2.9;
-    const tallyMult = slug === 'digital-finger-tally-counter' && idx === 1 ? 1.1 : multiplier;
-    const tallyPrice = slug === 'digital-finger-tally-counter' && idx === 2 ? 179 : Math.round((item.price * tallyMult) / 5) * 5 || item.price;
-    const tallyMrp = slug === 'digital-finger-tally-counter' && idx === 2 ? 259 : Math.round((item.mrp * tallyMult) / 5) * 5 || item.mrp;
-    return {
-      label,
-      price: tallyPrice,
-      mrp: tallyMrp,
-      ...(extraGallery && extraGallery[idx] ? { image: extraGallery[idx] } : {}),
-    };
-  });
-}
-
-function buildUsageTip(item: RawItemTuple): string {
-  switch (item.categorySlug) {
-    case 'daily-pooja-tilak-samagri':
-      return `Store ${item.title} in a cool, dry mandir drawer after sealing tightly. Apply with the ring finger after morning snanam.`;
-    case 'diya-batti-tel-ghee':
-      return `Trim wick tips cleanly before lighting and place lamps on a non-flammable brass or stone coaster away from curtains.`;
-    case 'agarbatti-dhoop-kapoor-fragrance':
-      return `Ignite cleanly in a ventilated room and rest on a heatproof brass or Sheesham ash catcher during Sandhya Aarti.`;
-    case 'havan-yagya-samagri':
-      return `Dry-store in an airtight container and combine with pure cow ghee just prior to Vedic Ahuti offerings.`;
-    case 'pooja-bartan-utensils':
-      return `Wash gently after rituals and dry immediately with a soft cotton towel; polish weekly with Pitambari or lemon-salt.`;
-    case 'kapde-vastra-aasan-mandir':
-      return `Reserve strictly for worship use; dust wooden mandirs with a dry microfiber cloth and launder cotton drapes gently.`;
-    case 'mala-rudraksha-jap-sacred':
-      return `Keep in a clean Gomukhi cotton pouch after japa; lightly brush Rudraksha and wood beads twice yearly with sesame oil.`;
-    case 'dry-leaves-herbs-prasad-vrat':
-      return `Keep sealed away from kitchen moisture; offer fresh-washed or dry-dusted portions respectfully during morning Bhog.`;
-    case 'festival-vrat-sanskar-items':
-      return `Prepare your festival altar the evening prior and pair with clean water and fresh flowers on the morning Muhurat.`;
-    case 'complete-ready-to-use-pooja-kits':
-      return `Follow the enclosed priest-vetted Vidhi checklist; simply add fresh flowers, panchamrit dairy, and seasonal fruits.`;
-    default:
-      return `Place respectfully on a wooden Rehal / Vyas Peeth or clean shelf above waist height when reciting or storing.`;
-  }
-}
-
-function buildWhatsInside(item: RawItemTuple): string[] {
-  if (item.categorySlug === 'complete-ready-to-use-pooja-kits') {
-    return [
-      `Complete ${item.title} in DevKalash Keepsake Packaging`,
-      'Step-by-Step Illustrated Pooja Vidhi & Mantra Checklist',
-      'Hygienically Packed Individual Samagri Pouches & Brass/Copper Essentials',
-    ];
-  }
-  return [
-    `1 × ${item.title} (${item.weight})`,
-    `Origin Certified: ${item.origin}`,
-    'Protective Moisture-Safe DevKalash Packaging',
-  ];
-}
-
-function buildImages(slug: string): string[] {
-  const extra = EXTRA_GALLERY_BY_SLUG[slug];
-  if (extra && extra.length > 0) return extra;
-  const uniqueLocal = PRODUCT_IMAGES_MANIFEST[slug] || `/images/products/${slug}.jpg`;
-  return [uniqueLocal];
-}
-
-const usedSlugs = new Set<string>();
-
-export const PRODUCTS: ProductSeed[] = RAW_CATALOG_328.map((item, idx) => {
-  const ratingPool = [4.7, 4.8, 4.9, 4.8, 5.0, 4.9];
-  const rating = ratingPool[idx % ratingPool.length];
-  const reviewCount = 24 + ((idx * 17) % 145);
-  const stock = item.stock ?? (idx % 29 === 0 ? 10 : 35 + ((idx * 7) % 85));
-  const slug = makeSlug(item.title, usedSlugs);
+export const CATEGORIES: CategorySeed[] = CATALOG_DATA.categories.map((cat, idx) => {
+  const catProds = CATALOG_DATA.products.filter((p) => p.categoryCode === cat.code);
+  const prices = catProds.map((p) => p.priceInr);
+  const minP = prices.length ? Math.min(...prices) : 49;
+  const maxP = prices.length ? Math.max(...prices) : 1999;
+  const copy = CATEGORY_COPY[cat.code] || {
+    tagline: 'Authentic Indian Temple & Pooja Essentials',
+    image: '/images/devkalash/festival-pooja-kit.jpg',
+  };
 
   return {
-    slug,
-    title: item.title,
+    code: cat.code,
+    slug: cat.slug,
+    name: `${cat.code}. ${cat.name}`,
+    tagline: copy.tagline,
+    description: `${catProds.length} verified DevKalash sacred offerings curated under ${cat.name}.`,
+    image_url: copy.image,
+    price_range: `₹${minP.toLocaleString('en-IN')} – ₹${maxP.toLocaleString('en-IN')}`,
+    sort_order: idx + 1,
+  };
+});
+
+function buildUsageTip(p: Catalog700ProductRaw): string {
+  const code = Number(p.categoryCode);
+  if (code === 1 || code === 6 || code === 7) {
+    return `Store ${p.name} in a cool, dry mandir drawer after sealing cleanly. Use after morning snanam during daily Sandhya or Sankalp.`;
+  }
+  if (code === 2 || code === 12 || code === 19) {
+    return `Place on a stable brass or stone coaster in a ventilated prayer corner during morning and evening Aarti or Havan rituals.`;
+  }
+  if (code === 3 || code === 18 || code === 32) {
+    return `Wash gently after rituals and wipe dry with a soft cotton cloth; polish brass and copper weekly with Pitambari powder.`;
+  }
+  if (code === 8 || code === 9 || code === 10 || code === 20 || code === 21 || code === 22 || code === 23) {
+    return `Cleanse respectfully with soft dry cloth or pure water before daily abhishek and shringar at your home sanctum.`;
+  }
+  if (code === 14 || code === 27) {
+    return `Keep respectfully on a wooden Rehal / Vyas Peeth or clean mandir shelf above waist height when reading or storing.`;
+  }
+  return `Follow traditional DevKalash pooja vidhi and keep stored cleanly inside your dedicated home mandir cabinet.`;
+}
+
+function buildOrigin(catCode: string): string {
+  const origins: Record<string, string> = {
+    '01': 'Kashi & Kannauj, India',
+    '02': 'Moradabad & Mysuru, India',
+    '03': 'Moradabad, Uttar Pradesh',
+    '04': 'Jaipur & Saharanpur, India',
+    '05': 'Varanasi & Prayagraj, India',
+    '06': 'Mathura & Bikaner, India',
+    '07': 'Haridwar & Ujjain, India',
+    '08': 'Jaipur & Moradabad, India',
+    '09': 'Vrindavan & Mathura, India',
+    '10': 'Omkareshwar & Kashi, India',
+    '11': 'Rishikesh & Varanasi, India',
+    '12': 'Haridwar & Moradabad, India',
+    '13': 'DevKalash Heritage Hub, Varanasi',
+    '14': 'Gorakhpur & Varanasi, India',
+    '15': 'Moradabad & Kashi, India',
+    '16': 'Saharanpur & Moradabad, India',
+    '17': 'Kumbakonam & Moradabad, India',
+    '18': 'Kumbakonam & Moradabad, India',
+    '19': 'Kannauj & Mysuru, India',
+    '20': 'Omkareshwar & Jaipur, India',
+    '21': 'Vrindavan, Uttar Pradesh',
+    '22': 'Varanasi & Jaipur, India',
+    '23': 'Pen, Jaipur & Moradabad',
+    '24': 'DevKalash Heritage Hub, Varanasi',
+    '25': 'Rishikesh & Haridwar, India',
+    '26': 'Jaipur & Saharanpur, India',
+    '27': 'Gorakhpur & Pune, India',
+    '28': 'Moradabad & Varanasi, India',
+    '29': 'Makrana & Jaipur, India',
+    '30': 'Kanchipuram & Varanasi, India',
+    '31': 'Pune, Kolkata & Kumbakonam',
+    '32': 'Jaipur, Salem & Moradabad',
+    '33': 'DevKalash Heritage Hub, Varanasi',
+  };
+  return origins[catCode] || 'Varanasi, India';
+}
+
+export const PRODUCTS: ProductSeed[] = CATALOG_DATA.products.map((item, idx) => {
+  const origin = buildOrigin(item.categoryCode);
+  const stock = item.inStock ? 30 + ((item.id * 7) % 90) : 0;
+  const variants: ProductVariant[] = [
+    { label: item.unit, price: item.priceInr, mrp: item.mrp, image: item.image },
+    {
+      label: item.unit.includes('100 g') ? '250 g Value Pack' : item.unit.includes('200 ml') ? '500 ml Family Bottle' : 'Twin Temple Pack',
+      price: Math.round((item.priceInr * 1.85) / 5) * 5,
+      mrp: Math.round((item.mrp * 1.85) / 5) * 5,
+      image: item.image,
+    },
+  ];
+
+  const tags: string[] = ['DevKalash Verified'];
+  if (item.id % 4 === 0) tags.push('Priest Recommended');
+  if (item.id % 7 === 0) tags.push('Bestseller');
+  if (item.priceInr >= 1500) tags.push('Heirloom Craft');
+
+  return {
+    id: item.id,
+    slug: item.slug,
+    sku: item.sku,
+    title: item.name,
+    categoryCode: item.categoryCode,
     categorySlug: item.categorySlug,
-    short_description: item.summary,
-    description: `${item.summary} Sourced directly from master guilds and traditional suppliers in ${item.origin}, this authentic ${item.material.toLowerCase()} offering undergoes strict purity and quality verification at the DevKalash Heritage Hub before reaching your home sanctum.`,
+    short_description: `Authentic temple-grade ${item.name} (${item.unit}) curated for ${item.categoryName.toLowerCase()}.`,
+    description: `${item.name} (${item.sku}) is sourced from trusted artisan guilds and heritage suppliers in ${origin}. Packed hygienically in ${item.unit} under strict DevKalash quality standards for daily worship, ceremonies, and festive gifting.`,
     material: item.material,
-    dimensions: item.dimensions,
-    weight: item.weight,
-    origin: item.origin,
+    dimensions: item.unit.includes('Book') ? '21 × 14 cm' : item.priceInr >= 2000 ? 'Standard Temple Size' : 'Compact Mandir Pack',
+    weight: item.unit,
+    unit: item.unit,
+    origin,
     usage_tip: buildUsageTip(item),
-    whats_inside: buildWhatsInside(item),
+    whats_inside: [
+      `1 × ${item.name} (${item.unit})`,
+      `SKU: ${item.sku} · Origin: ${origin}`,
+      'Protective Moisture-Safe DevKalash Packaging',
+    ],
     mrp: item.mrp,
-    price: item.price,
+    price: item.priceInr,
     stock,
-    rating,
-    review_count: reviewCount,
-    tags: item.tags || ['Priest Recommended'],
-    variants: buildVariants(item, slug),
-    images: buildImages(slug),
-    is_featured: Boolean(item.featured),
-    is_bestseller: Boolean(item.bestseller),
-    is_new_arrival: Boolean(item.newArrival),
+    rating: item.rating,
+    review_count: item.reviewCount,
+    tags,
+    variants,
+    images: [item.image],
+    is_featured: idx % 18 === 0 || item.id <= 12,
+    is_bestseller: idx % 11 === 0 || [1, 4, 26, 32, 36, 41, 46, 51, 121, 144, 181, 202, 222, 242, 261, 281].includes(item.id),
+    is_new_arrival: item.id >= 620 || idx % 19 === 0,
   };
 });
 

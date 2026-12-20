@@ -7,19 +7,18 @@ import { ProductCard } from '../components/ProductCard';
 import { ProductGridSkeleton } from '../components/Skeletons';
 
 const MATERIALS = [
-  'Organic Herbal',
+  'Natural Botanical',
   'Brass',
   'Copper',
+  'Silver & Brass',
+  'Marble & Brass',
+  'Teak Wood & Marble',
   'Cotton & Silk',
-  'Clay & Terracotta',
-  'Wood & Brass',
-  'Glass & Brass',
+  'Silk & Zari',
+  'Sacred Beads',
+  'Complete Kit',
   'Stone & Brass',
-  'Marble',
-  'Stainless Steel',
-  'Silver-Plated Brass',
-  'Iron & Steel',
-  'Sacred Print & Electronics',
+  'Archival Print',
 ];
 
 const PAGE_SIZE = 24;
@@ -40,7 +39,7 @@ export const ShopPage: React.FC = () => {
   const q = searchParams.get('q') || '';
   const material = searchParams.get('material') || '';
   const minPrice = Number(searchParams.get('minPrice') || 0);
-  const maxPrice = Number(searchParams.get('maxPrice') || 15000);
+  const maxPrice = Number(searchParams.get('maxPrice') || 20000);
   const minRating = searchParams.get('minRating') || '';
   const inStock = searchParams.get('inStock') === 'true';
   const bestseller = searchParams.get('bestseller') === 'true';
@@ -56,7 +55,7 @@ export const ShopPage: React.FC = () => {
     if (category !== 'all') params.set('category', category);
     if (material) params.set('material', material);
     if (minPrice > 0) params.set('minPrice', String(minPrice));
-    if (maxPrice < 15000) params.set('maxPrice', String(maxPrice));
+    if (maxPrice < 20000) params.set('maxPrice', String(maxPrice));
     if (minRating) params.set('minRating', minRating);
     if (inStock) params.set('inStock', 'true');
     if (bestseller) params.set('bestseller', 'true');
@@ -138,7 +137,7 @@ export const ShopPage: React.FC = () => {
         <h3 className="text-xs font-bold uppercase tracking-wider text-[#2A1810] mb-3">
           Category ({categories.length})
         </h3>
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
           <button
             onClick={() => updateParam('category', null)}
             className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
@@ -177,17 +176,17 @@ export const ShopPage: React.FC = () => {
         <input
           type="range"
           min={0}
-          max={15000}
+          max={20000}
           step={100}
           value={maxPrice}
-          onChange={(e) => updateParam('maxPrice', Number(e.target.value) >= 15000 ? null : e.target.value)}
+          onChange={(e) => updateParam('maxPrice', Number(e.target.value) >= 20000 ? null : e.target.value)}
           className="w-full dk-range cursor-pointer"
         />
         <div className="flex justify-between text-[10px] text-[#6E5A4F] mt-1">
           <span>₹0</span>
-          <span>₹3,000</span>
-          <span>₹7,500</span>
-          <span>₹15,000</span>
+          <span>₹5,000</span>
+          <span>₹10,000</span>
+          <span>₹20,000</span>
         </div>
         <div className="grid grid-cols-2 gap-2 mt-3">
           <button
@@ -236,7 +235,7 @@ export const ShopPage: React.FC = () => {
       {/* Rating */}
       <div>
         <h3 className="text-xs font-bold uppercase tracking-wider text-[#2A1810] mb-3">Minimum Rating</h3>
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
           {['4.8', '4.5', '4'].map((r) => (
             <button
               key={r}
@@ -280,10 +279,10 @@ export const ShopPage: React.FC = () => {
         <p className="text-sm text-[#4A362B] mt-1.5 max-w-3xl">
           {activeCatObj
             ? activeCatObj.description
-            : 'Explore 328 authentic daily tilak essentials, lamps, havan herbs, brassware, rudrakshas, scriptures, and complete ceremony kits.'}
+            : 'Explore 700 authentic daily tilak essentials, lamps, havan herbs, brassware, rudrakshas, scriptures, and complete ceremony kits.'}
         </p>
 
-        {(activeCatObj || q || bestseller || minPrice > 0 || maxPrice < 15000 || selectedMaterials.length > 0 || minRating || inStock) && (
+        {(activeCatObj || q || bestseller || minPrice > 0 || maxPrice < 20000 || selectedMaterials.length > 0 || minRating || inStock) && (
           <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-[#C89B3C]/15">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4A362B] mr-1">
               Active Filters:
@@ -315,7 +314,7 @@ export const ShopPage: React.FC = () => {
                 <X className="w-3 h-3" />
               </button>
             )}
-            {(minPrice > 0 || maxPrice < 15000) && (
+            {(minPrice > 0 || maxPrice < 20000) && (
               <button
                 onClick={() => {
                   const next = new URLSearchParams(searchParams);

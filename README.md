@@ -5,19 +5,9 @@ A full-stack, production-ready Indian Pooja Samagri & Sacred Lifestyle e-commerc
 ## Key Features
 
 - **Editorial Luxury Storefront**: Warm temple-inspired aesthetic (`#5B1A1A` Deep Maroon, `#C89B3C` Antique Gold, `#D96B27` Warm Saffron, `#FDF8F0` Cream) with `Cinzel`, `Playfair Display`, and `Plus Jakarta Sans` typography and bespoke photorealistic studio photography.
-- **328 Authentic Products Across 11 Categories**:
-  1. Daily Pooja & Tilak Samagri (34 items)
-  2. Diya, Batti, Tel & Ghee (32 items)
-  3. Agarbatti, Dhoop, Kapoor & Fragrance (30 items)
-  4. Havan & Yagya Samagri (61 items)
-  5. Pooja Bartan / Utensils (30 items)
-  6. Kapde, Vastra, Aasan & Mandir Setup (26 items)
-  7. Mala, Rudraksha, Jap & Sacred Items (30 items)
-  8. Dry Leaves, Herbs, Prasad & Vrat Samagri (20 items)
-  9. Festival, Vrat & Sanskar Specific Items (15 items)
-  10. Complete Ready-to-Use Pooja Kits (27 items)
-  11. Religious Books & Chanting Devices (23 items)
-- **Smart Search & Multi-Faceted Filtering**: Live mega-search dropdown, category filter, price slider (`₹0 – ₹15,000`), material checkboxes, rating filter, stock filter, multi-sort, and Load More pagination.
+- **700 Authentic Products Across 33 Categories**:
+  Complete DevKalash master catalog (`data/devkalash-700.json`) spanning Daily Pooja & Tilak (`01`), Diya & Fragrance (`02`), Pooja Bartan (`03`), Home Mandirs (`04`), Natural Offerings (`05`), Prasad (`06`), Sacred Materials (`07`), Hindu Deity Idols (`08`), Deity Shringar (`09`), Shiv Ji & Rudrabhishek (`10`, `20`), Malas & Jaap (`11`, `25`), Havan Samagri (`12`), Festival & Vrat Kits (`13`, `24`), Hindu Granths & Audio (`14`, `27`), Yantras (`15`), Storage & Care (`16`–`19`), Krishna & Mata Shringar (`21`–`23`), Mandir Construction & Textiles (`26`, `28`–`30`), Regional Pooja (`31`), Silver Temple Offerings (`32`), and Vivah & Griha Pravesh Kits (`33`).
+- **Smart Search & Multi-Faceted Filtering**: Live mega-search dropdown, 33-category filter, price slider (`₹0 – ₹20,000`), material checkboxes, rating filter, stock filter, multi-sort, and Load More pagination.
 - **Interactive Product Detail Pages**: Hover-zoom gallery, variant/size pricing, pincode delivery estimator, tabbed descriptions/specifications/Pooja Vidhi guide, verified devotee reviews with review submission, and Frequently Bought Together pairings.
 - **Cart, Wishlist & Coupons**: Slide-out cart drawer + `/cart` page, free shipping progress bar above `₹499`, persistent SQLite sync for authenticated users + `localStorage` fallback for guests, and working coupons.
 - **Checkout, Account & Order Tracking**: 3-step checkout (Address → Delivery → UPI / Razorpay Test Mode or COD), printable receipt at `/order-confirmation/:orderNumber`, saved addresses CRUD, and 5-stage order status tracker (`Confirmed → Packed → Shipped → Out for Delivery → Delivered`).

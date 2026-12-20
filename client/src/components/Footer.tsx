@@ -61,12 +61,12 @@ export const Footer: React.FC = () => {
             Sacred Collections
           </h4>
           <ul className="space-y-2.5 text-xs">
-            <li><Link to="/shop?category=daily-pooja-tilak-samagri" className="hover:text-white transition-colors">Daily Pooja & Tilak</Link></li>
-            <li><Link to="/shop?category=diya-batti-tel-ghee" className="hover:text-white transition-colors">Diya, Batti, Tel & Ghee</Link></li>
-            <li><Link to="/shop?category=agarbatti-dhoop-kapoor-fragrance" className="hover:text-white transition-colors">Agarbatti, Dhoop & Kapoor</Link></li>
-            <li><Link to="/shop?category=havan-yagya-samagri" className="hover:text-white transition-colors">Havan & Yagya Samagri</Link></li>
-            <li><Link to="/shop?category=pooja-bartan-utensils" className="hover:text-white transition-colors">Pooja Bartan & Utensils</Link></li>
-            <li><Link to="/shop?category=complete-ready-to-use-pooja-kits" className="hover:text-white transition-colors">Complete Ready-to-Use Kits</Link></li>
+            <li><Link to="/shop?category=01-daily-pooja-tilak-chandan" className="hover:text-white transition-colors">Daily Pooja & Tilak</Link></li>
+            <li><Link to="/shop?category=02-diya-agarbatti-fragrance" className="hover:text-white transition-colors">Diya, Agarbatti & Fragrance</Link></li>
+            <li><Link to="/shop?category=03-pooja-bartan-accessories" className="hover:text-white transition-colors">Pooja Bartan & Metalware</Link></li>
+            <li><Link to="/shop?category=08-hindu-god-goddess-idols" className="hover:text-white transition-colors">God & Goddess Idols</Link></li>
+            <li><Link to="/shop?category=12-havan-yagya-samagri" className="hover:text-white transition-colors">Havan & Yagya Samagri</Link></li>
+            <li><Link to="/shop?category=13-festival-special-pooja-kits" className="hover:text-white transition-colors">Festival & Special Pooja Kits</Link></li>
           </ul>
         </div>
 

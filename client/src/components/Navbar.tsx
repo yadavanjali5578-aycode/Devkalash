@@ -26,28 +26,28 @@ interface Suggestion {
   categoryName: string;
 }
 
-const NAV_CATEGORIES = [
-  { label: 'All 328 Items', to: '/shop' },
-  { label: 'Daily & Tilak', to: '/shop?category=daily-pooja-tilak-samagri' },
-  { label: 'Diya, Tel & Ghee', to: '/shop?category=diya-batti-tel-ghee' },
-  { label: 'Agarbatti & Kapoor', to: '/shop?category=agarbatti-dhoop-kapoor-fragrance' },
-  { label: 'Havan & Yagya', to: '/shop?category=havan-yagya-samagri' },
-  { label: 'Pooja Bartan', to: '/shop?category=pooja-bartan-utensils' },
-  { label: 'Vastra & Mandirs', to: '/shop?category=kapde-vastra-aasan-mandir' },
-  { label: 'Mala & Rudraksha', to: '/shop?category=mala-rudraksha-jap-sacred' },
-  { label: 'Herbs & Prasad', to: '/shop?category=dry-leaves-herbs-prasad-vrat' },
-  { label: 'Vrat & Sanskar', to: '/shop?category=festival-vrat-sanskar-items' },
-  { label: 'Pooja Kits', to: '/shop?category=complete-ready-to-use-pooja-kits' },
-  { label: 'Books & Chanting', to: '/shop?category=religious-books-chanting-devices' },
+const FALLBACK_NAV_CATEGORIES = [
+  { label: 'All 700 Offerings', to: '/shop' },
+  { label: '01. Daily Pooja, Tilak & Chandan', to: '/shop?category=01-daily-pooja-tilak-chandan' },
+  { label: '02. Diya, Agarbatti & Fragrance', to: '/shop?category=02-diya-agarbatti-fragrance' },
+  { label: '03. Pooja Bartan & Accessories', to: '/shop?category=03-pooja-bartan-accessories' },
+  { label: '04. Home Mandir & Decoration', to: '/shop?category=04-home-mandir-decoration' },
+  { label: '08. Hindu God & Goddess Idols', to: '/shop?category=08-hindu-god-goddess-idols' },
+  { label: '11. Mala, Jaap & Spiritual Products', to: '/shop?category=11-mala-jaap-spiritual-products' },
+  { label: '12. Havan & Yagya Samagri', to: '/shop?category=12-havan-yagya-samagri' },
+  { label: '13. Festival & Special Pooja Kits', to: '/shop?category=13-festival-special-pooja-kits' },
+  { label: '14. Hindu Granth & Religious Books', to: '/shop?category=14-hindu-granth-religious-books' },
+  { label: '31. Regional Indian Pooja Samagri', to: '/shop?category=31-regional-indian-pooja-samagri' },
+  { label: '33. Wedding & Griha Pravesh Supplies', to: '/shop?category=33-wedding-griha-pravesh-special-ritual-supplies' },
 ];
 
 const PRIMARY_NAV_CATEGORIES = [
   { label: 'All Offerings', to: '/shop' },
-  { label: 'Daily & Tilak', to: '/shop?category=daily-pooja-tilak-samagri' },
-  { label: 'Diya & Ghee', to: '/shop?category=diya-batti-tel-ghee' },
-  { label: 'Agarbatti & Dhoop', to: '/shop?category=agarbatti-dhoop-kapoor-fragrance' },
-  { label: 'Pooja Bartan', to: '/shop?category=pooja-bartan-utensils' },
-  { label: 'Festival Kits', to: '/shop?category=complete-ready-to-use-pooja-kits' },
+  { label: 'Daily & Tilak', to: '/shop?category=01-daily-pooja-tilak-chandan' },
+  { label: 'Diya & Agarbatti', to: '/shop?category=02-diya-agarbatti-fragrance' },
+  { label: 'Pooja Bartan', to: '/shop?category=03-pooja-bartan-accessories' },
+  { label: 'God Idols', to: '/shop?category=08-hindu-god-goddess-idols' },
+  { label: 'Festival Kits', to: '/shop?category=13-festival-special-pooja-kits' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -57,6 +57,7 @@ export const Navbar: React.FC = () => {
 
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [navCategories, setNavCategories] = useState(FALLBACK_NAV_CATEGORIES);
   const [showDropdown, setShowDropdown] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
@@ -65,6 +66,19 @@ export const Navbar: React.FC = () => {
   const searchRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
   const catMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    apiFetch<{ categories: Array<{ slug: string; name: string }> }>('/api/categories')
+      .then((res) => {
+        if (res.categories?.length) {
+          setNavCategories([
+            { label: 'All 700 Offerings', to: '/shop' },
+            ...res.categories.map((c) => ({ label: c.name, to: `/shop?category=${c.slug}` })),
+          ]);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -346,17 +360,17 @@ export const Navbar: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#5B1A1A] text-[#FDF8F0] hover:bg-[#3F1010] text-xs font-semibold tracking-wide transition-colors cursor-pointer"
               >
                 <Menu className="w-3.5 h-3.5" />
-                <span>All 11 Categories</span>
+                <span>All 33 Categories</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${categoriesOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {categoriesOpen && (
-                <div className="absolute left-0 mt-2.5 w-72 bg-white rounded-2xl shadow-2xl border border-[#C89B3C]/30 py-2 z-50">
+                <div className="absolute left-0 mt-2.5 w-80 bg-white rounded-2xl shadow-2xl border border-[#C89B3C]/30 py-2 z-50">
                   <div className="px-4 py-2 border-b border-[#C89B3C]/15 text-[11px] font-bold uppercase tracking-wider text-[#5B1A1A]">
-                    Browse Sacred Departments
+                    Browse All 33 Departments
                   </div>
                   <div className="max-h-96 overflow-y-auto py-1">
-                    {NAV_CATEGORIES.map((item) => (
+                    {navCategories.map((item) => (
                       <Link
                         key={item.label}
                         to={item.to}
@@ -387,8 +401,8 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Drawer Navigation */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-[#C89B3C]/20 px-4 py-4 space-y-1.5 shadow-lg">
-            {NAV_CATEGORIES.map((item) => (
+          <div className="lg:hidden bg-white border-t border-[#C89B3C]/20 px-4 py-4 space-y-1.5 shadow-lg max-h-[75vh] overflow-y-auto">
+            {navCategories.map((item) => (
               <Link
                 key={item.label}
                 to={item.to}

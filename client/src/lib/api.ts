@@ -3,7 +3,7 @@ import type { SyntheticEvent } from 'react';
 const TOKEN_KEY = 'dk_token';
 
 export const API_BASE_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
-export const FALLBACK_POOJA_IMAGE = '/images/sacred-placeholder.jpg';
+export const FALLBACK_POOJA_IMAGE = '/images/devkalash/sacred-placeholder.jpg';
 
 export function resolveApiUrl(path: string): string {
   if (!API_BASE_URL || /^https?:\/\//i.test(path)) {
@@ -15,6 +15,9 @@ export function resolveApiUrl(path: string): string {
 export function resolveImageUrl(src: string): string {
   if (!src) {
     return FALLBACK_POOJA_IMAGE;
+  }
+  if (src.startsWith('/images/devkalash/')) {
+    return src;
   }
   if (/^https?:\/\//i.test(src) || src.startsWith('data:') || !API_BASE_URL) {
     return src;

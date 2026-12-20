@@ -66,7 +66,7 @@ export const AdminPage: React.FC = () => {
     price: 599,
     mrp: 799,
     stock: 25,
-    image: '/images/cat-festival-kits.jpg',
+    image: '/images/devkalash/festival-pooja-kit.jpg',
   });
 
   // New Coupon Form
@@ -160,7 +160,7 @@ export const AdminPage: React.FC = () => {
       price: p.price,
       mrp: p.mrp,
       stock: p.stock,
-      image: p.images[0] || '/images/cat-festival-kits.jpg',
+      image: p.images[0] || '/images/devkalash/festival-pooja-kit.jpg',
     });
     setShowAddProduct(true);
   };
@@ -220,7 +220,7 @@ export const AdminPage: React.FC = () => {
               price: 599,
               mrp: 799,
               stock: 25,
-              image: '/images/cat-festival-kits.jpg',
+              image: '/images/devkalash/festival-pooja-kit.jpg',
             });
             setShowAddProduct(true);
             setTab('products');

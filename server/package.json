@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "seed": "tsx src/db/seed.ts",
-    "build": "tsc && node -e \"require('fs').copyFileSync('src/db/productImagesManifest.json','dist/db/productImagesManifest.json')\"",
+    "build": "tsc && node -e \"require('fs').copyFileSync('../data/devkalash-700.json','dist/db/devkalash-700.json')\"",
     "postinstall": "npm run build",
     "start": "node dist/index.js"
   },

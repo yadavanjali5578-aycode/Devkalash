@@ -64,7 +64,7 @@ router.post('/products', (req: AuthRequest, res: Response) => {
     price,
     stock = 20,
     tags = [],
-    images = ['/images/cat-festival-kits.jpg'],
+    images = ['/images/devkalash/festival-pooja-kit.jpg'],
     isFeatured = false,
     isBestseller = false,
     isNewArrival = true,

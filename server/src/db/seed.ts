@@ -6,7 +6,11 @@ export function seedDatabase(force = false): void {
   initSchema();
 
   const existingCount = (db.prepare('SELECT COUNT(*) as count FROM products').get() as { count: number }).count;
-  if (existingCount >= PRODUCTS.length && !force) {
+  const existingCatCount = (db.prepare('SELECT COUNT(*) as count FROM categories').get() as { count: number }).count;
+  const validSkuCount = (db.prepare("SELECT COUNT(*) as count FROM products WHERE sku LIKE 'DK-%'").get() as { count: number }).count;
+
+  const isAlreadyMigrated = existingCount === PRODUCTS.length && existingCatCount === CATEGORIES.length && validSkuCount === PRODUCTS.length;
+  if (isAlreadyMigrated && !force) {
     return;
   }
 
@@ -57,23 +61,19 @@ export function seedDatabase(force = false): void {
     );
   }
 
-  // 2. Idempotent Categories Upsert + Prune Legacy Categories
-  const upsertCategory = db.prepare(
-    `INSERT INTO categories (slug, name, tagline, description, image_url, price_range, sort_order)
-     VALUES (?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(slug) DO UPDATE SET
-       name = excluded.name,
-       tagline = excluded.tagline,
-       description = excluded.description,
-       image_url = excluded.image_url,
-       price_range = excluded.price_range,
-       sort_order = excluded.sort_order`
+  // Purge legacy 328-product / old category rows cleanly before inserting 700-product catalog
+  db.exec('DELETE FROM cart_items; DELETE FROM wishlist_items; DELETE FROM products; DELETE FROM categories;');
+
+  // 2. Seed 33 Categories
+  const insertCategory = db.prepare(
+    `INSERT INTO categories (code, slug, name, tagline, description, image_url, price_range, sort_order)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
   );
 
   const categoryMap = new Map<string, number>();
-  const validCatSlugs = new Set<string>();
   for (const cat of CATEGORIES) {
-    upsertCategory.run(
+    const res = insertCategory.run(
+      cat.code,
       cat.slug,
       cat.name,
       cat.tagline,
@@ -82,58 +82,38 @@ export function seedDatabase(force = false): void {
       cat.price_range,
       cat.sort_order
     );
-    const row = db.prepare('SELECT id FROM categories WHERE slug = ?').get(cat.slug) as { id: number };
-    categoryMap.set(cat.slug, row.id);
-    validCatSlugs.add(cat.slug);
+    categoryMap.set(cat.slug, Number(res.lastInsertRowid));
   }
 
-  // 3. Idempotent 328 Products Upsert
-  const upsertProduct = db.prepare(
+  // 3. Seed ALL 700 Products with exact IDs 1..700
+  const insertProduct = db.prepare(
     `INSERT INTO products (
-      slug, title, category_id, short_description, description, material,
-      dimensions, weight, origin, usage_tip, whats_inside_json,
+      id, slug, sku, title, category_id, category_code, short_description, description, material,
+      dimensions, weight, unit, origin, usage_tip, whats_inside_json,
       mrp, price, stock, rating, review_count, tags_json, variants_json, images_json,
       is_featured, is_bestseller, is_new_arrival
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(slug) DO UPDATE SET
-      title = excluded.title,
-      category_id = excluded.category_id,
-      short_description = excluded.short_description,
-      description = excluded.description,
-      material = excluded.material,
-      dimensions = excluded.dimensions,
-      weight = excluded.weight,
-      origin = excluded.origin,
-      usage_tip = excluded.usage_tip,
-      whats_inside_json = excluded.whats_inside_json,
-      mrp = excluded.mrp,
-      price = excluded.price,
-      stock = excluded.stock,
-      tags_json = excluded.tags_json,
-      variants_json = excluded.variants_json,
-      images_json = excluded.images_json,
-      is_featured = excluded.is_featured,
-      is_bestseller = excluded.is_bestseller,
-      is_new_arrival = excluded.is_new_arrival`
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
 
-  const validProductSlugs = new Set<string>();
   const seededProducts: Array<{ id: number; slug: string; title: string; price: number; image: string }> = [];
 
   for (const p of PRODUCTS) {
     const categoryId = categoryMap.get(p.categorySlug);
     if (!categoryId) continue;
-    validProductSlugs.add(p.slug);
 
-    upsertProduct.run(
+    insertProduct.run(
+      p.id,
       p.slug,
+      p.sku,
       p.title,
       categoryId,
+      p.categoryCode,
       p.short_description,
       p.description,
       p.material,
       p.dimensions,
       p.weight,
+      p.unit,
       p.origin,
       p.usage_tip,
       JSON.stringify(p.whats_inside),
@@ -150,9 +130,8 @@ export function seedDatabase(force = false): void {
       p.is_new_arrival ? 1 : 0
     );
 
-    const row = db.prepare('SELECT id FROM products WHERE slug = ?').get(p.slug) as { id: number };
     seededProducts.push({
-      id: row.id,
+      id: p.id,
       slug: p.slug,
       title: p.title,
       price: p.price,
@@ -160,30 +139,13 @@ export function seedDatabase(force = false): void {
     });
   }
 
-  // Remove any legacy pre-328 slugs or stale categories if upgrading from older seed
-  const allDbProducts = db.prepare('SELECT id, slug FROM products').all() as Array<{ id: number; slug: string }>;
-  const deleteProductStmt = db.prepare('DELETE FROM products WHERE id = ?');
-  for (const row of allDbProducts) {
-    if (!validProductSlugs.has(row.slug)) {
-      deleteProductStmt.run(row.id);
-    }
-  }
-
-  const allDbCategories = db.prepare('SELECT id, slug FROM categories').all() as Array<{ id: number; slug: string }>;
-  const deleteCatStmt = db.prepare('DELETE FROM categories WHERE id = ?');
-  for (const catRow of allDbCategories) {
-    if (!validCatSlugs.has(catRow.slug)) {
-      deleteCatStmt.run(catRow.id);
-    }
-  }
-
-  // 4. Seed Reviews Idempotently (only if product has 0 reviews)
+  // 4. Seed Reviews Idempotently (sample reviews across flagship items)
   const sampleReviews = [
     {
       author: 'Meenakshi Iyer',
       rating: 5,
       title: 'Temple-grade purity right out of the box',
-      comment: 'The craftsmanship and packaging exceeded expectations. Everything arrived safely wrapped in butter paper with zero plastic clutter.',
+      comment: 'The craftsmanship and packaging exceeded expectations. Everything arrived safely wrapped with zero clutter.',
     },
     {
       author: 'Rajeshwari Kulkarni',
@@ -195,7 +157,7 @@ export function seedDatabase(force = false): void {
       author: 'Siddharth Malhotra',
       rating: 4,
       title: 'Thoughtfully curated & gift-worthy',
-      comment: 'Ordered for my parents housewarming. The packaging and printed Vidhi notes made the morning pooja effortless.',
+      comment: 'Ordered for our family ceremony. Clean packaging and authentic temple quality.',
     },
   ];
 
@@ -205,14 +167,12 @@ export function seedDatabase(force = false): void {
      VALUES (?, ?, ?, ?, ?, ?, 1)`
   );
 
-  for (let i = 0; i < seededProducts.length; i++) {
+  for (let i = 0; i < Math.min(seededProducts.length, 60); i++) {
     const prod = seededProducts[i];
     const revCount = (checkReviewStmt.get(prod.id) as { cnt: number }).cnt;
     if (revCount === 0) {
       const r1 = sampleReviews[i % sampleReviews.length];
-      const r2 = sampleReviews[(i + 1) % sampleReviews.length];
       insertReview.run(prod.id, customer.id, r1.author, r1.rating, r1.title, r1.comment);
-      insertReview.run(prod.id, customer2.id, r2.author, r2.rating, r2.title, r2.comment);
     }
   }
 
@@ -260,10 +220,10 @@ export function seedDatabase(force = false): void {
       pincode: '110003',
     });
 
-    const pThali = seededProducts.find((p) => p.slug.includes('brass-pooja-thali-set')) || seededProducts[0];
-    const pKapoor = seededProducts.find((p) => p.slug.includes('bhimseni-kapoor')) || seededProducts[1];
-    const pDiwali = seededProducts.find((p) => p.slug.includes('diwali-mahalakshmi-pooja-kit')) || seededProducts[2];
-    const pGriha = seededProducts.find((p) => p.slug.includes('griha-pravesh-pooja-kit')) || seededProducts[3];
+    const pThali = seededProducts.find((p) => p.slug === 'brass-pooja-thali') || seededProducts[0];
+    const pKapoor = seededProducts.find((p) => p.slug === 'bhimseni-kapoor') || seededProducts[1];
+    const pDiwali = seededProducts.find((p) => p.slug === 'diwali-lakshmi-pooja-kit') || seededProducts[2];
+    const pGriha = seededProducts.find((p) => p.slug === 'griha-pravesh-pooja-kit') || seededProducts[3];
 
     const sub1 = pThali.price + pKapoor.price;
     const ord1 = insertOrder.run(
@@ -282,8 +242,8 @@ export function seedDatabase(force = false): void {
       'Delivered cleanly to recipient in Koregaon Park, Pune',
       '2026-12-08 10:15:00'
     );
-    insertOrderItem.run(Number(ord1.lastInsertRowid), pThali.id, pThali.title, pThali.image, '12-Inch 9-Piece', pThali.price, 1, pThali.price);
-    insertOrderItem.run(Number(ord1.lastInsertRowid), pKapoor.id, pKapoor.title, pKapoor.image, '150g Jar', pKapoor.price, 1, pKapoor.price);
+    insertOrderItem.run(Number(ord1.lastInsertRowid), pThali.id, pThali.title, pThali.image, '1 Piece', pThali.price, 1, pThali.price);
+    insertOrderItem.run(Number(ord1.lastInsertRowid), pKapoor.id, pKapoor.title, pKapoor.image, '100 g Pack', pKapoor.price, 1, pKapoor.price);
 
     const ord2 = insertOrder.run(
       'DK-2026-1035',
@@ -298,10 +258,10 @@ export function seedDatabase(force = false): void {
       'Paid',
       'Standard',
       addr1,
-      'Dispatched from Varanasi Heritage Hub via BlueDart Sacred Logistics',
+      'Dispatched from Varanasi Heritage Hub via DevKalash Sacred Logistics',
       '2026-12-15 14:40:00'
     );
-    insertOrderItem.run(Number(ord2.lastInsertRowid), pDiwali.id, pDiwali.title, pDiwali.image, 'Single Family Trunk', pDiwali.price, 1, pDiwali.price);
+    insertOrderItem.run(Number(ord2.lastInsertRowid), pDiwali.id, pDiwali.title, pDiwali.image, '1 Complete Kit', pDiwali.price, 1, pDiwali.price);
 
     const ord3 = insertOrder.run(
       'DK-2026-1041',
@@ -319,7 +279,7 @@ export function seedDatabase(force = false): void {
       'Sanitized, quality-checked and sealed in protective trunk',
       '2026-12-17 09:20:00'
     );
-    insertOrderItem.run(Number(ord3.lastInsertRowid), pGriha.id, pGriha.title, pGriha.image, '42-Item Grand Trunk', pGriha.price, 1, pGriha.price);
+    insertOrderItem.run(Number(ord3.lastInsertRowid), pGriha.id, pGriha.title, pGriha.image, '1 Complete Kit', pGriha.price, 1, pGriha.price);
   }
 }
 
