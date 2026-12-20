@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useStore } from '../context/StoreContext';
-import { apiFetch, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
+import { apiFetch, dedupeProducts, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 
 interface Suggestion {
   id: number;
@@ -105,7 +105,7 @@ export const Navbar: React.FC = () => {
     const timer = setTimeout(() => {
       apiFetch<{ suggestions: Suggestion[] }>(`/api/products/search-suggestions?q=${encodeURIComponent(q)}`)
         .then((res) => {
-          setSuggestions(res.suggestions);
+          setSuggestions(dedupeProducts(res.suggestions));
           setShowDropdown(true);
         })
         .catch(() => setSuggestions([]));

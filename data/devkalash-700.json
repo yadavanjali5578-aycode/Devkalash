@@ -204,7 +204,7 @@
       "rating": 4.8,
       "reviewCount": 44,
       "inStock": true,
-      "image": "/images/devkalash/roli-powder.jpg"
+      "image": "/images/devkalash/kesari-tilak.jpg"
     },
     {
       "id": 3,
@@ -240,7 +240,7 @@
       "rating": 5,
       "reviewCount": 70,
       "inStock": true,
-      "image": "/images/devkalash/haldi-turmeric.jpg"
+      "image": "/images/devkalash/wild-turmeric-chandan.jpg"
     },
     {
       "id": 5,
@@ -276,7 +276,7 @@
       "rating": 4.7,
       "reviewCount": 96,
       "inStock": true,
-      "image": "/images/devkalash/kumkum-tilak.jpg"
+      "image": "/images/devkalash/sindoor-orange.jpg"
     },
     {
       "id": 7,
@@ -294,7 +294,7 @@
       "rating": 4.8,
       "reviewCount": 109,
       "inStock": true,
-      "image": "/images/devkalash/roli-powder.jpg"
+      "image": "/images/devkalash/kumkum-tilak.jpg"
     },
     {
       "id": 8,
@@ -330,7 +330,7 @@
       "rating": 5,
       "reviewCount": 135,
       "inStock": true,
-      "image": "/images/devkalash/wild-turmeric-chandan.jpg"
+      "image": "/images/devkalash/safed-chandan-powder.jpg"
     },
     {
       "id": 10,
@@ -348,7 +348,7 @@
       "rating": 4.6,
       "reviewCount": 148,
       "inStock": true,
-      "image": "/images/devkalash/haldi-turmeric.jpg"
+      "image": "/images/devkalash/lal-chandan-powder.jpg"
     },
     {
       "id": 11,
@@ -366,7 +366,7 @@
       "rating": 4.7,
       "reviewCount": 161,
       "inStock": true,
-      "image": "/images/devkalash/kumkum-tilak.jpg"
+      "image": "/images/devkalash/peela-chandan.jpg"
     },
     {
       "id": 12,
@@ -402,7 +402,7 @@
       "rating": 4.9,
       "reviewCount": 187,
       "inStock": true,
-      "image": "/images/devkalash/wild-turmeric-chandan.jpg"
+      "image": "/images/devkalash/peela-chandan.jpg"
     },
     {
       "id": 14,
@@ -420,7 +420,7 @@
       "rating": 5,
       "reviewCount": 20,
       "inStock": true,
-      "image": "/images/devkalash/haldi-turmeric.jpg"
+      "image": "/images/devkalash/safed-chandan-powder.jpg"
     },
     {
       "id": 15,
@@ -438,7 +438,7 @@
       "rating": 4.6,
       "reviewCount": 33,
       "inStock": true,
-      "image": "/images/devkalash/akshat-rice.jpg"
+      "image": "/images/devkalash/jau-barley.jpg"
     },
     {
       "id": 16,
@@ -510,7 +510,7 @@
       "rating": 5,
       "reviewCount": 85,
       "inStock": true,
-      "image": "/images/devkalash/roli-powder.jpg"
+      "image": "/images/devkalash/wild-turmeric-chandan.jpg"
     },
     {
       "id": 20,
@@ -546,7 +546,7 @@
       "rating": 4.7,
       "reviewCount": 111,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/lambi-batti-wick.jpg"
     },
     {
       "id": 22,
@@ -564,7 +564,7 @@
       "rating": 4.8,
       "reviewCount": 124,
       "inStock": true,
-      "image": "/images/devkalash/janeu-thread.jpg"
+      "image": "/images/devkalash/cotton-batti.jpg"
     },
     {
       "id": 23,
@@ -582,7 +582,7 @@
       "rating": 4.9,
       "reviewCount": 137,
       "inStock": true,
-      "image": "/images/devkalash/ghee-batti-diya.jpg"
+      "image": "/images/devkalash/kalava-batti-diya.jpg"
     },
     {
       "id": 24,
@@ -600,7 +600,7 @@
       "rating": 5,
       "reviewCount": 150,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/phool-batti-wicks.jpg"
     },
     {
       "id": 25,
@@ -618,7 +618,7 @@
       "rating": 4.6,
       "reviewCount": 163,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/ghee-batti-diya.jpg"
     },
     {
       "id": 26,
@@ -636,7 +636,7 @@
       "rating": 4.7,
       "reviewCount": 176,
       "inStock": true,
-      "image": "/images/devkalash/brass-kuber-diya.jpg"
+      "image": "/images/devkalash/wax-free-diya-jar.jpg"
     },
     {
       "id": 27,
@@ -654,7 +654,7 @@
       "rating": 4.8,
       "reviewCount": 189,
       "inStock": true,
-      "image": "/images/devkalash/silver-diya.jpg"
+      "image": "/images/devkalash/brass-diya.jpg"
     },
     {
       "id": 28,
@@ -672,7 +672,7 @@
       "rating": 4.9,
       "reviewCount": 22,
       "inStock": true,
-      "image": "/images/devkalash/mitti-diya.jpg"
+      "image": "/images/devkalash/chaumukhi-diya.jpg"
     },
     {
       "id": 29,
@@ -690,7 +690,7 @@
       "rating": 5,
       "reviewCount": 35,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-pancharti.jpg"
     },
     {
       "id": 30,
@@ -726,7 +726,7 @@
       "rating": 4.7,
       "reviewCount": 61,
       "inStock": true,
-      "image": "/images/devkalash/brass-pancharti.jpg"
+      "image": "/images/devkalash/brass-lotus-diya.jpg"
     },
     {
       "id": 32,
@@ -762,7 +762,7 @@
       "rating": 4.9,
       "reviewCount": 87,
       "inStock": true,
-      "image": "/images/devkalash/pooja-oils.jpg"
+      "image": "/images/devkalash/coconut-oil-coconut.jpg"
     },
     {
       "id": 34,
@@ -780,7 +780,7 @@
       "rating": 5,
       "reviewCount": 100,
       "inStock": true,
-      "image": "/images/devkalash/coconut-oil-coconut.jpg"
+      "image": "/images/devkalash/pooja-oils.jpg"
     },
     {
       "id": 35,
@@ -798,7 +798,7 @@
       "rating": 4.6,
       "reviewCount": 113,
       "inStock": true,
-      "image": "/images/devkalash/camphor-tablets.jpg"
+      "image": "/images/devkalash/brass-kapoor-aarti.jpg"
     },
     {
       "id": 36,
@@ -816,7 +816,7 @@
       "rating": 4.7,
       "reviewCount": 126,
       "inStock": true,
-      "image": "/images/devkalash/brass-kapoor-aarti.jpg"
+      "image": "/images/devkalash/camphor-tablets.jpg"
     },
     {
       "id": 37,
@@ -834,7 +834,7 @@
       "rating": 4.8,
       "reviewCount": 139,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/kalava-batti-diya.jpg"
     },
     {
       "id": 38,
@@ -852,7 +852,7 @@
       "rating": 4.9,
       "reviewCount": 152,
       "inStock": true,
-      "image": "/images/devkalash/janeu-thread.jpg"
+      "image": "/images/devkalash/lambi-batti-wick.jpg"
     },
     {
       "id": 39,
@@ -870,7 +870,7 @@
       "rating": 5,
       "reviewCount": 165,
       "inStock": true,
-      "image": "/images/devkalash/incense-agarbatti.jpg"
+      "image": "/images/devkalash/raw-loban.jpg"
     },
     {
       "id": 40,
@@ -888,7 +888,7 @@
       "rating": 4.6,
       "reviewCount": 178,
       "inStock": true,
-      "image": "/images/devkalash/loban-agarbatti.jpg"
+      "image": "/images/devkalash/sambrani-cups.jpg"
     },
     {
       "id": 41,
@@ -906,7 +906,7 @@
       "rating": 4.7,
       "reviewCount": 191,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/karwa-chauth-chhalni.jpg"
     },
     {
       "id": 42,
@@ -924,7 +924,7 @@
       "rating": 4.8,
       "reviewCount": 24,
       "inStock": true,
-      "image": "/images/devkalash/steel-thali.jpg"
+      "image": "/images/devkalash/brass-thali.jpg"
     },
     {
       "id": 43,
@@ -978,7 +978,7 @@
       "rating": 4.6,
       "reviewCount": 63,
       "inStock": true,
-      "image": "/images/devkalash/brass-chandan-katori.jpg"
+      "image": "/images/devkalash/copper-panchpatra.jpg"
     },
     {
       "id": 46,
@@ -1014,7 +1014,7 @@
       "rating": 4.8,
       "reviewCount": 89,
       "inStock": true,
-      "image": "/images/devkalash/brass-kalash.jpg"
+      "image": "/images/devkalash/copper-surya-lota.jpg"
     },
     {
       "id": 48,
@@ -1032,7 +1032,7 @@
       "rating": 4.9,
       "reviewCount": 102,
       "inStock": true,
-      "image": "/images/devkalash/brass-kamandal.jpg"
+      "image": "/images/devkalash/karwa-chauth-karwa.jpg"
     },
     {
       "id": 49,
@@ -1068,7 +1068,7 @@
       "rating": 4.6,
       "reviewCount": 128,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/brass-kalash.jpg"
     },
     {
       "id": 51,
@@ -1140,7 +1140,7 @@
       "rating": 5,
       "reviewCount": 180,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-ekarti-diya.jpg"
     },
     {
       "id": 55,
@@ -1158,7 +1158,7 @@
       "rating": 4.6,
       "reviewCount": 193,
       "inStock": true,
-      "image": "/images/devkalash/kapoor-dani.jpg"
+      "image": "/images/devkalash/wooden-ash-catcher.jpg"
     },
     {
       "id": 56,
@@ -1176,7 +1176,7 @@
       "rating": 4.7,
       "reviewCount": 26,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/ganesh-shankh.jpg"
     },
     {
       "id": 57,
@@ -1194,7 +1194,7 @@
       "rating": 4.8,
       "reviewCount": 39,
       "inStock": true,
-      "image": "/images/devkalash/steel-thali.jpg"
+      "image": "/images/devkalash/brass-haldi-dibbi.jpg"
     },
     {
       "id": 58,
@@ -1212,7 +1212,7 @@
       "rating": 4.9,
       "reviewCount": 52,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/havan-sruva-spoon.jpg"
     },
     {
       "id": 59,
@@ -1230,7 +1230,7 @@
       "rating": 5,
       "reviewCount": 65,
       "inStock": true,
-      "image": "/images/devkalash/brass-bhog-plate.jpg"
+      "image": "/images/devkalash/copper-pooja-thali.jpg"
     },
     {
       "id": 60,
@@ -1248,7 +1248,7 @@
       "rating": 4.6,
       "reviewCount": 78,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/mini-khalbatta.jpg"
     },
     {
       "id": 61,
@@ -1266,7 +1266,7 @@
       "rating": 4.7,
       "reviewCount": 91,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/pooja-organizer-box.jpg"
     },
     {
       "id": 62,
@@ -1284,7 +1284,7 @@
       "rating": 4.8,
       "reviewCount": 104,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/marble-home-mandir.jpg"
     },
     {
       "id": 63,
@@ -1302,7 +1302,7 @@
       "rating": 4.9,
       "reviewCount": 117,
       "inStock": true,
-      "image": "/images/devkalash/brass-hanging-bell.jpg"
+      "image": "/images/devkalash/brass-nilavilakku.jpg"
     },
     {
       "id": 64,
@@ -1320,7 +1320,7 @@
       "rating": 5,
       "reviewCount": 130,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/brass-kalash-stand.jpg"
     },
     {
       "id": 65,
@@ -1338,7 +1338,7 @@
       "rating": 4.6,
       "reviewCount": 143,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/home-mandir.jpg"
     },
     {
       "id": 66,
@@ -1356,7 +1356,7 @@
       "rating": 4.7,
       "reviewCount": 156,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/temple-donation-box.jpg"
     },
     {
       "id": 67,
@@ -1374,7 +1374,7 @@
       "rating": 4.8,
       "reviewCount": 169,
       "inStock": true,
-      "image": "/images/devkalash/brass-hanging-bell.jpg"
+      "image": "/images/devkalash/wooden-wall-mandir.jpg"
     },
     {
       "id": 68,
@@ -1392,7 +1392,7 @@
       "rating": 4.9,
       "reviewCount": 182,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/dhoti-gamcha-set.jpg"
     },
     {
       "id": 69,
@@ -1410,7 +1410,7 @@
       "rating": 5,
       "reviewCount": 195,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/gomukhi-mala-bag.jpg"
     },
     {
       "id": 70,
@@ -1428,7 +1428,7 @@
       "rating": 4.6,
       "reviewCount": 28,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/mata-rani-chunri.jpg"
     },
     {
       "id": 71,
@@ -1446,7 +1446,7 @@
       "rating": 4.7,
       "reviewCount": 41,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/saffron-silk-cloth.jpg"
     },
     {
       "id": 72,
@@ -1464,7 +1464,7 @@
       "rating": 4.8,
       "reviewCount": 54,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/marble-idols-yantra.jpg"
     },
     {
       "id": 73,
@@ -1500,7 +1500,7 @@
       "rating": 5,
       "reviewCount": 80,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/wooden-floor-mandir.jpg"
     },
     {
       "id": 75,
@@ -1518,7 +1518,7 @@
       "rating": 4.6,
       "reviewCount": 93,
       "inStock": true,
-      "image": "/images/devkalash/brass-hanging-bell.jpg"
+      "image": "/images/devkalash/wooden-chowki-bajot.jpg"
     },
     {
       "id": 76,
@@ -1536,7 +1536,7 @@
       "rating": 4.7,
       "reviewCount": 106,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/red-chowki-cloth.jpg"
     },
     {
       "id": 77,
@@ -1554,7 +1554,7 @@
       "rating": 4.8,
       "reviewCount": 119,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/brass-phool-daliya.jpg"
     },
     {
       "id": 78,
@@ -1572,7 +1572,7 @@
       "rating": 4.9,
       "reviewCount": 132,
       "inStock": true,
-      "image": "/images/devkalash/marigold-garland.jpg"
+      "image": "/images/devkalash/bamboo-flower-basket.jpg"
     },
     {
       "id": 79,
@@ -1590,7 +1590,7 @@
       "rating": 5,
       "reviewCount": 145,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/blouse-piece-silk.jpg"
     },
     {
       "id": 80,
@@ -1608,7 +1608,7 @@
       "rating": 4.6,
       "reviewCount": 158,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/kusha-aasan.jpg"
     },
     {
       "id": 81,
@@ -1626,7 +1626,7 @@
       "rating": 4.7,
       "reviewCount": 171,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/chameli-jasmine.jpg"
     },
     {
       "id": 82,
@@ -1644,7 +1644,7 @@
       "rating": 4.8,
       "reviewCount": 184,
       "inStock": true,
-      "image": "/images/devkalash/marigold-garland.jpg"
+      "image": "/images/devkalash/alta-bottle.jpg"
     },
     {
       "id": 83,
@@ -1662,7 +1662,7 @@
       "rating": 4.9,
       "reviewCount": 197,
       "inStock": true,
-      "image": "/images/devkalash/pooja-ittar.jpg"
+      "image": "/images/devkalash/kewra-jal-bottle.jpg"
     },
     {
       "id": 84,
@@ -1680,7 +1680,7 @@
       "rating": 5,
       "reviewCount": 30,
       "inStock": true,
-      "image": "/images/devkalash/jasmine-garland.jpg"
+      "image": "/images/devkalash/marigold-garland.jpg"
     },
     {
       "id": 85,
@@ -1698,7 +1698,7 @@
       "rating": 4.6,
       "reviewCount": 43,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/vat-savitri-pankha.jpg"
     },
     {
       "id": 86,
@@ -1716,7 +1716,7 @@
       "rating": 4.7,
       "reviewCount": 56,
       "inStock": true,
-      "image": "/images/devkalash/marigold-garland.jpg"
+      "image": "/images/devkalash/jasmine-garland.jpg"
     },
     {
       "id": 87,
@@ -1734,7 +1734,7 @@
       "rating": 4.8,
       "reviewCount": 69,
       "inStock": true,
-      "image": "/images/devkalash/durva-grass.jpg"
+      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
     },
     {
       "id": 88,
@@ -1752,7 +1752,7 @@
       "rating": 4.9,
       "reviewCount": 82,
       "inStock": true,
-      "image": "/images/devkalash/jasmine-garland.jpg"
+      "image": "/images/devkalash/door-toran.jpg"
     },
     {
       "id": 89,
@@ -1770,7 +1770,7 @@
       "rating": 5,
       "reviewCount": 95,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/chameli-jasmine.jpg"
     },
     {
       "id": 90,
@@ -1788,7 +1788,7 @@
       "rating": 4.6,
       "reviewCount": 108,
       "inStock": true,
-      "image": "/images/devkalash/marigold-garland.jpg"
+      "image": "/images/devkalash/vat-savitri-pankha.jpg"
     },
     {
       "id": 91,
@@ -1824,7 +1824,7 @@
       "rating": 4.8,
       "reviewCount": 134,
       "inStock": true,
-      "image": "/images/devkalash/jasmine-garland.jpg"
+      "image": "/images/devkalash/brass-phool-daliya.jpg"
     },
     {
       "id": 93,
@@ -1842,7 +1842,7 @@
       "rating": 4.9,
       "reviewCount": 147,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/bamboo-flower-basket.jpg"
     },
     {
       "id": 94,
@@ -1860,7 +1860,7 @@
       "rating": 5,
       "reviewCount": 160,
       "inStock": true,
-      "image": "/images/devkalash/marigold-garland.jpg"
+      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
     },
     {
       "id": 95,
@@ -1878,7 +1878,7 @@
       "rating": 4.6,
       "reviewCount": 173,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/tulsi-jap-mala.jpg"
     },
     {
       "id": 96,
@@ -1896,7 +1896,7 @@
       "rating": 4.7,
       "reviewCount": 186,
       "inStock": true,
-      "image": "/images/devkalash/jasmine-garland.jpg"
+      "image": "/images/devkalash/alta-bottle.jpg"
     },
     {
       "id": 97,
@@ -1914,7 +1914,7 @@
       "rating": 4.8,
       "reviewCount": 19,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/jasmine-garland.jpg"
     },
     {
       "id": 98,
@@ -1950,7 +1950,7 @@
       "rating": 5,
       "reviewCount": 45,
       "inStock": true,
-      "image": "/images/devkalash/durva-grass.jpg"
+      "image": "/images/devkalash/door-toran.jpg"
     },
     {
       "id": 100,
@@ -1968,7 +1968,7 @@
       "rating": 4.6,
       "reviewCount": 58,
       "inStock": true,
-      "image": "/images/devkalash/jasmine-garland.jpg"
+      "image": "/images/devkalash/vat-savitri-pankha.jpg"
     },
     {
       "id": 101,
@@ -1986,7 +1986,7 @@
       "rating": 4.7,
       "reviewCount": 71,
       "inStock": true,
-      "image": "/images/devkalash/panchmeva-prasad.jpg"
+      "image": "/images/devkalash/cashews-kaju.jpg"
     },
     {
       "id": 102,
@@ -2004,7 +2004,7 @@
       "rating": 4.8,
       "reviewCount": 84,
       "inStock": true,
-      "image": "/images/devkalash/mishri-sugar.jpg"
+      "image": "/images/devkalash/cloves-laung.jpg"
     },
     {
       "id": 103,
@@ -2022,7 +2022,7 @@
       "rating": 4.9,
       "reviewCount": 97,
       "inStock": true,
-      "image": "/images/devkalash/akshat-rice.jpg"
+      "image": "/images/devkalash/sabudana-bowls.jpg"
     },
     {
       "id": 104,
@@ -2040,7 +2040,7 @@
       "rating": 5,
       "reviewCount": 110,
       "inStock": true,
-      "image": "/images/devkalash/batasha-prasad.jpg"
+      "image": "/images/devkalash/raisins-kishmish.jpg"
     },
     {
       "id": 105,
@@ -2058,7 +2058,7 @@
       "rating": 4.6,
       "reviewCount": 123,
       "inStock": true,
-      "image": "/images/devkalash/panchmeva-prasad.jpg"
+      "image": "/images/devkalash/batasha-prasad.jpg"
     },
     {
       "id": 106,
@@ -2076,7 +2076,7 @@
       "rating": 4.7,
       "reviewCount": 136,
       "inStock": true,
-      "image": "/images/devkalash/mishri-sugar.jpg"
+      "image": "/images/devkalash/elaichi-dana-prasad.jpg"
     },
     {
       "id": 107,
@@ -2094,7 +2094,7 @@
       "rating": 4.8,
       "reviewCount": 149,
       "inStock": true,
-      "image": "/images/devkalash/makhana-bowl.jpg"
+      "image": "/images/devkalash/kuttu-flour-bowl.jpg"
     },
     {
       "id": 108,
@@ -2112,7 +2112,7 @@
       "rating": 4.9,
       "reviewCount": 162,
       "inStock": true,
-      "image": "/images/devkalash/batasha-prasad.jpg"
+      "image": "/images/devkalash/revdi-tilkut-prasad.jpg"
     },
     {
       "id": 109,
@@ -2130,7 +2130,7 @@
       "rating": 5,
       "reviewCount": 175,
       "inStock": true,
-      "image": "/images/devkalash/panchmeva-prasad.jpg"
+      "image": "/images/devkalash/cardamom-elaichi.jpg"
     },
     {
       "id": 110,
@@ -2148,7 +2148,7 @@
       "rating": 4.6,
       "reviewCount": 188,
       "inStock": true,
-      "image": "/images/devkalash/coconut-oil-coconut.jpg"
+      "image": "/images/devkalash/dry-coconut-gola.jpg"
     },
     {
       "id": 111,
@@ -2166,7 +2166,7 @@
       "rating": 4.7,
       "reviewCount": 21,
       "inStock": true,
-      "image": "/images/devkalash/dry-coconut-gola.jpg"
+      "image": "/images/devkalash/khopra-coconut.jpg"
     },
     {
       "id": 112,
@@ -2184,7 +2184,7 @@
       "rating": 4.8,
       "reviewCount": 34,
       "inStock": true,
-      "image": "/images/devkalash/mishri-sugar.jpg"
+      "image": "/images/devkalash/coconut-oil-coconut.jpg"
     },
     {
       "id": 113,
@@ -2202,7 +2202,7 @@
       "rating": 4.9,
       "reviewCount": 47,
       "inStock": true,
-      "image": "/images/devkalash/panchmeva-prasad.jpg"
+      "image": "/images/devkalash/supari-betel-nuts.jpg"
     },
     {
       "id": 114,
@@ -2220,7 +2220,7 @@
       "rating": 5,
       "reviewCount": 60,
       "inStock": true,
-      "image": "/images/devkalash/batasha-prasad.jpg"
+      "image": "/images/devkalash/shakkar-mishri-bowl.jpg"
     },
     {
       "id": 115,
@@ -2238,7 +2238,7 @@
       "rating": 4.6,
       "reviewCount": 73,
       "inStock": true,
-      "image": "/images/devkalash/makhana-bowl.jpg"
+      "image": "/images/devkalash/panchmeva-prasad.jpg"
     },
     {
       "id": 116,
@@ -2274,7 +2274,7 @@
       "rating": 4.8,
       "reviewCount": 99,
       "inStock": true,
-      "image": "/images/devkalash/panchmeva-prasad.jpg"
+      "image": "/images/devkalash/makhana-bowl.jpg"
     },
     {
       "id": 118,
@@ -2292,7 +2292,7 @@
       "rating": 4.9,
       "reviewCount": 112,
       "inStock": true,
-      "image": "/images/devkalash/batasha-prasad.jpg"
+      "image": "/images/devkalash/modak-prasad.jpg"
     },
     {
       "id": 119,
@@ -2310,7 +2310,7 @@
       "rating": 5,
       "reviewCount": 125,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/bhoomi-kalash-kit.jpg"
     },
     {
       "id": 120,
@@ -2328,7 +2328,7 @@
       "rating": 4.6,
       "reviewCount": 138,
       "inStock": true,
-      "image": "/images/devkalash/mishri-sugar.jpg"
+      "image": "/images/devkalash/brass-shankh-stand.jpg"
     },
     {
       "id": 121,
@@ -2364,7 +2364,7 @@
       "rating": 4.8,
       "reviewCount": 164,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/gomutra-bottle.jpg"
     },
     {
       "id": 123,
@@ -2382,7 +2382,7 @@
       "rating": 4.9,
       "reviewCount": 177,
       "inStock": true,
-      "image": "/images/devkalash/brass-urli-vessel.jpg"
+      "image": "/images/devkalash/kewra-jal-bottle.jpg"
     },
     {
       "id": 124,
@@ -2400,7 +2400,7 @@
       "rating": 5,
       "reviewCount": 190,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/kala-dhaga-spool.jpg"
     },
     {
       "id": 125,
@@ -2418,7 +2418,7 @@
       "rating": 4.6,
       "reviewCount": 23,
       "inStock": true,
-      "image": "/images/devkalash/janeu-thread.jpg"
+      "image": "/images/devkalash/kaccha-soot-thread.jpg"
     },
     {
       "id": 126,
@@ -2436,7 +2436,7 @@
       "rating": 4.7,
       "reviewCount": 36,
       "inStock": true,
-      "image": "/images/devkalash/ghee-batti-diya.jpg"
+      "image": "/images/devkalash/janeu-thread.jpg"
     },
     {
       "id": 127,
@@ -2454,7 +2454,7 @@
       "rating": 4.8,
       "reviewCount": 49,
       "inStock": true,
-      "image": "/images/devkalash/sacred-water-ittar.jpg"
+      "image": "/images/devkalash/raksha-sutra-thread.jpg"
     },
     {
       "id": 128,
@@ -2472,7 +2472,7 @@
       "rating": 4.9,
       "reviewCount": 62,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/kalava-batti-diya.jpg"
     },
     {
       "id": 129,
@@ -2490,7 +2490,7 @@
       "rating": 5,
       "reviewCount": 75,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/shani-naal.jpg"
     },
     {
       "id": 130,
@@ -2508,7 +2508,7 @@
       "rating": 4.6,
       "reviewCount": 88,
       "inStock": true,
-      "image": "/images/devkalash/kuber-yantra-kit.jpg"
+      "image": "/images/devkalash/peeli-kaudi.jpg"
     },
     {
       "id": 131,
@@ -2526,7 +2526,7 @@
       "rating": 4.7,
       "reviewCount": 101,
       "inStock": true,
-      "image": "/images/devkalash/gomti-chakra.jpg"
+      "image": "/images/devkalash/safed-kaudi-shells.jpg"
     },
     {
       "id": 132,
@@ -2562,7 +2562,7 @@
       "rating": 4.9,
       "reviewCount": 127,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/panchdhatu-kada.jpg"
     },
     {
       "id": 134,
@@ -2580,7 +2580,7 @@
       "rating": 5,
       "reviewCount": 140,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/brass-hanging-bell.jpg"
     },
     {
       "id": 135,
@@ -2616,7 +2616,7 @@
       "rating": 4.7,
       "reviewCount": 166,
       "inStock": true,
-      "image": "/images/devkalash/gomti-chakra.jpg"
+      "image": "/images/devkalash/tilak-stamps-coins.jpg"
     },
     {
       "id": 137,
@@ -2634,7 +2634,7 @@
       "rating": 4.8,
       "reviewCount": 179,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/gomti-chakra.jpg"
     },
     {
       "id": 138,
@@ -2652,7 +2652,7 @@
       "rating": 4.9,
       "reviewCount": 192,
       "inStock": true,
-      "image": "/images/devkalash/sacred-water-ittar.jpg"
+      "image": "/images/devkalash/akshat-rice.jpg"
     },
     {
       "id": 139,
@@ -2670,7 +2670,7 @@
       "rating": 5,
       "reviewCount": 25,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/brass-kamandal.jpg"
     },
     {
       "id": 140,
@@ -2688,7 +2688,7 @@
       "rating": 4.6,
       "reviewCount": 38,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/pitru-tarpan-kit.jpg"
     },
     {
       "id": 141,
@@ -2706,7 +2706,7 @@
       "rating": 4.7,
       "reviewCount": 51,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/shivling-shiva.jpg"
     },
     {
       "id": 142,
@@ -2724,7 +2724,7 @@
       "rating": 4.8,
       "reviewCount": 64,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/krishna-murti.jpg"
     },
     {
       "id": 143,
@@ -2760,7 +2760,7 @@
       "rating": 5,
       "reviewCount": 90,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/ganesh-murti.jpg"
     },
     {
       "id": 145,
@@ -2778,7 +2778,7 @@
       "rating": 4.6,
       "reviewCount": 103,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/marble-idols-yantra.jpg"
     },
     {
       "id": 146,
@@ -2814,7 +2814,7 @@
       "rating": 4.8,
       "reviewCount": 129,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/krishna-murti.jpg"
     },
     {
       "id": 148,
@@ -2832,7 +2832,7 @@
       "rating": 4.9,
       "reviewCount": 142,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
     },
     {
       "id": 149,
@@ -2940,7 +2940,7 @@
       "rating": 5,
       "reviewCount": 40,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/marble-home-mandir.jpg"
     },
     {
       "id": 155,
@@ -2958,7 +2958,7 @@
       "rating": 4.6,
       "reviewCount": 53,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/tilak-stamps-coins.jpg"
     },
     {
       "id": 156,
@@ -2976,7 +2976,7 @@
       "rating": 4.7,
       "reviewCount": 66,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
     },
     {
       "id": 157,
@@ -2994,7 +2994,7 @@
       "rating": 4.8,
       "reviewCount": 79,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/marble-home-mandir.jpg"
     },
     {
       "id": 158,
@@ -3012,7 +3012,7 @@
       "rating": 4.9,
       "reviewCount": 92,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/tilak-stamps-coins.jpg"
     },
     {
       "id": 159,
@@ -3030,7 +3030,7 @@
       "rating": 5,
       "reviewCount": 105,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/rudraksha-bead.jpg"
     },
     {
       "id": 160,
@@ -3048,7 +3048,7 @@
       "rating": 4.6,
       "reviewCount": 118,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/black-sesame-til.jpg"
     },
     {
       "id": 161,
@@ -3066,7 +3066,7 @@
       "rating": 4.7,
       "reviewCount": 131,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/black-chowki-cloth.jpg"
     },
     {
       "id": 162,
@@ -3084,7 +3084,7 @@
       "rating": 4.8,
       "reviewCount": 144,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/vivah-kit.jpg"
     },
     {
       "id": 163,
@@ -3102,7 +3102,7 @@
       "rating": 4.9,
       "reviewCount": 157,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/velvet-pooja-aasan.jpg"
     },
     {
       "id": 164,
@@ -3120,7 +3120,7 @@
       "rating": 5,
       "reviewCount": 170,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/wool-pooja-aasan.jpg"
     },
     {
       "id": 165,
@@ -3138,7 +3138,7 @@
       "rating": 4.6,
       "reviewCount": 183,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/white-chowki-cloth.jpg"
     },
     {
       "id": 166,
@@ -3156,7 +3156,7 @@
       "rating": 4.7,
       "reviewCount": 196,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/zari-cloth.jpg"
     },
     {
       "id": 167,
@@ -3174,7 +3174,7 @@
       "rating": 4.8,
       "reviewCount": 29,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/jute-pooja-aasan.jpg"
     },
     {
       "id": 168,
@@ -3192,7 +3192,7 @@
       "rating": 4.9,
       "reviewCount": 42,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/suhag-pitari-bangles.jpg"
     },
     {
       "id": 169,
@@ -3210,7 +3210,7 @@
       "rating": 5,
       "reviewCount": 55,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/green-chowki-cloth.jpg"
     },
     {
       "id": 170,
@@ -3228,7 +3228,7 @@
       "rating": 4.6,
       "reviewCount": 68,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/vivah-kit.jpg"
     },
     {
       "id": 171,
@@ -3246,7 +3246,7 @@
       "rating": 4.7,
       "reviewCount": 81,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/shani-naal.jpg"
     },
     {
       "id": 172,
@@ -3264,7 +3264,7 @@
       "rating": 4.8,
       "reviewCount": 94,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/navratri-kit.jpg"
     },
     {
       "id": 173,
@@ -3282,7 +3282,7 @@
       "rating": 4.9,
       "reviewCount": 107,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/red-chowki-cloth.jpg"
     },
     {
       "id": 174,
@@ -3300,7 +3300,7 @@
       "rating": 5,
       "reviewCount": 120,
       "inStock": true,
-      "image": "/images/devkalash/kuber-yantra-kit.jpg"
+      "image": "/images/devkalash/peeli-kaudi.jpg"
     },
     {
       "id": 175,
@@ -3318,7 +3318,7 @@
       "rating": 4.6,
       "reviewCount": 133,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/safed-kaudi-shells.jpg"
     },
     {
       "id": 176,
@@ -3336,7 +3336,7 @@
       "rating": 4.7,
       "reviewCount": 146,
       "inStock": true,
-      "image": "/images/devkalash/gomti-chakra.jpg"
+      "image": "/images/devkalash/kuber-yantra-kit.jpg"
     },
     {
       "id": 177,
@@ -3354,7 +3354,7 @@
       "rating": 4.8,
       "reviewCount": 159,
       "inStock": true,
-      "image": "/images/devkalash/peeli-kaudi.jpg"
+      "image": "/images/devkalash/panchdhatu-kada.jpg"
     },
     {
       "id": 178,
@@ -3372,7 +3372,7 @@
       "rating": 4.9,
       "reviewCount": 172,
       "inStock": true,
-      "image": "/images/devkalash/kuber-yantra-kit.jpg"
+      "image": "/images/devkalash/gomti-chakra.jpg"
     },
     {
       "id": 179,
@@ -3390,7 +3390,7 @@
       "rating": 5,
       "reviewCount": 185,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/nirmalya-urn.jpg"
     },
     {
       "id": 180,
@@ -3408,7 +3408,7 @@
       "rating": 4.6,
       "reviewCount": 18,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/griha-pravesh-kit.jpg"
     },
     {
       "id": 181,
@@ -3426,7 +3426,7 @@
       "rating": 4.7,
       "reviewCount": 31,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/mahashivratri-kit.jpg"
     },
     {
       "id": 182,
@@ -3444,7 +3444,7 @@
       "rating": 4.8,
       "reviewCount": 44,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/shiv-mahapuran-book.jpg"
     },
     {
       "id": 183,
@@ -3462,7 +3462,7 @@
       "rating": 4.9,
       "reviewCount": 57,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/rudraksha-mala.jpg"
     },
     {
       "id": 184,
@@ -3480,7 +3480,7 @@
       "rating": 5,
       "reviewCount": 70,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/copper-kalash.jpg"
     },
     {
       "id": 185,
@@ -3498,7 +3498,7 @@
       "rating": 4.6,
       "reviewCount": 83,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/copper-surya-lota.jpg"
     },
     {
       "id": 186,
@@ -3516,7 +3516,7 @@
       "rating": 4.7,
       "reviewCount": 96,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/mahashivratri-kit.jpg"
     },
     {
       "id": 187,
@@ -3552,7 +3552,7 @@
       "rating": 4.9,
       "reviewCount": 122,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/brass-kalash.jpg"
     },
     {
       "id": 189,
@@ -3570,7 +3570,7 @@
       "rating": 5,
       "reviewCount": 135,
       "inStock": true,
-      "image": "/images/devkalash/brass-urli-vessel.jpg"
+      "image": "/images/devkalash/gomutra-bottle.jpg"
     },
     {
       "id": 190,
@@ -3588,7 +3588,7 @@
       "rating": 4.6,
       "reviewCount": 148,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/hakik-mala.jpg"
     },
     {
       "id": 191,
@@ -3606,7 +3606,7 @@
       "rating": 4.7,
       "reviewCount": 161,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/brass-phool-daliya.jpg"
     },
     {
       "id": 192,
@@ -3624,7 +3624,7 @@
       "rating": 4.8,
       "reviewCount": 174,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/tulsi-kanthi-mala.jpg"
     },
     {
       "id": 193,
@@ -3642,7 +3642,7 @@
       "rating": 4.9,
       "reviewCount": 187,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/brass-ghanti.jpg"
     },
     {
       "id": 194,
@@ -3660,7 +3660,7 @@
       "rating": 5,
       "reviewCount": 20,
       "inStock": true,
-      "image": "/images/devkalash/brass-ghanti.jpg"
+      "image": "/images/devkalash/brass-nagada-gong.jpg"
     },
     {
       "id": 195,
@@ -3678,7 +3678,7 @@
       "rating": 4.6,
       "reviewCount": 33,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/brass-cladded-chowki.jpg"
     },
     {
       "id": 196,
@@ -3714,7 +3714,7 @@
       "rating": 4.8,
       "reviewCount": 59,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/chalisa-sangrah-book.jpg"
     },
     {
       "id": 198,
@@ -3750,7 +3750,7 @@
       "rating": 5,
       "reviewCount": 85,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/chhath-pooja-kit.jpg"
     },
     {
       "id": 200,
@@ -3768,7 +3768,7 @@
       "rating": 4.6,
       "reviewCount": 98,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/office-pooja-kit.jpg"
     },
     {
       "id": 201,
@@ -3786,7 +3786,7 @@
       "rating": 4.7,
       "reviewCount": 111,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/rudraksha-bracelet.jpg"
     },
     {
       "id": 202,
@@ -3804,7 +3804,7 @@
       "rating": 4.8,
       "reviewCount": 124,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/lal-chandan-mala.jpg"
     },
     {
       "id": 203,
@@ -3822,7 +3822,7 @@
       "rating": 4.9,
       "reviewCount": 137,
       "inStock": true,
-      "image": "/images/devkalash/kamal-gatta-mala.jpg"
+      "image": "/images/devkalash/copper-kada.jpg"
     },
     {
       "id": 204,
@@ -3840,7 +3840,7 @@
       "rating": 5,
       "reviewCount": 150,
       "inStock": true,
-      "image": "/images/devkalash/sphatik-mala.jpg"
+      "image": "/images/devkalash/haldi-mala.jpg"
     },
     {
       "id": 205,
@@ -3858,7 +3858,7 @@
       "rating": 4.6,
       "reviewCount": 163,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/kamal-gatta-mala.jpg"
     },
     {
       "id": 206,
@@ -3876,7 +3876,7 @@
       "rating": 4.7,
       "reviewCount": 176,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/vaijayanti-mala.jpg"
     },
     {
       "id": 207,
@@ -3894,7 +3894,7 @@
       "rating": 4.8,
       "reviewCount": 189,
       "inStock": true,
-      "image": "/images/devkalash/kamal-gatta-mala.jpg"
+      "image": "/images/devkalash/gauri-shankar-rudraksha.jpg"
     },
     {
       "id": 208,
@@ -3930,7 +3930,7 @@
       "rating": 5,
       "reviewCount": 35,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/tulsi-jap-mala.jpg"
     },
     {
       "id": 210,
@@ -3948,7 +3948,7 @@
       "rating": 4.6,
       "reviewCount": 48,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/tulsi-kanthi-mala.jpg"
     },
     {
       "id": 211,
@@ -3966,7 +3966,7 @@
       "rating": 4.7,
       "reviewCount": 61,
       "inStock": true,
-      "image": "/images/devkalash/kamal-gatta-mala.jpg"
+      "image": "/images/devkalash/vaijayanti-mala.jpg"
     },
     {
       "id": 212,
@@ -3984,7 +3984,7 @@
       "rating": 4.8,
       "reviewCount": 74,
       "inStock": true,
-      "image": "/images/devkalash/sphatik-mala.jpg"
+      "image": "/images/devkalash/copper-kada.jpg"
     },
     {
       "id": 213,
@@ -4002,7 +4002,7 @@
       "rating": 4.9,
       "reviewCount": 87,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/lal-chandan-mala.jpg"
     },
     {
       "id": 214,
@@ -4020,7 +4020,7 @@
       "rating": 5,
       "reviewCount": 100,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/rudraksha-bracelet.jpg"
     },
     {
       "id": 215,
@@ -4038,7 +4038,7 @@
       "rating": 4.6,
       "reviewCount": 113,
       "inStock": true,
-      "image": "/images/devkalash/kamal-gatta-mala.jpg"
+      "image": "/images/devkalash/rudraksha-mala.jpg"
     },
     {
       "id": 216,
@@ -4056,7 +4056,7 @@
       "rating": 4.7,
       "reviewCount": 126,
       "inStock": true,
-      "image": "/images/devkalash/digital-counter.jpg"
+      "image": "/images/devkalash/gold-tally-counter.jpg"
     },
     {
       "id": 217,
@@ -4074,7 +4074,7 @@
       "rating": 4.8,
       "reviewCount": 139,
       "inStock": true,
-      "image": "/images/devkalash/gold-tally-counter.jpg"
+      "image": "/images/devkalash/digital-counter.jpg"
     },
     {
       "id": 218,
@@ -4092,7 +4092,7 @@
       "rating": 4.9,
       "reviewCount": 152,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/wooden-jap-counter.jpg"
     },
     {
       "id": 219,
@@ -4110,7 +4110,7 @@
       "rating": 5,
       "reviewCount": 165,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/wooden-floor-mandir.jpg"
     },
     {
       "id": 220,
@@ -4128,7 +4128,7 @@
       "rating": 4.6,
       "reviewCount": 178,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/wool-pooja-aasan.jpg"
     },
     {
       "id": 221,
@@ -4146,7 +4146,7 @@
       "rating": 4.7,
       "reviewCount": 191,
       "inStock": true,
-      "image": "/images/devkalash/copper-havan-kund.jpg"
+      "image": "/images/devkalash/amla-dried.jpg"
     },
     {
       "id": 222,
@@ -4164,7 +4164,7 @@
       "rating": 4.8,
       "reviewCount": 24,
       "inStock": true,
-      "image": "/images/devkalash/brass-havan-kund.jpg"
+      "image": "/images/devkalash/jaiphal-nutmeg.jpg"
     },
     {
       "id": 223,
@@ -4182,7 +4182,7 @@
       "rating": 4.9,
       "reviewCount": 37,
       "inStock": true,
-      "image": "/images/devkalash/havan-wood-samidha.jpg"
+      "image": "/images/devkalash/sugandh-bala-roots.jpg"
     },
     {
       "id": 224,
@@ -4200,7 +4200,7 @@
       "rating": 5,
       "reviewCount": 50,
       "inStock": true,
-      "image": "/images/devkalash/navagraha-spices-kit.jpg"
+      "image": "/images/devkalash/safed-til-seeds.jpg"
     },
     {
       "id": 225,
@@ -4236,7 +4236,7 @@
       "rating": 4.7,
       "reviewCount": 76,
       "inStock": true,
-      "image": "/images/devkalash/brass-havan-kund.jpg"
+      "image": "/images/devkalash/cow-dung-upla.jpg"
     },
     {
       "id": 227,
@@ -4254,7 +4254,7 @@
       "rating": 4.8,
       "reviewCount": 89,
       "inStock": true,
-      "image": "/images/devkalash/cow-ghee.jpg"
+      "image": "/images/devkalash/panchdeepam-oil.jpg"
     },
     {
       "id": 228,
@@ -4290,7 +4290,7 @@
       "rating": 5,
       "reviewCount": 115,
       "inStock": true,
-      "image": "/images/devkalash/incense-agarbatti.jpg"
+      "image": "/images/devkalash/raw-guggal.jpg"
     },
     {
       "id": 230,
@@ -4326,7 +4326,7 @@
       "rating": 4.7,
       "reviewCount": 141,
       "inStock": true,
-      "image": "/images/devkalash/coconut-oil-coconut.jpg"
+      "image": "/images/devkalash/dry-coconut-gola.jpg"
     },
     {
       "id": 232,
@@ -4344,7 +4344,7 @@
       "rating": 4.8,
       "reviewCount": 154,
       "inStock": true,
-      "image": "/images/devkalash/copper-havan-kund.jpg"
+      "image": "/images/devkalash/navagraha-spices-kit.jpg"
     },
     {
       "id": 233,
@@ -4362,7 +4362,7 @@
       "rating": 4.9,
       "reviewCount": 167,
       "inStock": true,
-      "image": "/images/devkalash/brass-havan-kund.jpg"
+      "image": "/images/devkalash/kamal-gatta-seeds.jpg"
     },
     {
       "id": 234,
@@ -4380,7 +4380,7 @@
       "rating": 5,
       "reviewCount": 180,
       "inStock": true,
-      "image": "/images/devkalash/havan-wood-samidha.jpg"
+      "image": "/images/devkalash/ashwagandha-herbs.jpg"
     },
     {
       "id": 235,
@@ -4398,7 +4398,7 @@
       "rating": 4.6,
       "reviewCount": 193,
       "inStock": true,
-      "image": "/images/devkalash/akshat-rice.jpg"
+      "image": "/images/devkalash/vrat-flours-salt.jpg"
     },
     {
       "id": 236,
@@ -4416,7 +4416,7 @@
       "rating": 4.7,
       "reviewCount": 26,
       "inStock": true,
-      "image": "/images/devkalash/vrat-flours-salt.jpg"
+      "image": "/images/devkalash/sabudana-bowls.jpg"
     },
     {
       "id": 237,
@@ -4434,7 +4434,7 @@
       "rating": 4.8,
       "reviewCount": 39,
       "inStock": true,
-      "image": "/images/devkalash/copper-havan-kund.jpg"
+      "image": "/images/devkalash/mulethi-root.jpg"
     },
     {
       "id": 238,
@@ -4452,7 +4452,7 @@
       "rating": 4.9,
       "reviewCount": 52,
       "inStock": true,
-      "image": "/images/devkalash/brass-havan-kund.jpg"
+      "image": "/images/devkalash/sugandh-kokila-berries.jpg"
     },
     {
       "id": 239,
@@ -4470,7 +4470,7 @@
       "rating": 5,
       "reviewCount": 65,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/brass-tarpan-patra.jpg"
     },
     {
       "id": 240,
@@ -4488,7 +4488,7 @@
       "rating": 4.6,
       "reviewCount": 78,
       "inStock": true,
-      "image": "/images/devkalash/havan-wood-samidha.jpg"
+      "image": "/images/devkalash/vahan-pooja-kit.jpg"
     },
     {
       "id": 241,
@@ -4506,7 +4506,7 @@
       "rating": 4.7,
       "reviewCount": 91,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/vat-savitri-kit.jpg"
     },
     {
       "id": 242,
@@ -4524,7 +4524,7 @@
       "rating": 4.8,
       "reviewCount": 104,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/upanayan-pooja-kit.jpg"
     },
     {
       "id": 243,
@@ -4560,7 +4560,7 @@
       "rating": 5,
       "reviewCount": 130,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/mundan-pooja-kit.jpg"
     },
     {
       "id": 245,
@@ -4578,7 +4578,7 @@
       "rating": 4.6,
       "reviewCount": 143,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/kanya-pujan-kit.jpg"
     },
     {
       "id": 246,
@@ -4596,7 +4596,7 @@
       "rating": 4.7,
       "reviewCount": 156,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/karwa-chauth-kit.jpg"
     },
     {
       "id": 247,
@@ -4614,7 +4614,7 @@
       "rating": 4.8,
       "reviewCount": 169,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/teej-pooja-kit.jpg"
     },
     {
       "id": 248,
@@ -4632,7 +4632,7 @@
       "rating": 4.9,
       "reviewCount": 182,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/daily-pooja-kit-box.jpg"
     },
     {
       "id": 249,
@@ -4650,7 +4650,7 @@
       "rating": 5,
       "reviewCount": 195,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/diwali-puja-kit.jpg"
     },
     {
       "id": 250,
@@ -4668,7 +4668,7 @@
       "rating": 4.6,
       "reviewCount": 28,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/makar-sankranti-kit.jpg"
     },
     {
       "id": 251,
@@ -4686,7 +4686,7 @@
       "rating": 4.7,
       "reviewCount": 41,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/govardhan-pooja-kit.jpg"
     },
     {
       "id": 252,
@@ -4704,7 +4704,7 @@
       "rating": 4.8,
       "reviewCount": 54,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/holi-pooja-kit.jpg"
     },
     {
       "id": 253,
@@ -4740,7 +4740,7 @@
       "rating": 5,
       "reviewCount": 80,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/chhath-pooja-kit.jpg"
     },
     {
       "id": 255,
@@ -4758,7 +4758,7 @@
       "rating": 4.6,
       "reviewCount": 93,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/office-pooja-kit.jpg"
     },
     {
       "id": 256,
@@ -4776,7 +4776,7 @@
       "rating": 4.7,
       "reviewCount": 106,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/upanayan-pooja-kit.jpg"
     },
     {
       "id": 257,
@@ -4794,7 +4794,7 @@
       "rating": 4.8,
       "reviewCount": 119,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/bhoomi-kalash-kit.jpg"
     },
     {
       "id": 258,
@@ -4812,7 +4812,7 @@
       "rating": 4.9,
       "reviewCount": 132,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/vahan-pooja-kit.jpg"
     },
     {
       "id": 259,
@@ -4830,7 +4830,7 @@
       "rating": 5,
       "reviewCount": 145,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/kanya-pujan-kit.jpg"
     },
     {
       "id": 260,
@@ -4866,7 +4866,7 @@
       "rating": 4.7,
       "reviewCount": 171,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/karwa-chauth-book.jpg"
     },
     {
       "id": 262,
@@ -4884,7 +4884,7 @@
       "rating": 4.8,
       "reviewCount": 184,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/durga-saptashati-book.jpg"
     },
     {
       "id": 263,
@@ -4902,7 +4902,7 @@
       "rating": 4.9,
       "reviewCount": 197,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/garuda-puran-book.jpg"
     },
     {
       "id": 264,
@@ -4920,7 +4920,7 @@
       "rating": 5,
       "reviewCount": 30,
       "inStock": true,
-      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
+      "image": "/images/devkalash/aarti-sangrah-book.jpg"
     },
     {
       "id": 265,
@@ -4938,7 +4938,7 @@
       "rating": 4.6,
       "reviewCount": 43,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/sundarkand-book.jpg"
     },
     {
       "id": 266,
@@ -4956,7 +4956,7 @@
       "rating": 4.7,
       "reviewCount": 56,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/satyanarayan-book.jpg"
     },
     {
       "id": 267,
@@ -4974,7 +4974,7 @@
       "rating": 4.8,
       "reviewCount": 69,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/solah-somvar-book.jpg"
     },
     {
       "id": 268,
@@ -4992,7 +4992,7 @@
       "rating": 4.9,
       "reviewCount": 82,
       "inStock": true,
-      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
+      "image": "/images/devkalash/lalita-sahasranam-book.jpg"
     },
     {
       "id": 269,
@@ -5010,7 +5010,7 @@
       "rating": 5,
       "reviewCount": 95,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/ramcharitmanas-book.jpg"
     },
     {
       "id": 270,
@@ -5028,7 +5028,7 @@
       "rating": 4.6,
       "reviewCount": 108,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/vishnu-sahasranam-book.jpg"
     },
     {
       "id": 271,
@@ -5046,7 +5046,7 @@
       "rating": 4.7,
       "reviewCount": 121,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/ekadashi-katha-book.jpg"
     },
     {
       "id": 272,
@@ -5064,7 +5064,7 @@
       "rating": 4.8,
       "reviewCount": 134,
       "inStock": true,
-      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
+      "image": "/images/devkalash/hartalika-teej-book.jpg"
     },
     {
       "id": 273,
@@ -5082,7 +5082,7 @@
       "rating": 4.9,
       "reviewCount": 147,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/hindu-panchang-book.jpg"
     },
     {
       "id": 274,
@@ -5100,7 +5100,7 @@
       "rating": 5,
       "reviewCount": 160,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
     },
     {
       "id": 275,
@@ -5118,7 +5118,7 @@
       "rating": 4.6,
       "reviewCount": 173,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/brihaspati-vrat-book.jpg"
     },
     {
       "id": 276,
@@ -5136,7 +5136,7 @@
       "rating": 4.7,
       "reviewCount": 186,
       "inStock": true,
-      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
+      "image": "/images/devkalash/santoshi-vrat-book.jpg"
     },
     {
       "id": 277,
@@ -5154,7 +5154,7 @@
       "rating": 4.8,
       "reviewCount": 19,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/shani-mahatmya-book.jpg"
     },
     {
       "id": 278,
@@ -5172,7 +5172,7 @@
       "rating": 4.9,
       "reviewCount": 32,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/pooja-vidhi-book.jpg"
     },
     {
       "id": 279,
@@ -5190,7 +5190,7 @@
       "rating": 5,
       "reviewCount": 45,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/sacred-grantha.jpg"
     },
     {
       "id": 280,
@@ -5208,7 +5208,7 @@
       "rating": 4.6,
       "reviewCount": 58,
       "inStock": true,
-      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
+      "image": "/images/devkalash/chalisa-sangrah-book.jpg"
     },
     {
       "id": 281,
@@ -5226,7 +5226,7 @@
       "rating": 4.7,
       "reviewCount": 71,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/shani-naal.jpg"
     },
     {
       "id": 282,
@@ -5244,7 +5244,7 @@
       "rating": 4.8,
       "reviewCount": 84,
       "inStock": true,
-      "image": "/images/devkalash/kuber-yantra-kit.jpg"
+      "image": "/images/devkalash/peeli-kaudi.jpg"
     },
     {
       "id": 283,
@@ -5262,7 +5262,7 @@
       "rating": 4.9,
       "reviewCount": 97,
       "inStock": true,
-      "image": "/images/devkalash/gomti-chakra.jpg"
+      "image": "/images/devkalash/safed-kaudi-shells.jpg"
     },
     {
       "id": 284,
@@ -5280,7 +5280,7 @@
       "rating": 5,
       "reviewCount": 110,
       "inStock": true,
-      "image": "/images/devkalash/peeli-kaudi.jpg"
+      "image": "/images/devkalash/panchdhatu-kada.jpg"
     },
     {
       "id": 285,
@@ -5298,7 +5298,7 @@
       "rating": 4.6,
       "reviewCount": 123,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/brass-hanging-diya.jpg"
     },
     {
       "id": 286,
@@ -5316,7 +5316,7 @@
       "rating": 4.7,
       "reviewCount": 136,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/brass-hanging-bell.jpg"
     },
     {
       "id": 287,
@@ -5334,7 +5334,7 @@
       "rating": 4.8,
       "reviewCount": 149,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/home-mandir.jpg"
     },
     {
       "id": 288,
@@ -5352,7 +5352,7 @@
       "rating": 4.9,
       "reviewCount": 162,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/shankh-conch.jpg"
     },
     {
       "id": 289,
@@ -5370,7 +5370,7 @@
       "rating": 5,
       "reviewCount": 175,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/ganesh-shankh.jpg"
     },
     {
       "id": 290,
@@ -5388,7 +5388,7 @@
       "rating": 4.6,
       "reviewCount": 188,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/kuber-yantra-kit.jpg"
     },
     {
       "id": 291,
@@ -5406,7 +5406,7 @@
       "rating": 4.7,
       "reviewCount": 21,
       "inStock": true,
-      "image": "/images/devkalash/kuber-yantra-kit.jpg"
+      "image": "/images/devkalash/gomti-chakra.jpg"
     },
     {
       "id": 292,
@@ -5424,7 +5424,7 @@
       "rating": 4.8,
       "reviewCount": 34,
       "inStock": true,
-      "image": "/images/devkalash/gomti-chakra.jpg"
+      "image": "/images/devkalash/brass-hanging-diya.jpg"
     },
     {
       "id": 293,
@@ -5442,7 +5442,7 @@
       "rating": 4.9,
       "reviewCount": 47,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/home-mandir.jpg"
     },
     {
       "id": 294,
@@ -5460,7 +5460,7 @@
       "rating": 5,
       "reviewCount": 60,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/shankh-conch.jpg"
     },
     {
       "id": 295,
@@ -5478,7 +5478,7 @@
       "rating": 4.6,
       "reviewCount": 73,
       "inStock": true,
-      "image": "/images/devkalash/shankh-conch.jpg"
+      "image": "/images/devkalash/vamavarti-shankh.jpg"
     },
     {
       "id": 296,
@@ -5496,7 +5496,7 @@
       "rating": 4.7,
       "reviewCount": 86,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/ganesh-shankh.jpg"
     },
     {
       "id": 297,
@@ -5514,7 +5514,7 @@
       "rating": 4.8,
       "reviewCount": 99,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-niranjan-diya.jpg"
     },
     {
       "id": 298,
@@ -5532,7 +5532,7 @@
       "rating": 4.9,
       "reviewCount": 112,
       "inStock": true,
-      "image": "/images/devkalash/brass-ghanti.jpg"
+      "image": "/images/devkalash/brass-nagada-gong.jpg"
     },
     {
       "id": 299,
@@ -5550,7 +5550,7 @@
       "rating": 5,
       "reviewCount": 125,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/brass-nilavilakku.jpg"
     },
     {
       "id": 300,
@@ -5568,7 +5568,7 @@
       "rating": 4.6,
       "reviewCount": 138,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/hartalika-teej-book.jpg"
     },
     {
       "id": 301,
@@ -5586,7 +5586,7 @@
       "rating": 4.7,
       "reviewCount": 151,
       "inStock": true,
-      "image": "/images/devkalash/haldi-turmeric.jpg"
+      "image": "/images/devkalash/brass-kalash-stand.jpg"
     },
     {
       "id": 302,
@@ -5604,7 +5604,7 @@
       "rating": 4.8,
       "reviewCount": 164,
       "inStock": true,
-      "image": "/images/devkalash/brass-chandan-katori.jpg"
+      "image": "/images/devkalash/temple-donation-box.jpg"
     },
     {
       "id": 303,
@@ -5622,7 +5622,7 @@
       "rating": 4.9,
       "reviewCount": 177,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/brass-chandan-katori.jpg"
     },
     {
       "id": 304,
@@ -5640,7 +5640,7 @@
       "rating": 5,
       "reviewCount": 190,
       "inStock": true,
-      "image": "/images/devkalash/steel-thali.jpg"
+      "image": "/images/devkalash/brass-naivedya-katori.jpg"
     },
     {
       "id": 305,
@@ -5658,7 +5658,7 @@
       "rating": 4.6,
       "reviewCount": 23,
       "inStock": true,
-      "image": "/images/devkalash/haldi-turmeric.jpg"
+      "image": "/images/devkalash/brass-pooja-thali-full.jpg"
     },
     {
       "id": 306,
@@ -5676,7 +5676,7 @@
       "rating": 4.7,
       "reviewCount": 36,
       "inStock": true,
-      "image": "/images/devkalash/brass-chandan-katori.jpg"
+      "image": "/images/devkalash/steel-thali.jpg"
     },
     {
       "id": 307,
@@ -5694,7 +5694,7 @@
       "rating": 4.8,
       "reviewCount": 49,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/karwa-chauth-chhalni.jpg"
     },
     {
       "id": 308,
@@ -5730,7 +5730,7 @@
       "rating": 5,
       "reviewCount": 75,
       "inStock": true,
-      "image": "/images/devkalash/haldi-turmeric.jpg"
+      "image": "/images/devkalash/copper-cleaner-pots.jpg"
     },
     {
       "id": 310,
@@ -5748,7 +5748,7 @@
       "rating": 4.6,
       "reviewCount": 88,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/velvet-pooja-aasan.jpg"
     },
     {
       "id": 311,
@@ -5766,7 +5766,7 @@
       "rating": 4.7,
       "reviewCount": 101,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/pitambari-brassware.jpg"
     },
     {
       "id": 312,
@@ -5784,7 +5784,7 @@
       "rating": 4.8,
       "reviewCount": 114,
       "inStock": true,
-      "image": "/images/devkalash/brass-chandan-katori.jpg"
+      "image": "/images/devkalash/copper-cleaner-pots.jpg"
     },
     {
       "id": 313,
@@ -5802,7 +5802,7 @@
       "rating": 4.9,
       "reviewCount": 127,
       "inStock": true,
-      "image": "/images/devkalash/haldi-turmeric.jpg"
+      "image": "/images/devkalash/pitambari-brassware.jpg"
     },
     {
       "id": 314,
@@ -5820,7 +5820,7 @@
       "rating": 5,
       "reviewCount": 140,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/copper-cleaner-pots.jpg"
     },
     {
       "id": 315,
@@ -5892,7 +5892,7 @@
       "rating": 4.9,
       "reviewCount": 192,
       "inStock": true,
-      "image": "/images/devkalash/mitti-dhuni.jpg"
+      "image": "/images/devkalash/brass-agarbatti-stand.jpg"
     },
     {
       "id": 319,
@@ -5910,7 +5910,7 @@
       "rating": 5,
       "reviewCount": 25,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/long-matchbox.jpg"
     },
     {
       "id": 320,
@@ -5928,7 +5928,7 @@
       "rating": 4.6,
       "reviewCount": 38,
       "inStock": true,
-      "image": "/images/devkalash/haldi-turmeric.jpg"
+      "image": "/images/devkalash/mini-khalbatta.jpg"
     },
     {
       "id": 321,
@@ -5946,7 +5946,7 @@
       "rating": 4.7,
       "reviewCount": 51,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/pooja-organizer-box.jpg"
     },
     {
       "id": 322,
@@ -5964,7 +5964,7 @@
       "rating": 4.8,
       "reviewCount": 64,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/panchmeva-prasad.jpg"
     },
     {
       "id": 323,
@@ -5982,7 +5982,7 @@
       "rating": 4.9,
       "reviewCount": 77,
       "inStock": true,
-      "image": "/images/devkalash/kuber-yantra-kit.jpg"
+      "image": "/images/devkalash/wooden-rehal.jpg"
     },
     {
       "id": 324,
@@ -6000,7 +6000,7 @@
       "rating": 5,
       "reviewCount": 90,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/brass-diya.jpg"
     },
     {
       "id": 325,
@@ -6018,7 +6018,7 @@
       "rating": 4.6,
       "reviewCount": 103,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/brass-urli-vessel.jpg"
     },
     {
       "id": 326,
@@ -6036,7 +6036,7 @@
       "rating": 4.7,
       "reviewCount": 116,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-tortoise-diya.jpg"
     },
     {
       "id": 327,
@@ -6054,7 +6054,7 @@
       "rating": 4.8,
       "reviewCount": 129,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/hindu-panchang-book.jpg"
     },
     {
       "id": 328,
@@ -6072,7 +6072,7 @@
       "rating": 4.9,
       "reviewCount": 142,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/brass-shankh-stand.jpg"
     },
     {
       "id": 329,
@@ -6090,7 +6090,7 @@
       "rating": 5,
       "reviewCount": 155,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/brass-achmani-spoon.jpg"
     },
     {
       "id": 330,
@@ -6108,7 +6108,7 @@
       "rating": 4.6,
       "reviewCount": 168,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/karwa-chauth-karwa.jpg"
     },
     {
       "id": 331,
@@ -6162,7 +6162,7 @@
       "rating": 4.9,
       "reviewCount": 27,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/brass-panchamrit-cup.jpg"
     },
     {
       "id": 334,
@@ -6180,7 +6180,7 @@
       "rating": 5,
       "reviewCount": 40,
       "inStock": true,
-      "image": "/images/devkalash/brass-chandan-katori.jpg"
+      "image": "/images/devkalash/panchpatra-achmani.jpg"
     },
     {
       "id": 335,
@@ -6198,7 +6198,7 @@
       "rating": 4.6,
       "reviewCount": 53,
       "inStock": true,
-      "image": "/images/devkalash/brass-urli-vessel.jpg"
+      "image": "/images/devkalash/havan-sruva-spoon.jpg"
     },
     {
       "id": 336,
@@ -6216,7 +6216,7 @@
       "rating": 4.7,
       "reviewCount": 66,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-kamakshi-deepam.jpg"
     },
     {
       "id": 337,
@@ -6252,7 +6252,7 @@
       "rating": 4.9,
       "reviewCount": 92,
       "inStock": true,
-      "image": "/images/devkalash/brass-kuber-diya.jpg"
+      "image": "/images/devkalash/wax-free-diya-jar.jpg"
     },
     {
       "id": 339,
@@ -6270,7 +6270,7 @@
       "rating": 5,
       "reviewCount": 105,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/phool-batti-wicks.jpg"
     },
     {
       "id": 340,
@@ -6288,7 +6288,7 @@
       "rating": 4.6,
       "reviewCount": 118,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-ekarti-diya.jpg"
     },
     {
       "id": 341,
@@ -6342,7 +6342,7 @@
       "rating": 4.9,
       "reviewCount": 157,
       "inStock": true,
-      "image": "/images/devkalash/steel-thali.jpg"
+      "image": "/images/devkalash/brass-thali.jpg"
     },
     {
       "id": 344,
@@ -6360,7 +6360,7 @@
       "rating": 5,
       "reviewCount": 170,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/brass-bhog-plate.jpg"
     },
     {
       "id": 345,
@@ -6378,7 +6378,7 @@
       "rating": 4.6,
       "reviewCount": 183,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/brass-lotus-diya.jpg"
     },
     {
       "id": 346,
@@ -6396,7 +6396,7 @@
       "rating": 4.7,
       "reviewCount": 196,
       "inStock": true,
-      "image": "/images/devkalash/brass-bhog-plate.jpg"
+      "image": "/images/devkalash/brass-haldi-dibbi.jpg"
     },
     {
       "id": 347,
@@ -6414,7 +6414,7 @@
       "rating": 4.8,
       "reviewCount": 29,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/karwa-chauth-karwa.jpg"
     },
     {
       "id": 348,
@@ -6450,7 +6450,7 @@
       "rating": 5,
       "reviewCount": 55,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/geela-dhoop.jpg"
     },
     {
       "id": 350,
@@ -6468,7 +6468,7 @@
       "rating": 4.6,
       "reviewCount": 68,
       "inStock": true,
-      "image": "/images/devkalash/brass-chandan-katori.jpg"
+      "image": "/images/devkalash/copper-panchpatra.jpg"
     },
     {
       "id": 351,
@@ -6486,7 +6486,7 @@
       "rating": 4.7,
       "reviewCount": 81,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-niranjan-diya.jpg"
     },
     {
       "id": 352,
@@ -6504,7 +6504,7 @@
       "rating": 4.8,
       "reviewCount": 94,
       "inStock": true,
-      "image": "/images/devkalash/pooja-oils.jpg"
+      "image": "/images/devkalash/sarson-oil-bottle.jpg"
     },
     {
       "id": 353,
@@ -6522,7 +6522,7 @@
       "rating": 4.9,
       "reviewCount": 107,
       "inStock": true,
-      "image": "/images/devkalash/cow-ghee.jpg"
+      "image": "/images/devkalash/pooja-oils.jpg"
     },
     {
       "id": 354,
@@ -6540,7 +6540,7 @@
       "rating": 5,
       "reviewCount": 120,
       "inStock": true,
-      "image": "/images/devkalash/brass-kuber-diya.jpg"
+      "image": "/images/devkalash/brass-tortoise-diya.jpg"
     },
     {
       "id": 355,
@@ -6558,7 +6558,7 @@
       "rating": 4.6,
       "reviewCount": 133,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/ghee-batti-diya.jpg"
     },
     {
       "id": 356,
@@ -6576,7 +6576,7 @@
       "rating": 4.7,
       "reviewCount": 146,
       "inStock": true,
-      "image": "/images/devkalash/janeu-thread.jpg"
+      "image": "/images/devkalash/lambi-batti-wick.jpg"
     },
     {
       "id": 357,
@@ -6594,7 +6594,7 @@
       "rating": 4.8,
       "reviewCount": 159,
       "inStock": true,
-      "image": "/images/devkalash/ghee-batti-diya.jpg"
+      "image": "/images/devkalash/cotton-batti.jpg"
     },
     {
       "id": 358,
@@ -6612,7 +6612,7 @@
       "rating": 4.9,
       "reviewCount": 172,
       "inStock": true,
-      "image": "/images/devkalash/mitti-diya.jpg"
+      "image": "/images/devkalash/painted-diya.jpg"
     },
     {
       "id": 359,
@@ -6630,7 +6630,7 @@
       "rating": 5,
       "reviewCount": 185,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-kamakshi-deepam.jpg"
     },
     {
       "id": 360,
@@ -6648,7 +6648,7 @@
       "rating": 4.6,
       "reviewCount": 18,
       "inStock": true,
-      "image": "/images/devkalash/painted-diya.jpg"
+      "image": "/images/devkalash/mitti-diya.jpg"
     },
     {
       "id": 361,
@@ -6666,7 +6666,7 @@
       "rating": 4.7,
       "reviewCount": 31,
       "inStock": true,
-      "image": "/images/devkalash/brass-kuber-diya.jpg"
+      "image": "/images/devkalash/wax-free-diya-jar.jpg"
     },
     {
       "id": 362,
@@ -6684,7 +6684,7 @@
       "rating": 4.8,
       "reviewCount": 44,
       "inStock": true,
-      "image": "/images/devkalash/brass-pancharti.jpg"
+      "image": "/images/devkalash/brass-diya.jpg"
     },
     {
       "id": 363,
@@ -6702,7 +6702,7 @@
       "rating": 4.9,
       "reviewCount": 57,
       "inStock": true,
-      "image": "/images/devkalash/kapoor-dani.jpg"
+      "image": "/images/devkalash/mitti-dhuni.jpg"
     },
     {
       "id": 364,
@@ -6720,7 +6720,7 @@
       "rating": 5,
       "reviewCount": 70,
       "inStock": true,
-      "image": "/images/devkalash/incense-agarbatti.jpg"
+      "image": "/images/devkalash/wooden-wall-mandir.jpg"
     },
     {
       "id": 365,
@@ -6738,7 +6738,7 @@
       "rating": 4.6,
       "reviewCount": 83,
       "inStock": true,
-      "image": "/images/devkalash/loban-agarbatti.jpg"
+      "image": "/images/devkalash/sambrani-loban-cups.jpg"
     },
     {
       "id": 366,
@@ -6756,7 +6756,7 @@
       "rating": 4.7,
       "reviewCount": 96,
       "inStock": true,
-      "image": "/images/devkalash/guggal-agarbatti.jpg"
+      "image": "/images/devkalash/smoke-dhoop-cones.jpg"
     },
     {
       "id": 367,
@@ -6774,7 +6774,7 @@
       "rating": 4.8,
       "reviewCount": 109,
       "inStock": true,
-      "image": "/images/devkalash/dhoop-cones.jpg"
+      "image": "/images/devkalash/incense-agarbatti.jpg"
     },
     {
       "id": 368,
@@ -6792,7 +6792,7 @@
       "rating": 4.9,
       "reviewCount": 122,
       "inStock": true,
-      "image": "/images/devkalash/incense-agarbatti.jpg"
+      "image": "/images/devkalash/chandan-agarbatti.jpg"
     },
     {
       "id": 369,
@@ -6810,7 +6810,7 @@
       "rating": 5,
       "reviewCount": 135,
       "inStock": true,
-      "image": "/images/devkalash/loban-agarbatti.jpg"
+      "image": "/images/devkalash/dhoop-cones.jpg"
     },
     {
       "id": 370,
@@ -6828,7 +6828,7 @@
       "rating": 4.6,
       "reviewCount": 148,
       "inStock": true,
-      "image": "/images/devkalash/pooja-ittar.jpg"
+      "image": "/images/devkalash/gulab-jal.jpg"
     },
     {
       "id": 371,
@@ -6846,7 +6846,7 @@
       "rating": 4.7,
       "reviewCount": 161,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/shiv-mahapuran-book.jpg"
     },
     {
       "id": 372,
@@ -6864,7 +6864,7 @@
       "rating": 4.8,
       "reviewCount": 174,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/brass-ghanti.jpg"
     },
     {
       "id": 373,
@@ -6882,7 +6882,7 @@
       "rating": 4.9,
       "reviewCount": 187,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/brass-urli-vessel.jpg"
     },
     {
       "id": 374,
@@ -6900,7 +6900,7 @@
       "rating": 5,
       "reviewCount": 20,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/brass-chandan-katori.jpg"
     },
     {
       "id": 375,
@@ -6918,7 +6918,7 @@
       "rating": 4.6,
       "reviewCount": 33,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/mahashivratri-kit.jpg"
     },
     {
       "id": 376,
@@ -6936,7 +6936,7 @@
       "rating": 4.7,
       "reviewCount": 46,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/shiv-mahapuran-book.jpg"
     },
     {
       "id": 377,
@@ -6954,7 +6954,7 @@
       "rating": 4.8,
       "reviewCount": 59,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/marigold-garland.jpg"
     },
     {
       "id": 378,
@@ -6972,7 +6972,7 @@
       "rating": 4.9,
       "reviewCount": 72,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/saffron-silk-cloth.jpg"
     },
     {
       "id": 379,
@@ -6990,7 +6990,7 @@
       "rating": 5,
       "reviewCount": 85,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/janeu-thread.jpg"
     },
     {
       "id": 380,
@@ -7008,7 +7008,7 @@
       "rating": 4.6,
       "reviewCount": 98,
       "inStock": true,
-      "image": "/images/devkalash/chandan-stone.jpg"
+      "image": "/images/devkalash/kesari-tilak.jpg"
     },
     {
       "id": 381,
@@ -7026,7 +7026,7 @@
       "rating": 4.7,
       "reviewCount": 111,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/rudraksha-mala.jpg"
     },
     {
       "id": 382,
@@ -7044,7 +7044,7 @@
       "rating": 4.8,
       "reviewCount": 124,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/copper-kalash.jpg"
     },
     {
       "id": 383,
@@ -7062,7 +7062,7 @@
       "rating": 4.9,
       "reviewCount": 137,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/copper-panchpatra.jpg"
     },
     {
       "id": 384,
@@ -7080,7 +7080,7 @@
       "rating": 5,
       "reviewCount": 150,
       "inStock": true,
-      "image": "/images/devkalash/brass-ghanti.jpg"
+      "image": "/images/devkalash/brass-nagada-gong.jpg"
     },
     {
       "id": 385,
@@ -7098,7 +7098,7 @@
       "rating": 4.6,
       "reviewCount": 163,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/kevda-agarbatti.jpg"
     },
     {
       "id": 386,
@@ -7116,7 +7116,7 @@
       "rating": 4.7,
       "reviewCount": 176,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/wooden-chowki-bajot.jpg"
     },
     {
       "id": 387,
@@ -7134,7 +7134,7 @@
       "rating": 4.8,
       "reviewCount": 189,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/ajwain-seeds.jpg"
     },
     {
       "id": 388,
@@ -7152,7 +7152,7 @@
       "rating": 4.9,
       "reviewCount": 22,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/nirmalya-urn.jpg"
     },
     {
       "id": 389,
@@ -7170,7 +7170,7 @@
       "rating": 5,
       "reviewCount": 35,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/copper-surya-lota.jpg"
     },
     {
       "id": 390,
@@ -7188,7 +7188,7 @@
       "rating": 4.6,
       "reviewCount": 48,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/sundarkand-book.jpg"
     },
     {
       "id": 391,
@@ -7206,7 +7206,7 @@
       "rating": 4.7,
       "reviewCount": 61,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/suhag-pitari-bangles.jpg"
     },
     {
       "id": 392,
@@ -7224,7 +7224,7 @@
       "rating": 4.8,
       "reviewCount": 74,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/mata-rani-chunri.jpg"
     },
     {
       "id": 393,
@@ -7242,7 +7242,7 @@
       "rating": 4.9,
       "reviewCount": 87,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/jute-pooja-aasan.jpg"
     },
     {
       "id": 394,
@@ -7260,7 +7260,7 @@
       "rating": 5,
       "reviewCount": 100,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/zari-cloth.jpg"
     },
     {
       "id": 395,
@@ -7278,7 +7278,7 @@
       "rating": 4.6,
       "reviewCount": 113,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/brass-naivedya-katori.jpg"
     },
     {
       "id": 396,
@@ -7296,7 +7296,7 @@
       "rating": 4.7,
       "reviewCount": 126,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/blouse-piece-silk.jpg"
     },
     {
       "id": 397,
@@ -7314,7 +7314,7 @@
       "rating": 4.8,
       "reviewCount": 139,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/brass-cladded-chowki.jpg"
     },
     {
       "id": 398,
@@ -7332,7 +7332,7 @@
       "rating": 4.9,
       "reviewCount": 152,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/brass-nilavilakku.jpg"
     },
     {
       "id": 399,
@@ -7350,7 +7350,7 @@
       "rating": 5,
       "reviewCount": 165,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/temple-donation-box.jpg"
     },
     {
       "id": 400,
@@ -7368,7 +7368,7 @@
       "rating": 4.6,
       "reviewCount": 178,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/dhoti-gamcha-set.jpg"
     },
     {
       "id": 401,
@@ -7386,7 +7386,7 @@
       "rating": 4.7,
       "reviewCount": 191,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/zari-cloth.jpg"
     },
     {
       "id": 402,
@@ -7404,7 +7404,7 @@
       "rating": 4.8,
       "reviewCount": 24,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/blouse-piece-silk.jpg"
     },
     {
       "id": 403,
@@ -7422,7 +7422,7 @@
       "rating": 4.9,
       "reviewCount": 37,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/brass-chandan-katori.jpg"
     },
     {
       "id": 404,
@@ -7440,7 +7440,7 @@
       "rating": 5,
       "reviewCount": 50,
       "inStock": true,
-      "image": "/images/devkalash/vivah-kit.jpg"
+      "image": "/images/devkalash/saffron-silk-cloth.jpg"
     },
     {
       "id": 405,
@@ -7458,7 +7458,7 @@
       "rating": 4.6,
       "reviewCount": 63,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/vivah-kit.jpg"
     },
     {
       "id": 406,
@@ -7476,7 +7476,7 @@
       "rating": 4.7,
       "reviewCount": 76,
       "inStock": true,
-      "image": "/images/devkalash/kaal-sarp-shivling.jpg"
+      "image": "/images/devkalash/dhoti-gamcha-set.jpg"
     },
     {
       "id": 407,
@@ -7494,7 +7494,7 @@
       "rating": 4.8,
       "reviewCount": 89,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/brass-naivedya-katori.jpg"
     },
     {
       "id": 408,
@@ -7512,7 +7512,7 @@
       "rating": 4.9,
       "reviewCount": 102,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/rakhi-pooja-thali.jpg"
     },
     {
       "id": 409,
@@ -7530,7 +7530,7 @@
       "rating": 5,
       "reviewCount": 115,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/bamboo-flower-basket.jpg"
     },
     {
       "id": 410,
@@ -7548,7 +7548,7 @@
       "rating": 4.6,
       "reviewCount": 128,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/vat-savitri-kit.jpg"
     },
     {
       "id": 411,
@@ -7566,7 +7566,7 @@
       "rating": 4.7,
       "reviewCount": 141,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/black-chowki-cloth.jpg"
     },
     {
       "id": 412,
@@ -7584,7 +7584,7 @@
       "rating": 4.8,
       "reviewCount": 154,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/kusha-aasan.jpg"
     },
     {
       "id": 413,
@@ -7602,7 +7602,7 @@
       "rating": 4.9,
       "reviewCount": 167,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/gomukhi-mala-bag.jpg"
     },
     {
       "id": 414,
@@ -7620,7 +7620,7 @@
       "rating": 5,
       "reviewCount": 180,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/white-chowki-cloth.jpg"
     },
     {
       "id": 415,
@@ -7638,7 +7638,7 @@
       "rating": 4.6,
       "reviewCount": 193,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/green-chowki-cloth.jpg"
     },
     {
       "id": 416,
@@ -7656,7 +7656,7 @@
       "rating": 4.7,
       "reviewCount": 26,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/gulab-jal.jpg"
     },
     {
       "id": 417,
@@ -7674,7 +7674,7 @@
       "rating": 4.8,
       "reviewCount": 39,
       "inStock": true,
-      "image": "/images/devkalash/kuber-yantra-kit.jpg"
+      "image": "/images/devkalash/durga-saptashati-book.jpg"
     },
     {
       "id": 418,
@@ -7692,7 +7692,7 @@
       "rating": 4.9,
       "reviewCount": 52,
       "inStock": true,
-      "image": "/images/devkalash/gomti-chakra.jpg"
+      "image": "/images/devkalash/suhag-pitari-bangles.jpg"
     },
     {
       "id": 419,
@@ -7710,7 +7710,7 @@
       "rating": 5,
       "reviewCount": 65,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/velvet-pooja-aasan.jpg"
     },
     {
       "id": 420,
@@ -7728,7 +7728,7 @@
       "rating": 4.6,
       "reviewCount": 78,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/mata-rani-chunri.jpg"
     },
     {
       "id": 421,
@@ -7746,7 +7746,7 @@
       "rating": 4.7,
       "reviewCount": 91,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/jute-pooja-aasan.jpg"
     },
     {
       "id": 422,
@@ -7764,7 +7764,7 @@
       "rating": 4.8,
       "reviewCount": 104,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/rudraksha-bead.jpg"
     },
     {
       "id": 423,
@@ -7782,7 +7782,7 @@
       "rating": 4.9,
       "reviewCount": 117,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/chameli-jasmine.jpg"
     },
     {
       "id": 424,
@@ -7800,7 +7800,7 @@
       "rating": 5,
       "reviewCount": 130,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/black-chowki-cloth.jpg"
     },
     {
       "id": 425,
@@ -7818,7 +7818,7 @@
       "rating": 4.6,
       "reviewCount": 143,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/red-chowki-cloth.jpg"
     },
     {
       "id": 426,
@@ -7836,7 +7836,7 @@
       "rating": 4.7,
       "reviewCount": 156,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/gulab-jal.jpg"
     },
     {
       "id": 427,
@@ -7854,7 +7854,7 @@
       "rating": 4.8,
       "reviewCount": 169,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/wooden-wall-mandir.jpg"
     },
     {
       "id": 428,
@@ -7872,7 +7872,7 @@
       "rating": 4.9,
       "reviewCount": 182,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/wool-pooja-aasan.jpg"
     },
     {
       "id": 429,
@@ -7890,7 +7890,7 @@
       "rating": 5,
       "reviewCount": 195,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/gomukhi-mala-bag.jpg"
     },
     {
       "id": 430,
@@ -7908,7 +7908,7 @@
       "rating": 4.6,
       "reviewCount": 28,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/green-chowki-cloth.jpg"
     },
     {
       "id": 431,
@@ -7926,7 +7926,7 @@
       "rating": 4.7,
       "reviewCount": 41,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/modak-prasad.jpg"
     },
     {
       "id": 432,
@@ -7944,7 +7944,7 @@
       "rating": 4.8,
       "reviewCount": 54,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/sindoor-orange.jpg"
     },
     {
       "id": 433,
@@ -7962,7 +7962,7 @@
       "rating": 4.9,
       "reviewCount": 67,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
     },
     {
       "id": 434,
@@ -7980,7 +7980,7 @@
       "rating": 5,
       "reviewCount": 80,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/kumkum-tilak.jpg"
     },
     {
       "id": 435,
@@ -7998,7 +7998,7 @@
       "rating": 4.6,
       "reviewCount": 93,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/sindoor-orange.jpg"
     },
     {
       "id": 436,
@@ -8016,7 +8016,7 @@
       "rating": 4.7,
       "reviewCount": 106,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/modak-prasad.jpg"
     },
     {
       "id": 437,
@@ -8034,7 +8034,7 @@
       "rating": 4.8,
       "reviewCount": 119,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
     },
     {
       "id": 438,
@@ -8052,7 +8052,7 @@
       "rating": 4.9,
       "reviewCount": 132,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/havan-wood-samidha.jpg"
     },
     {
       "id": 439,
@@ -8070,7 +8070,7 @@
       "rating": 5,
       "reviewCount": 145,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/kapoor-agarbatti.jpg"
     },
     {
       "id": 440,
@@ -8088,7 +8088,7 @@
       "rating": 4.6,
       "reviewCount": 158,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/kasturi-agarbatti.jpg"
     },
     {
       "id": 441,
@@ -8106,7 +8106,7 @@
       "rating": 4.7,
       "reviewCount": 171,
       "inStock": true,
-      "image": "/images/devkalash/kumkum-tilak.jpg"
+      "image": "/images/devkalash/roli-powder.jpg"
     },
     {
       "id": 442,
@@ -8124,7 +8124,7 @@
       "rating": 4.8,
       "reviewCount": 184,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/white-chowki-cloth.jpg"
     },
     {
       "id": 443,
@@ -8142,7 +8142,7 @@
       "rating": 4.9,
       "reviewCount": 197,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/kusha-aasan.jpg"
     },
     {
       "id": 444,
@@ -8160,7 +8160,7 @@
       "rating": 5,
       "reviewCount": 30,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/pooja-organizer-box.jpg"
     },
     {
       "id": 445,
@@ -8178,7 +8178,7 @@
       "rating": 4.6,
       "reviewCount": 43,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/panchmukhi-diya.jpg"
     },
     {
       "id": 446,
@@ -8196,7 +8196,7 @@
       "rating": 4.7,
       "reviewCount": 56,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/mitti-kalash.jpg"
     },
     {
       "id": 447,
@@ -8214,7 +8214,7 @@
       "rating": 4.8,
       "reviewCount": 69,
       "inStock": true,
-      "image": "/images/devkalash/krishna-murti.jpg"
+      "image": "/images/devkalash/chanting-audio-bell.jpg"
     },
     {
       "id": 448,
@@ -8232,7 +8232,7 @@
       "rating": 4.9,
       "reviewCount": 82,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/lavender-agarbatti.jpg"
     },
     {
       "id": 449,
@@ -8250,7 +8250,7 @@
       "rating": 5,
       "reviewCount": 95,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/rajnigandha-agarbatti.jpg"
     },
     {
       "id": 450,
@@ -8268,7 +8268,7 @@
       "rating": 4.6,
       "reviewCount": 108,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/sendha-namak-crystals.jpg"
     },
     {
       "id": 451,
@@ -8286,7 +8286,7 @@
       "rating": 4.7,
       "reviewCount": 121,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/satyanarayan-kit.jpg"
     },
     {
       "id": 452,
@@ -8304,7 +8304,7 @@
       "rating": 4.8,
       "reviewCount": 134,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/pitru-tarpan-kit.jpg"
     },
     {
       "id": 453,
@@ -8322,7 +8322,7 @@
       "rating": 4.9,
       "reviewCount": 147,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/karwa-chauth-kit.jpg"
     },
     {
       "id": 454,
@@ -8340,7 +8340,7 @@
       "rating": 5,
       "reviewCount": 160,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/navagraha-spices-kit.jpg"
     },
     {
       "id": 455,
@@ -8358,7 +8358,7 @@
       "rating": 4.6,
       "reviewCount": 173,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/teej-pooja-kit.jpg"
     },
     {
       "id": 456,
@@ -8376,7 +8376,7 @@
       "rating": 4.7,
       "reviewCount": 186,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/holi-pooja-kit.jpg"
     },
     {
       "id": 457,
@@ -8394,7 +8394,7 @@
       "rating": 4.8,
       "reviewCount": 19,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/garuda-puran-book.jpg"
     },
     {
       "id": 458,
@@ -8412,7 +8412,7 @@
       "rating": 4.9,
       "reviewCount": 32,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/mundan-pooja-kit.jpg"
     },
     {
       "id": 459,
@@ -8430,7 +8430,7 @@
       "rating": 5,
       "reviewCount": 45,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/makar-sankranti-kit.jpg"
     },
     {
       "id": 460,
@@ -8448,7 +8448,7 @@
       "rating": 4.6,
       "reviewCount": 58,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/griha-pravesh-kit.jpg"
     },
     {
       "id": 461,
@@ -8466,7 +8466,7 @@
       "rating": 4.7,
       "reviewCount": 71,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/diwali-puja-kit.jpg"
     },
     {
       "id": 462,
@@ -8484,7 +8484,7 @@
       "rating": 4.8,
       "reviewCount": 84,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/govardhan-pooja-kit.jpg"
     },
     {
       "id": 463,
@@ -8502,7 +8502,7 @@
       "rating": 4.9,
       "reviewCount": 97,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/daily-pooja-kit-box.jpg"
     },
     {
       "id": 464,
@@ -8520,7 +8520,7 @@
       "rating": 5,
       "reviewCount": 110,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/upanayan-pooja-kit.jpg"
     },
     {
       "id": 465,
@@ -8538,7 +8538,7 @@
       "rating": 4.6,
       "reviewCount": 123,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/bhoomi-kalash-kit.jpg"
     },
     {
       "id": 466,
@@ -8556,7 +8556,7 @@
       "rating": 4.7,
       "reviewCount": 136,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/brass-pooja-thali-full.jpg"
     },
     {
       "id": 467,
@@ -8574,7 +8574,7 @@
       "rating": 4.8,
       "reviewCount": 149,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/kanya-pujan-kit.jpg"
     },
     {
       "id": 468,
@@ -8592,7 +8592,7 @@
       "rating": 4.9,
       "reviewCount": 162,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/navratri-kit.jpg"
     },
     {
       "id": 469,
@@ -8610,7 +8610,7 @@
       "rating": 5,
       "reviewCount": 175,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/teej-pooja-kit.jpg"
     },
     {
       "id": 470,
@@ -8628,7 +8628,7 @@
       "rating": 4.6,
       "reviewCount": 188,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/diwali-puja-kit.jpg"
     },
     {
       "id": 471,
@@ -8646,7 +8646,7 @@
       "rating": 4.7,
       "reviewCount": 21,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/gauri-shankar-rudraksha.jpg"
     },
     {
       "id": 472,
@@ -8664,7 +8664,7 @@
       "rating": 4.8,
       "reviewCount": 34,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/hakik-mala.jpg"
     },
     {
       "id": 473,
@@ -8682,7 +8682,7 @@
       "rating": 4.9,
       "reviewCount": 47,
       "inStock": true,
-      "image": "/images/devkalash/kamal-gatta-mala.jpg"
+      "image": "/images/devkalash/haldi-mala.jpg"
     },
     {
       "id": 474,
@@ -8718,7 +8718,7 @@
       "rating": 4.6,
       "reviewCount": 73,
       "inStock": true,
-      "image": "/images/devkalash/shivling-shiva.jpg"
+      "image": "/images/devkalash/gold-tally-counter.jpg"
     },
     {
       "id": 476,
@@ -8736,7 +8736,7 @@
       "rating": 4.7,
       "reviewCount": 86,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/kamal-gatta-mala.jpg"
     },
     {
       "id": 477,
@@ -8754,7 +8754,7 @@
       "rating": 4.8,
       "reviewCount": 99,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/rudraksha-bracelet.jpg"
     },
     {
       "id": 478,
@@ -8772,7 +8772,7 @@
       "rating": 4.9,
       "reviewCount": 112,
       "inStock": true,
-      "image": "/images/devkalash/kamal-gatta-mala.jpg"
+      "image": "/images/devkalash/rudraksha-bead.jpg"
     },
     {
       "id": 479,
@@ -8790,7 +8790,7 @@
       "rating": 5,
       "reviewCount": 125,
       "inStock": true,
-      "image": "/images/devkalash/sphatik-mala.jpg"
+      "image": "/images/devkalash/lal-chandan-mala.jpg"
     },
     {
       "id": 480,
@@ -8808,7 +8808,7 @@
       "rating": 4.6,
       "reviewCount": 138,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/copper-kada.jpg"
     },
     {
       "id": 481,
@@ -8826,7 +8826,7 @@
       "rating": 4.7,
       "reviewCount": 151,
       "inStock": true,
-      "image": "/images/devkalash/gauri-shankar-rudraksha.jpg"
+      "image": "/images/devkalash/brass-kalash-stand.jpg"
     },
     {
       "id": 482,
@@ -8844,7 +8844,7 @@
       "rating": 4.8,
       "reviewCount": 164,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/tulsi-kanthi-mala.jpg"
     },
     {
       "id": 483,
@@ -8862,7 +8862,7 @@
       "rating": 4.9,
       "reviewCount": 177,
       "inStock": true,
-      "image": "/images/devkalash/kamal-gatta-mala.jpg"
+      "image": "/images/devkalash/tulsi-jap-mala.jpg"
     },
     {
       "id": 484,
@@ -8898,7 +8898,7 @@
       "rating": 4.6,
       "reviewCount": 23,
       "inStock": true,
-      "image": "/images/devkalash/gold-tally-counter.jpg"
+      "image": "/images/devkalash/wooden-jap-counter.jpg"
     },
     {
       "id": 486,
@@ -8916,7 +8916,7 @@
       "rating": 4.7,
       "reviewCount": 36,
       "inStock": true,
-      "image": "/images/devkalash/wooden-jap-counter.jpg"
+      "image": "/images/devkalash/gold-tally-counter.jpg"
     },
     {
       "id": 487,
@@ -8934,7 +8934,7 @@
       "rating": 4.8,
       "reviewCount": 49,
       "inStock": true,
-      "image": "/images/devkalash/rudraksha-mala.jpg"
+      "image": "/images/devkalash/gauri-shankar-rudraksha.jpg"
     },
     {
       "id": 488,
@@ -8952,7 +8952,7 @@
       "rating": 4.9,
       "reviewCount": 62,
       "inStock": true,
-      "image": "/images/devkalash/tulsi-jap-mala.jpg"
+      "image": "/images/devkalash/vaijayanti-mala.jpg"
     },
     {
       "id": 489,
@@ -8970,7 +8970,7 @@
       "rating": 5,
       "reviewCount": 75,
       "inStock": true,
-      "image": "/images/devkalash/kamal-gatta-mala.jpg"
+      "image": "/images/devkalash/sphatik-mala.jpg"
     },
     {
       "id": 490,
@@ -8988,7 +8988,7 @@
       "rating": 4.6,
       "reviewCount": 88,
       "inStock": true,
-      "image": "/images/devkalash/gauri-shankar-rudraksha.jpg"
+      "image": "/images/devkalash/mini-khalbatta.jpg"
     },
     {
       "id": 491,
@@ -9006,7 +9006,7 @@
       "rating": 4.7,
       "reviewCount": 101,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/wooden-rehal.jpg"
     },
     {
       "id": 492,
@@ -9024,7 +9024,7 @@
       "rating": 4.8,
       "reviewCount": 114,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/brass-cladded-chowki.jpg"
     },
     {
       "id": 493,
@@ -9042,7 +9042,7 @@
       "rating": 4.9,
       "reviewCount": 127,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/brass-shankh-stand.jpg"
     },
     {
       "id": 494,
@@ -9060,7 +9060,7 @@
       "rating": 5,
       "reviewCount": 140,
       "inStock": true,
-      "image": "/images/devkalash/brass-ghanti.jpg"
+      "image": "/images/devkalash/brass-hanging-bell.jpg"
     },
     {
       "id": 495,
@@ -9078,7 +9078,7 @@
       "rating": 4.6,
       "reviewCount": 153,
       "inStock": true,
-      "image": "/images/devkalash/brass-hanging-bell.jpg"
+      "image": "/images/devkalash/gulal-colors.jpg"
     },
     {
       "id": 496,
@@ -9096,7 +9096,7 @@
       "rating": 4.7,
       "reviewCount": 166,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/nirmalya-urn.jpg"
     },
     {
       "id": 497,
@@ -9114,7 +9114,7 @@
       "rating": 4.8,
       "reviewCount": 179,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/wooden-floor-mandir.jpg"
     },
     {
       "id": 498,
@@ -9132,7 +9132,7 @@
       "rating": 4.9,
       "reviewCount": 192,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/wooden-chowki-bajot.jpg"
     },
     {
       "id": 499,
@@ -9150,7 +9150,7 @@
       "rating": 5,
       "reviewCount": 25,
       "inStock": true,
-      "image": "/images/devkalash/brass-hanging-bell.jpg"
+      "image": "/images/devkalash/door-toran.jpg"
     },
     {
       "id": 500,
@@ -9168,7 +9168,7 @@
       "rating": 4.6,
       "reviewCount": 38,
       "inStock": true,
-      "image": "/images/devkalash/gulal-colors.jpg"
+      "image": "/images/devkalash/abir-blue.jpg"
     },
     {
       "id": 501,
@@ -9186,7 +9186,7 @@
       "rating": 4.7,
       "reviewCount": 51,
       "inStock": true,
-      "image": "/images/devkalash/abir-blue.jpg"
+      "image": "/images/devkalash/gulal-colors.jpg"
     },
     {
       "id": 502,
@@ -9204,7 +9204,7 @@
       "rating": 4.8,
       "reviewCount": 64,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/brass-bhog-plate.jpg"
     },
     {
       "id": 503,
@@ -9222,7 +9222,7 @@
       "rating": 4.9,
       "reviewCount": 77,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/brass-hanging-diya.jpg"
     },
     {
       "id": 504,
@@ -9240,7 +9240,7 @@
       "rating": 5,
       "reviewCount": 90,
       "inStock": true,
-      "image": "/images/devkalash/brass-hanging-bell.jpg"
+      "image": "/images/devkalash/mitti-kosi-set.jpg"
     },
     {
       "id": 505,
@@ -9258,7 +9258,7 @@
       "rating": 4.6,
       "reviewCount": 103,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/mogra-agarbatti.jpg"
     },
     {
       "id": 506,
@@ -9276,7 +9276,7 @@
       "rating": 4.7,
       "reviewCount": 116,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/bamboo-less-incense.jpg"
     },
     {
       "id": 507,
@@ -9294,7 +9294,7 @@
       "rating": 4.8,
       "reviewCount": 129,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/bamboo-daura.jpg"
     },
     {
       "id": 508,
@@ -9312,7 +9312,7 @@
       "rating": 4.9,
       "reviewCount": 142,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/haldi-turmeric.jpg"
     },
     {
       "id": 509,
@@ -9330,7 +9330,7 @@
       "rating": 5,
       "reviewCount": 155,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/steel-thali.jpg"
     },
     {
       "id": 510,
@@ -9348,7 +9348,7 @@
       "rating": 4.6,
       "reviewCount": 168,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/jasmine-garland.jpg"
     },
     {
       "id": 511,
@@ -9366,7 +9366,7 @@
       "rating": 4.7,
       "reviewCount": 181,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/aarti-sangrah-book.jpg"
     },
     {
       "id": 512,
@@ -9384,7 +9384,7 @@
       "rating": 4.8,
       "reviewCount": 194,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/karwa-chauth-book.jpg"
     },
     {
       "id": 513,
@@ -9402,7 +9402,7 @@
       "rating": 4.9,
       "reviewCount": 27,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/ekadashi-katha-book.jpg"
     },
     {
       "id": 514,
@@ -9420,7 +9420,7 @@
       "rating": 5,
       "reviewCount": 40,
       "inStock": true,
-      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
+      "image": "/images/devkalash/vishnu-sahasranam-book.jpg"
     },
     {
       "id": 515,
@@ -9438,7 +9438,7 @@
       "rating": 4.6,
       "reviewCount": 53,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/satyanarayan-book.jpg"
     },
     {
       "id": 516,
@@ -9456,7 +9456,7 @@
       "rating": 4.7,
       "reviewCount": 66,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/solah-somvar-book.jpg"
     },
     {
       "id": 517,
@@ -9474,7 +9474,7 @@
       "rating": 4.8,
       "reviewCount": 79,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/lalita-sahasranam-book.jpg"
     },
     {
       "id": 518,
@@ -9492,7 +9492,7 @@
       "rating": 4.9,
       "reviewCount": 92,
       "inStock": true,
-      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
+      "image": "/images/devkalash/santoshi-vrat-book.jpg"
     },
     {
       "id": 519,
@@ -9510,7 +9510,7 @@
       "rating": 5,
       "reviewCount": 105,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/ramcharitmanas-book.jpg"
     },
     {
       "id": 520,
@@ -9528,7 +9528,7 @@
       "rating": 4.6,
       "reviewCount": 118,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/brihaspati-vrat-book.jpg"
     },
     {
       "id": 521,
@@ -9546,7 +9546,7 @@
       "rating": 4.7,
       "reviewCount": 131,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/shani-mahatmya-book.jpg"
     },
     {
       "id": 522,
@@ -9564,7 +9564,7 @@
       "rating": 4.8,
       "reviewCount": 144,
       "inStock": true,
-      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
+      "image": "/images/devkalash/pooja-vidhi-book.jpg"
     },
     {
       "id": 523,
@@ -9582,7 +9582,7 @@
       "rating": 4.9,
       "reviewCount": 157,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/karwa-chauth-book.jpg"
     },
     {
       "id": 524,
@@ -9600,7 +9600,7 @@
       "rating": 5,
       "reviewCount": 170,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/hartalika-teej-book.jpg"
     },
     {
       "id": 525,
@@ -9618,7 +9618,7 @@
       "rating": 4.6,
       "reviewCount": 183,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/durga-saptashati-book.jpg"
     },
     {
       "id": 526,
@@ -9636,7 +9636,7 @@
       "rating": 4.7,
       "reviewCount": 196,
       "inStock": true,
-      "image": "/images/devkalash/hanuman-chalisa-book.jpg"
+      "image": "/images/devkalash/garuda-puran-book.jpg"
     },
     {
       "id": 527,
@@ -9654,7 +9654,7 @@
       "rating": 4.8,
       "reviewCount": 29,
       "inStock": true,
-      "image": "/images/devkalash/chanting-audio-bell.jpg"
+      "image": "/images/devkalash/mantra-chanting-box.jpg"
     },
     {
       "id": 528,
@@ -9672,7 +9672,7 @@
       "rating": 4.9,
       "reviewCount": 42,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/chanting-audio-bell.jpg"
     },
     {
       "id": 529,
@@ -9690,7 +9690,7 @@
       "rating": 5,
       "reviewCount": 55,
       "inStock": true,
-      "image": "/images/devkalash/ramcharitmanas-book.jpg"
+      "image": "/images/devkalash/sacred-grantha.jpg"
     },
     {
       "id": 530,
@@ -9708,7 +9708,7 @@
       "rating": 4.6,
       "reviewCount": 68,
       "inStock": true,
-      "image": "/images/devkalash/sundarkand-book.jpg"
+      "image": "/images/devkalash/chalisa-sangrah-book.jpg"
     },
     {
       "id": 531,
@@ -9726,7 +9726,7 @@
       "rating": 4.7,
       "reviewCount": 81,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-pancharti.jpg"
     },
     {
       "id": 532,
@@ -9744,7 +9744,7 @@
       "rating": 4.8,
       "reviewCount": 94,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/brass-tarpan-patra.jpg"
     },
     {
       "id": 533,
@@ -9762,7 +9762,7 @@
       "rating": 4.9,
       "reviewCount": 107,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/raksha-sutra-thread.jpg"
     },
     {
       "id": 534,
@@ -9780,7 +9780,7 @@
       "rating": 5,
       "reviewCount": 120,
       "inStock": true,
-      "image": "/images/devkalash/chandan-stone.jpg"
+      "image": "/images/devkalash/brass-ekarti-diya.jpg"
     },
     {
       "id": 535,
@@ -9798,7 +9798,7 @@
       "rating": 4.6,
       "reviewCount": 133,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/chandan-stone.jpg"
     },
     {
       "id": 536,
@@ -9816,7 +9816,7 @@
       "rating": 4.7,
       "reviewCount": 146,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/panchpatra-achmani.jpg"
     },
     {
       "id": 537,
@@ -9834,7 +9834,7 @@
       "rating": 4.8,
       "reviewCount": 159,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/brass-tarpan-patra.jpg"
     },
     {
       "id": 538,
@@ -9852,7 +9852,7 @@
       "rating": 4.9,
       "reviewCount": 172,
       "inStock": true,
-      "image": "/images/devkalash/chandan-stone.jpg"
+      "image": "/images/devkalash/raksha-sutra-thread.jpg"
     },
     {
       "id": 539,
@@ -9870,7 +9870,7 @@
       "rating": 5,
       "reviewCount": 185,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/daily-pooja-kit-box.jpg"
     },
     {
       "id": 540,
@@ -9888,7 +9888,7 @@
       "rating": 4.6,
       "reviewCount": 18,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/gulab-agarbatti.jpg"
     },
     {
       "id": 541,
@@ -9924,7 +9924,7 @@
       "rating": 4.8,
       "reviewCount": 44,
       "inStock": true,
-      "image": "/images/devkalash/chandan-stone.jpg"
+      "image": "/images/devkalash/pranita-wooden-bowl.jpg"
     },
     {
       "id": 543,
@@ -9942,7 +9942,7 @@
       "rating": 4.9,
       "reviewCount": 57,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/copper-pooja-thali.jpg"
     },
     {
       "id": 544,
@@ -9960,7 +9960,7 @@
       "rating": 5,
       "reviewCount": 70,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/brass-achmani-spoon.jpg"
     },
     {
       "id": 545,
@@ -9978,7 +9978,7 @@
       "rating": 4.6,
       "reviewCount": 83,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-panchamrit-cup.jpg"
     },
     {
       "id": 546,
@@ -9996,7 +9996,7 @@
       "rating": 4.7,
       "reviewCount": 96,
       "inStock": true,
-      "image": "/images/devkalash/chandan-stone.jpg"
+      "image": "/images/devkalash/mitti-kunda-bowl.jpg"
     },
     {
       "id": 547,
@@ -10014,7 +10014,7 @@
       "rating": 4.8,
       "reviewCount": 109,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/dalchini-cinnamon.jpg"
     },
     {
       "id": 548,
@@ -10032,7 +10032,7 @@
       "rating": 4.9,
       "reviewCount": 122,
       "inStock": true,
-      "image": "/images/devkalash/kuber-yantra-kit.jpg"
+      "image": "/images/devkalash/brass-havan-kund.jpg"
     },
     {
       "id": 549,
@@ -10050,7 +10050,7 @@
       "rating": 5,
       "reviewCount": 135,
       "inStock": true,
-      "image": "/images/devkalash/gomti-chakra.jpg"
+      "image": "/images/devkalash/havan-samagri-herbal.jpg"
     },
     {
       "id": 550,
@@ -10068,7 +10068,7 @@
       "rating": 4.6,
       "reviewCount": 148,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/karwa-chauth-kit.jpg"
     },
     {
       "id": 551,
@@ -10086,7 +10086,7 @@
       "rating": 4.7,
       "reviewCount": 161,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/bamboo-soop.jpg"
     },
     {
       "id": 552,
@@ -10104,7 +10104,7 @@
       "rating": 4.8,
       "reviewCount": 174,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/brass-kamandal.jpg"
     },
     {
       "id": 553,
@@ -10122,7 +10122,7 @@
       "rating": 4.9,
       "reviewCount": 187,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/dry-dhoop-sticks.jpg"
     },
     {
       "id": 554,
@@ -10140,7 +10140,7 @@
       "rating": 5,
       "reviewCount": 20,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/dry-dates.jpg"
     },
     {
       "id": 555,
@@ -10158,7 +10158,7 @@
       "rating": 4.6,
       "reviewCount": 33,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/panchgavya-agarbatti.jpg"
     },
     {
       "id": 556,
@@ -10176,7 +10176,7 @@
       "rating": 4.7,
       "reviewCount": 46,
       "inStock": true,
-      "image": "/images/devkalash/brass-hanging-bell.jpg"
+      "image": "/images/devkalash/gud-jaggery.jpg"
     },
     {
       "id": 557,
@@ -10194,7 +10194,7 @@
       "rating": 4.8,
       "reviewCount": 59,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/guggal-agarbatti.jpg"
     },
     {
       "id": 558,
@@ -10212,7 +10212,7 @@
       "rating": 4.9,
       "reviewCount": 72,
       "inStock": true,
-      "image": "/images/devkalash/brass-ghanti.jpg"
+      "image": "/images/devkalash/almonds-badam.jpg"
     },
     {
       "id": 559,
@@ -10230,7 +10230,7 @@
       "rating": 5,
       "reviewCount": 85,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/ashtagandha-pooja.jpg"
     },
     {
       "id": 560,
@@ -10248,7 +10248,7 @@
       "rating": 4.6,
       "reviewCount": 98,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-kuber-diya.jpg"
     },
     {
       "id": 561,
@@ -10266,7 +10266,7 @@
       "rating": 4.7,
       "reviewCount": 111,
       "inStock": true,
-      "image": "/images/devkalash/brass-kuber-diya.jpg"
+      "image": "/images/devkalash/brass-lotus-diya.jpg"
     },
     {
       "id": 562,
@@ -10284,7 +10284,7 @@
       "rating": 4.8,
       "reviewCount": 124,
       "inStock": true,
-      "image": "/images/devkalash/brass-pancharti.jpg"
+      "image": "/images/devkalash/brass-niranjan-diya.jpg"
     },
     {
       "id": 563,
@@ -10302,7 +10302,7 @@
       "rating": 4.9,
       "reviewCount": 137,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/black-pepper-kali.jpg"
     },
     {
       "id": 564,
@@ -10320,7 +10320,7 @@
       "rating": 5,
       "reviewCount": 150,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/tagar-roots.jpg"
     },
     {
       "id": 565,
@@ -10338,7 +10338,7 @@
       "rating": 4.6,
       "reviewCount": 163,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/kapoor-dani.jpg"
     },
     {
       "id": 566,
@@ -10356,7 +10356,7 @@
       "rating": 4.7,
       "reviewCount": 176,
       "inStock": true,
-      "image": "/images/devkalash/brass-hanging-bell.jpg"
+      "image": "/images/devkalash/wooden-ash-catcher.jpg"
     },
     {
       "id": 567,
@@ -10374,7 +10374,7 @@
       "rating": 4.8,
       "reviewCount": 189,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/ajwain-seeds.jpg"
     },
     {
       "id": 568,
@@ -10392,7 +10392,7 @@
       "rating": 4.9,
       "reviewCount": 22,
       "inStock": true,
-      "image": "/images/devkalash/brass-ghanti.jpg"
+      "image": "/images/devkalash/dry-dates.jpg"
     },
     {
       "id": 569,
@@ -10410,7 +10410,7 @@
       "rating": 5,
       "reviewCount": 35,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/sendha-namak-crystals.jpg"
     },
     {
       "id": 570,
@@ -10428,7 +10428,7 @@
       "rating": 4.6,
       "reviewCount": 48,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/pooja-ittar.jpg"
     },
     {
       "id": 571,
@@ -10446,7 +10446,7 @@
       "rating": 4.7,
       "reviewCount": 61,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/silver-diya.jpg"
     },
     {
       "id": 572,
@@ -10464,7 +10464,7 @@
       "rating": 4.8,
       "reviewCount": 74,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/cashews-kaju.jpg"
     },
     {
       "id": 573,
@@ -10482,7 +10482,7 @@
       "rating": 4.9,
       "reviewCount": 87,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/lal-chandan-powder.jpg"
     },
     {
       "id": 574,
@@ -10500,7 +10500,7 @@
       "rating": 5,
       "reviewCount": 100,
       "inStock": true,
-      "image": "/images/devkalash/brass-hanging-bell.jpg"
+      "image": "/images/devkalash/rakhi-pooja-thali.jpg"
     },
     {
       "id": 575,
@@ -10518,7 +10518,7 @@
       "rating": 4.6,
       "reviewCount": 113,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/brass-agarbatti-stand.jpg"
     },
     {
       "id": 576,
@@ -10536,7 +10536,7 @@
       "rating": 4.7,
       "reviewCount": 126,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/batasha-prasad.jpg"
     },
     {
       "id": 577,
@@ -10554,7 +10554,7 @@
       "rating": 4.8,
       "reviewCount": 139,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/havan-wood-samidha.jpg"
     },
     {
       "id": 578,
@@ -10572,7 +10572,7 @@
       "rating": 4.9,
       "reviewCount": 152,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/karwa-chauth-chhalni.jpg"
     },
     {
       "id": 579,
@@ -10590,7 +10590,7 @@
       "rating": 5,
       "reviewCount": 165,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/khopra-coconut.jpg"
     },
     {
       "id": 580,
@@ -10608,7 +10608,7 @@
       "rating": 4.6,
       "reviewCount": 178,
       "inStock": true,
-      "image": "/images/devkalash/steel-thali.jpg"
+      "image": "/images/devkalash/brass-thali.jpg"
     },
     {
       "id": 581,
@@ -10626,7 +10626,7 @@
       "rating": 4.7,
       "reviewCount": 191,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/amla-dried.jpg"
     },
     {
       "id": 582,
@@ -10644,7 +10644,7 @@
       "rating": 4.8,
       "reviewCount": 24,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/geela-dhoop.jpg"
     },
     {
       "id": 583,
@@ -10662,7 +10662,7 @@
       "rating": 4.9,
       "reviewCount": 37,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/makhana-bowl.jpg"
     },
     {
       "id": 584,
@@ -10680,7 +10680,7 @@
       "rating": 5,
       "reviewCount": 50,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/sambrani-cups.jpg"
     },
     {
       "id": 585,
@@ -10698,7 +10698,7 @@
       "rating": 4.6,
       "reviewCount": 63,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/chandan-agarbatti.jpg"
     },
     {
       "id": 586,
@@ -10716,7 +10716,7 @@
       "rating": 4.7,
       "reviewCount": 76,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/cloves-laung.jpg"
     },
     {
       "id": 587,
@@ -10734,7 +10734,7 @@
       "rating": 4.8,
       "reviewCount": 89,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/loban-agarbatti.jpg"
     },
     {
       "id": 588,
@@ -10752,7 +10752,7 @@
       "rating": 4.9,
       "reviewCount": 102,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/raisins-kishmish.jpg"
     },
     {
       "id": 589,
@@ -10770,7 +10770,7 @@
       "rating": 5,
       "reviewCount": 115,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/raw-loban.jpg"
     },
     {
       "id": 590,
@@ -10788,7 +10788,7 @@
       "rating": 4.6,
       "reviewCount": 128,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/elaichi-dana-prasad.jpg"
     },
     {
       "id": 591,
@@ -10806,7 +10806,7 @@
       "rating": 4.7,
       "reviewCount": 141,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/haldi-turmeric.jpg"
     },
     {
       "id": 592,
@@ -10824,7 +10824,7 @@
       "rating": 4.8,
       "reviewCount": 154,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/haldi-ganth.jpg"
     },
     {
       "id": 593,
@@ -10842,7 +10842,7 @@
       "rating": 4.9,
       "reviewCount": 167,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/kevda-agarbatti.jpg"
     },
     {
       "id": 594,
@@ -10860,7 +10860,7 @@
       "rating": 5,
       "reviewCount": 180,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/ashtagandha-pooja.jpg"
     },
     {
       "id": 595,
@@ -10878,7 +10878,7 @@
       "rating": 4.6,
       "reviewCount": 193,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/dry-dhoop-sticks.jpg"
     },
     {
       "id": 596,
@@ -10896,7 +10896,7 @@
       "rating": 4.7,
       "reviewCount": 26,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/jaiphal-nutmeg.jpg"
     },
     {
       "id": 597,
@@ -10914,7 +10914,7 @@
       "rating": 4.8,
       "reviewCount": 39,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/mitti-dhuni.jpg"
     },
     {
       "id": 598,
@@ -10932,7 +10932,7 @@
       "rating": 4.9,
       "reviewCount": 52,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/safed-til-seeds.jpg"
     },
     {
       "id": 599,
@@ -10950,7 +10950,7 @@
       "rating": 5,
       "reviewCount": 65,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/cardamom-elaichi.jpg"
     },
     {
       "id": 600,
@@ -10968,7 +10968,7 @@
       "rating": 4.6,
       "reviewCount": 78,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/incense-agarbatti.jpg"
     },
     {
       "id": 601,
@@ -10986,7 +10986,7 @@
       "rating": 4.7,
       "reviewCount": 91,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/lavender-agarbatti.jpg"
     },
     {
       "id": 602,
@@ -11004,7 +11004,7 @@
       "rating": 4.8,
       "reviewCount": 104,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/revdi-tilkut-prasad.jpg"
     },
     {
       "id": 603,
@@ -11022,7 +11022,7 @@
       "rating": 4.9,
       "reviewCount": 117,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/bamboo-less-incense.jpg"
     },
     {
       "id": 604,
@@ -11040,7 +11040,7 @@
       "rating": 5,
       "reviewCount": 130,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/bamboo-daura.jpg"
     },
     {
       "id": 605,
@@ -11058,7 +11058,7 @@
       "rating": 4.6,
       "reviewCount": 143,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/kamal-gatta-seeds.jpg"
     },
     {
       "id": 606,
@@ -11076,7 +11076,7 @@
       "rating": 4.7,
       "reviewCount": 156,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/kala-dhaga-spool.jpg"
     },
     {
       "id": 607,
@@ -11094,7 +11094,7 @@
       "rating": 4.8,
       "reviewCount": 169,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/kapoor-agarbatti.jpg"
     },
     {
       "id": 608,
@@ -11112,7 +11112,7 @@
       "rating": 4.9,
       "reviewCount": 182,
       "inStock": true,
-      "image": "/images/devkalash/blouse-piece-silk.jpg"
+      "image": "/images/devkalash/ashwagandha-herbs.jpg"
     },
     {
       "id": 609,
@@ -11130,7 +11130,7 @@
       "rating": 5,
       "reviewCount": 195,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/guggal-agarbatti.jpg"
     },
     {
       "id": 610,
@@ -11148,7 +11148,7 @@
       "rating": 4.6,
       "reviewCount": 28,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/gud-jaggery.jpg"
     },
     {
       "id": 611,
@@ -11166,7 +11166,7 @@
       "rating": 4.7,
       "reviewCount": 41,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/pitru-tarpan-kit.jpg"
     },
     {
       "id": 612,
@@ -11184,7 +11184,7 @@
       "rating": 4.8,
       "reviewCount": 54,
       "inStock": true,
-      "image": "/images/devkalash/brass-bhog-plate.jpg"
+      "image": "/images/devkalash/mitti-kalash.jpg"
     },
     {
       "id": 613,
@@ -11202,7 +11202,7 @@
       "rating": 4.9,
       "reviewCount": 67,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/steel-thali.jpg"
     },
     {
       "id": 614,
@@ -11220,7 +11220,7 @@
       "rating": 5,
       "reviewCount": 80,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/mitti-kosi-set.jpg"
     },
     {
       "id": 615,
@@ -11238,7 +11238,7 @@
       "rating": 4.6,
       "reviewCount": 93,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/havan-sruva-spoon.jpg"
     },
     {
       "id": 616,
@@ -11256,7 +11256,7 @@
       "rating": 4.7,
       "reviewCount": 106,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/office-pooja-kit.jpg"
     },
     {
       "id": 617,
@@ -11274,7 +11274,7 @@
       "rating": 4.8,
       "reviewCount": 119,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/festival-pooja-kit.jpg"
     },
     {
       "id": 618,
@@ -11292,7 +11292,7 @@
       "rating": 4.9,
       "reviewCount": 132,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/brass-dhuni.jpg"
     },
     {
       "id": 619,
@@ -11310,7 +11310,7 @@
       "rating": 5,
       "reviewCount": 145,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/alta-bottle.jpg"
     },
     {
       "id": 620,
@@ -11328,7 +11328,7 @@
       "rating": 4.6,
       "reviewCount": 158,
       "inStock": true,
-      "image": "/images/devkalash/kapoor-dani.jpg"
+      "image": "/images/devkalash/brass-kapoor-aarti.jpg"
     },
     {
       "id": 621,
@@ -11346,7 +11346,7 @@
       "rating": 4.7,
       "reviewCount": 171,
       "inStock": true,
-      "image": "/images/devkalash/brass-bhog-plate.jpg"
+      "image": "/images/devkalash/bamboo-soop.jpg"
     },
     {
       "id": 622,
@@ -11364,7 +11364,7 @@
       "rating": 4.8,
       "reviewCount": 184,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/haldi-turmeric.jpg"
     },
     {
       "id": 623,
@@ -11382,7 +11382,7 @@
       "rating": 4.9,
       "reviewCount": 197,
       "inStock": true,
-      "image": "/images/devkalash/brass-nilavilakku.jpg"
+      "image": "/images/devkalash/brass-dhuni.jpg"
     },
     {
       "id": 624,
@@ -11400,7 +11400,7 @@
       "rating": 5,
       "reviewCount": 30,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-tortoise-diya.jpg"
     },
     {
       "id": 625,
@@ -11418,7 +11418,7 @@
       "rating": 4.6,
       "reviewCount": 43,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/brass-achmani-spoon.jpg"
     },
     {
       "id": 626,
@@ -11436,7 +11436,7 @@
       "rating": 4.7,
       "reviewCount": 56,
       "inStock": true,
-      "image": "/images/devkalash/brass-ghanti.jpg"
+      "image": "/images/devkalash/vrat-flours-salt.jpg"
     },
     {
       "id": 627,
@@ -11454,7 +11454,7 @@
       "rating": 4.8,
       "reviewCount": 69,
       "inStock": true,
-      "image": "/images/devkalash/brass-bhog-plate.jpg"
+      "image": "/images/devkalash/mitti-dhuni.jpg"
     },
     {
       "id": 628,
@@ -11472,7 +11472,7 @@
       "rating": 4.9,
       "reviewCount": 82,
       "inStock": true,
-      "image": "/images/devkalash/brass-nilavilakku.jpg"
+      "image": "/images/devkalash/mitti-kalash.jpg"
     },
     {
       "id": 629,
@@ -11490,7 +11490,7 @@
       "rating": 5,
       "reviewCount": 95,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/phool-batti-wicks.jpg"
     },
     {
       "id": 630,
@@ -11508,7 +11508,7 @@
       "rating": 4.6,
       "reviewCount": 108,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/brass-kamakshi-deepam.jpg"
     },
     {
       "id": 631,
@@ -11526,7 +11526,7 @@
       "rating": 4.7,
       "reviewCount": 121,
       "inStock": true,
-      "image": "/images/devkalash/brass-bhog-plate.jpg"
+      "image": "/images/devkalash/brass-haldi-dibbi.jpg"
     },
     {
       "id": 632,
@@ -11544,7 +11544,7 @@
       "rating": 4.8,
       "reviewCount": 134,
       "inStock": true,
-      "image": "/images/devkalash/brass-kuber-diya.jpg"
+      "image": "/images/devkalash/bamboo-soop.jpg"
     },
     {
       "id": 633,
@@ -11562,7 +11562,7 @@
       "rating": 4.9,
       "reviewCount": 147,
       "inStock": true,
-      "image": "/images/devkalash/kumkum-tilak.jpg"
+      "image": "/images/devkalash/roli-powder.jpg"
     },
     {
       "id": 634,
@@ -11580,7 +11580,7 @@
       "rating": 5,
       "reviewCount": 160,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/bamboo-daura.jpg"
     },
     {
       "id": 635,
@@ -11598,7 +11598,7 @@
       "rating": 4.6,
       "reviewCount": 173,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/mitti-kosi-set.jpg"
     },
     {
       "id": 636,
@@ -11616,7 +11616,7 @@
       "rating": 4.7,
       "reviewCount": 186,
       "inStock": true,
-      "image": "/images/devkalash/red-chowki-cloth.jpg"
+      "image": "/images/devkalash/almonds-badam.jpg"
     },
     {
       "id": 637,
@@ -11634,7 +11634,7 @@
       "rating": 4.8,
       "reviewCount": 19,
       "inStock": true,
-      "image": "/images/devkalash/saffron-silk-cloth.jpg"
+      "image": "/images/devkalash/dhoop-cones.jpg"
     },
     {
       "id": 638,
@@ -11652,7 +11652,7 @@
       "rating": 4.9,
       "reviewCount": 32,
       "inStock": true,
-      "image": "/images/devkalash/zari-cloth.jpg"
+      "image": "/images/devkalash/mogra-agarbatti.jpg"
     },
     {
       "id": 639,
@@ -11670,7 +11670,7 @@
       "rating": 5,
       "reviewCount": 45,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/satyanarayan-kit.jpg"
     },
     {
       "id": 640,
@@ -11688,7 +11688,7 @@
       "rating": 4.6,
       "reviewCount": 58,
       "inStock": true,
-      "image": "/images/devkalash/brass-bhog-plate.jpg"
+      "image": "/images/devkalash/sindoor-red.jpg"
     },
     {
       "id": 641,
@@ -11706,7 +11706,7 @@
       "rating": 4.7,
       "reviewCount": 71,
       "inStock": true,
-      "image": "/images/devkalash/brass-ghanti.jpg"
+      "image": "/images/devkalash/silver-diya.jpg"
     },
     {
       "id": 642,
@@ -11724,7 +11724,7 @@
       "rating": 4.8,
       "reviewCount": 84,
       "inStock": true,
-      "image": "/images/devkalash/shankh-conch.jpg"
+      "image": "/images/devkalash/vamavarti-shankh.jpg"
     },
     {
       "id": 643,
@@ -11742,7 +11742,7 @@
       "rating": 4.9,
       "reviewCount": 97,
       "inStock": true,
-      "image": "/images/devkalash/panchpatra-achmani.jpg"
+      "image": "/images/devkalash/brass-panchamrit-cup.jpg"
     },
     {
       "id": 644,
@@ -11760,7 +11760,7 @@
       "rating": 5,
       "reviewCount": 110,
       "inStock": true,
-      "image": "/images/devkalash/brass-chandan-katori.jpg"
+      "image": "/images/devkalash/brass-pooja-thali-full.jpg"
     },
     {
       "id": 645,
@@ -11778,7 +11778,7 @@
       "rating": 4.6,
       "reviewCount": 123,
       "inStock": true,
-      "image": "/images/devkalash/brass-urli-vessel.jpg"
+      "image": "/images/devkalash/black-sesame-til.jpg"
     },
     {
       "id": 646,
@@ -11796,7 +11796,7 @@
       "rating": 4.7,
       "reviewCount": 136,
       "inStock": true,
-      "image": "/images/devkalash/silver-diya.jpg"
+      "image": "/images/devkalash/havan-samagri-herbal.jpg"
     },
     {
       "id": 647,
@@ -11814,7 +11814,7 @@
       "rating": 4.8,
       "reviewCount": 149,
       "inStock": true,
-      "image": "/images/devkalash/brass-lotus-diya.jpg"
+      "image": "/images/devkalash/kuttu-flour-bowl.jpg"
     },
     {
       "id": 648,
@@ -11832,7 +11832,7 @@
       "rating": 4.9,
       "reviewCount": 162,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/kasturi-agarbatti.jpg"
     },
     {
       "id": 649,
@@ -11850,7 +11850,7 @@
       "rating": 5,
       "reviewCount": 175,
       "inStock": true,
-      "image": "/images/devkalash/tilak-stamps-coins.jpg"
+      "image": "/images/devkalash/kaccha-soot-thread.jpg"
     },
     {
       "id": 650,
@@ -11868,7 +11868,7 @@
       "rating": 4.6,
       "reviewCount": 188,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/dalchini-cinnamon.jpg"
     },
     {
       "id": 651,
@@ -11886,7 +11886,7 @@
       "rating": 4.7,
       "reviewCount": 21,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/durva-grass.jpg"
     },
     {
       "id": 652,
@@ -11904,7 +11904,7 @@
       "rating": 4.8,
       "reviewCount": 34,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/jau-barley.jpg"
     },
     {
       "id": 653,
@@ -11922,7 +11922,7 @@
       "rating": 4.9,
       "reviewCount": 47,
       "inStock": true,
-      "image": "/images/devkalash/marble-idols-yantra.jpg"
+      "image": "/images/devkalash/painted-diya.jpg"
     },
     {
       "id": 654,
@@ -11940,7 +11940,7 @@
       "rating": 5,
       "reviewCount": 60,
       "inStock": true,
-      "image": "/images/devkalash/brass-ghanti.jpg"
+      "image": "/images/devkalash/sarson-oil-bottle.jpg"
     },
     {
       "id": 655,
@@ -11958,7 +11958,7 @@
       "rating": 4.6,
       "reviewCount": 73,
       "inStock": true,
-      "image": "/images/devkalash/steel-thali.jpg"
+      "image": "/images/devkalash/cow-dung-upla.jpg"
     },
     {
       "id": 656,
@@ -11976,7 +11976,7 @@
       "rating": 4.7,
       "reviewCount": 86,
       "inStock": true,
-      "image": "/images/devkalash/silver-diya.jpg"
+      "image": "/images/devkalash/cow-ghee.jpg"
     },
     {
       "id": 657,
@@ -11994,7 +11994,7 @@
       "rating": 4.8,
       "reviewCount": 99,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/long-matchbox.jpg"
     },
     {
       "id": 658,
@@ -12012,7 +12012,7 @@
       "rating": 4.9,
       "reviewCount": 112,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/rajnigandha-agarbatti.jpg"
     },
     {
       "id": 659,
@@ -12030,7 +12030,7 @@
       "rating": 5,
       "reviewCount": 125,
       "inStock": true,
-      "image": "/images/devkalash/wooden-rehal.jpg"
+      "image": "/images/devkalash/brass-havan-kund.jpg"
     },
     {
       "id": 660,
@@ -12048,7 +12048,7 @@
       "rating": 4.6,
       "reviewCount": 138,
       "inStock": true,
-      "image": "/images/devkalash/brass-diya.jpg"
+      "image": "/images/devkalash/black-pepper-kali.jpg"
     },
     {
       "id": 661,
@@ -12066,7 +12066,7 @@
       "rating": 4.7,
       "reviewCount": 151,
       "inStock": true,
-      "image": "/images/devkalash/brass-kuber-diya.jpg"
+      "image": "/images/devkalash/raw-guggal.jpg"
     },
     {
       "id": 662,
@@ -12084,7 +12084,7 @@
       "rating": 4.8,
       "reviewCount": 164,
       "inStock": true,
-      "image": "/images/devkalash/steel-thali.jpg"
+      "image": "/images/devkalash/chaumukhi-diya.jpg"
     },
     {
       "id": 663,
@@ -12102,7 +12102,7 @@
       "rating": 4.9,
       "reviewCount": 177,
       "inStock": true,
-      "image": "/images/devkalash/silver-diya.jpg"
+      "image": "/images/devkalash/tagar-roots.jpg"
     },
     {
       "id": 664,
@@ -12120,7 +12120,7 @@
       "rating": 5,
       "reviewCount": 190,
       "inStock": true,
-      "image": "/images/devkalash/ganesh-murti.jpg"
+      "image": "/images/devkalash/copper-havan-kund.jpg"
     },
     {
       "id": 665,
@@ -12138,7 +12138,7 @@
       "rating": 4.6,
       "reviewCount": 23,
       "inStock": true,
-      "image": "/images/devkalash/home-mandir.jpg"
+      "image": "/images/devkalash/gulab-agarbatti.jpg"
     },
     {
       "id": 666,
@@ -12156,7 +12156,7 @@
       "rating": 4.7,
       "reviewCount": 36,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/sugandh-kokila-berries.jpg"
     },
     {
       "id": 667,
@@ -12174,7 +12174,7 @@
       "rating": 4.8,
       "reviewCount": 49,
       "inStock": true,
-      "image": "/images/devkalash/steel-thali.jpg"
+      "image": "/images/devkalash/smoke-dhoop-cones.jpg"
     },
     {
       "id": 668,
@@ -12192,7 +12192,7 @@
       "rating": 4.9,
       "reviewCount": 62,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/supari-betel-nuts.jpg"
     },
     {
       "id": 669,
@@ -12210,7 +12210,7 @@
       "rating": 5,
       "reviewCount": 75,
       "inStock": true,
-      "image": "/images/devkalash/silver-diya.jpg"
+      "image": "/images/devkalash/mitti-diya.jpg"
     },
     {
       "id": 670,
@@ -12228,7 +12228,7 @@
       "rating": 4.6,
       "reviewCount": 88,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/chhath-pooja-kit.jpg"
     },
     {
       "id": 671,
@@ -12246,7 +12246,7 @@
       "rating": 4.7,
       "reviewCount": 101,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/vahan-pooja-kit.jpg"
     },
     {
       "id": 672,
@@ -12264,7 +12264,7 @@
       "rating": 4.8,
       "reviewCount": 114,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/vat-savitri-kit.jpg"
     },
     {
       "id": 673,
@@ -12282,7 +12282,7 @@
       "rating": 4.9,
       "reviewCount": 127,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/mundan-pooja-kit.jpg"
     },
     {
       "id": 674,
@@ -12300,7 +12300,7 @@
       "rating": 5,
       "reviewCount": 140,
       "inStock": true,
-      "image": "/images/devkalash/copper-kalash.jpg"
+      "image": "/images/devkalash/griha-pravesh-kit.jpg"
     },
     {
       "id": 675,
@@ -12318,7 +12318,7 @@
       "rating": 4.6,
       "reviewCount": 153,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/navagraha-spices-kit.jpg"
     },
     {
       "id": 676,
@@ -12336,7 +12336,7 @@
       "rating": 4.7,
       "reviewCount": 166,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/holi-pooja-kit.jpg"
     },
     {
       "id": 677,
@@ -12354,7 +12354,7 @@
       "rating": 4.8,
       "reviewCount": 179,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/makar-sankranti-kit.jpg"
     },
     {
       "id": 678,
@@ -12372,7 +12372,7 @@
       "rating": 4.9,
       "reviewCount": 192,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/govardhan-pooja-kit.jpg"
     },
     {
       "id": 679,
@@ -12390,7 +12390,7 @@
       "rating": 5,
       "reviewCount": 25,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/mantra-chanting-box.jpg"
     },
     {
       "id": 680,
@@ -12408,7 +12408,7 @@
       "rating": 4.6,
       "reviewCount": 38,
       "inStock": true,
-      "image": "/images/devkalash/copper-havan-kund.jpg"
+      "image": "/images/devkalash/mishri-sugar.jpg"
     },
     {
       "id": 681,
@@ -12426,7 +12426,7 @@
       "rating": 4.7,
       "reviewCount": 51,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/sugandh-bala-roots.jpg"
     },
     {
       "id": 682,
@@ -12444,7 +12444,7 @@
       "rating": 4.8,
       "reviewCount": 64,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/panchdeepam-oil.jpg"
     },
     {
       "id": 683,
@@ -12462,7 +12462,7 @@
       "rating": 4.9,
       "reviewCount": 77,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/panchmukhi-diya.jpg"
     },
     {
       "id": 684,
@@ -12480,7 +12480,7 @@
       "rating": 5,
       "reviewCount": 90,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/sambrani-loban-cups.jpg"
     },
     {
       "id": 685,
@@ -12498,7 +12498,7 @@
       "rating": 4.6,
       "reviewCount": 103,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/janeu-thread.jpg"
     },
     {
       "id": 686,
@@ -12516,7 +12516,7 @@
       "rating": 4.7,
       "reviewCount": 116,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/shakkar-mishri-bowl.jpg"
     },
     {
       "id": 687,
@@ -12534,7 +12534,7 @@
       "rating": 4.8,
       "reviewCount": 129,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/mulethi-root.jpg"
     },
     {
       "id": 688,
@@ -12552,7 +12552,7 @@
       "rating": 4.9,
       "reviewCount": 142,
       "inStock": true,
-      "image": "/images/devkalash/akshat-rice.jpg"
+      "image": "/images/devkalash/sabudana-bowls.jpg"
     },
     {
       "id": 689,
@@ -12570,7 +12570,7 @@
       "rating": 5,
       "reviewCount": 155,
       "inStock": true,
-      "image": "/images/devkalash/cotton-batti.jpg"
+      "image": "/images/devkalash/kala-dhaga-spool.jpg"
     },
     {
       "id": 690,
@@ -12588,7 +12588,7 @@
       "rating": 4.6,
       "reviewCount": 168,
       "inStock": true,
-      "image": "/images/devkalash/panchmeva-prasad.jpg"
+      "image": "/images/devkalash/kuttu-flour-bowl.jpg"
     },
     {
       "id": 691,
@@ -12606,7 +12606,7 @@
       "rating": 4.7,
       "reviewCount": 181,
       "inStock": true,
-      "image": "/images/devkalash/coconut-oil-coconut.jpg"
+      "image": "/images/devkalash/khopra-coconut.jpg"
     },
     {
       "id": 692,
@@ -12624,7 +12624,7 @@
       "rating": 4.8,
       "reviewCount": 194,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/pranita-wooden-bowl.jpg"
     },
     {
       "id": 693,
@@ -12642,7 +12642,7 @@
       "rating": 4.9,
       "reviewCount": 27,
       "inStock": true,
-      "image": "/images/devkalash/brass-thali.jpg"
+      "image": "/images/devkalash/mitti-kunda-bowl.jpg"
     },
     {
       "id": 694,
@@ -12660,7 +12660,7 @@
       "rating": 5,
       "reviewCount": 40,
       "inStock": true,
-      "image": "/images/devkalash/flowers-tulsi-leaves.jpg"
+      "image": "/images/devkalash/panchgavya-agarbatti.jpg"
     },
     {
       "id": 695,
@@ -12678,7 +12678,7 @@
       "rating": 4.6,
       "reviewCount": 53,
       "inStock": true,
-      "image": "/images/devkalash/vivah-kit.jpg"
+      "image": "/images/devkalash/sambrani-cups.jpg"
     },
     {
       "id": 696,
@@ -12696,7 +12696,7 @@
       "rating": 4.7,
       "reviewCount": 66,
       "inStock": true,
-      "image": "/images/devkalash/sacred-grantha.jpg"
+      "image": "/images/devkalash/sundarkand-book.jpg"
     },
     {
       "id": 697,
@@ -12714,7 +12714,7 @@
       "rating": 4.8,
       "reviewCount": 79,
       "inStock": true,
-      "image": "/images/devkalash/festival-pooja-kit.jpg"
+      "image": "/images/devkalash/incense-agarbatti.jpg"
     },
     {
       "id": 698,
@@ -12732,7 +12732,7 @@
       "rating": 4.9,
       "reviewCount": 92,
       "inStock": true,
-      "image": "/images/devkalash/diwali-puja-kit.jpg"
+      "image": "/images/devkalash/loban-agarbatti.jpg"
     },
     {
       "id": 699,
@@ -12750,7 +12750,7 @@
       "rating": 5,
       "reviewCount": 105,
       "inStock": true,
-      "image": "/images/devkalash/satyanarayan-kit.jpg"
+      "image": "/images/devkalash/raisins-kishmish.jpg"
     },
     {
       "id": 700,
@@ -12768,7 +12768,7 @@
       "rating": 4.6,
       "reviewCount": 118,
       "inStock": true,
-      "image": "/images/devkalash/navratri-kit.jpg"
+      "image": "/images/devkalash/bamboo-less-incense.jpg"
     }
   ]
 }

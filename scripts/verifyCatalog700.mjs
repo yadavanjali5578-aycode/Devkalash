@@ -24,9 +24,12 @@ for (let i = 0; i < 33; i++) {
 }
 
 const requiredFields = ['id', 'slug', 'sku', 'categoryCode', 'categoryName', 'name', 'priceInr', 'mrp', 'discountPct', 'unit', 'rating', 'reviewCount', 'inStock', 'image'];
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const names = new Set();
+const normNames = new Set();
 const slugs = new Set();
 const skus = new Set();
+const imageCounts = new Map();
 const badImgRe = /(egg|platter|cartoon|anime|doodle|ambahaldi-wild-turmeric\.jpg|products\/)/i;
 
 for (let i = 0; i < 700; i++) {
@@ -37,12 +40,16 @@ for (let i = 0; i < 700; i++) {
       throw new Error(`Product #${p.id} missing field ${k}`);
     }
   }
+  const nName = norm(p.name);
   if (names.has(p.name)) throw new Error(`Duplicate name: ${p.name}`);
+  if (normNames.has(nName)) throw new Error(`Duplicate normalized name: ${p.name}`);
   if (slugs.has(p.slug)) throw new Error(`Duplicate slug: ${p.slug}`);
   if (skus.has(p.sku)) throw new Error(`Duplicate sku: ${p.sku}`);
   names.add(p.name);
+  normNames.add(nName);
   slugs.add(p.slug);
   skus.add(p.sku);
+  imageCounts.set(p.image, (imageCounts.get(p.image) || 0) + 1);
 
   if (i > 0 && p.image === data.products[i - 1].image) {
     throw new Error(`Adjacent duplicate image at #${data.products[i - 1].id} and #${p.id}: ${p.image}`);
@@ -58,6 +65,12 @@ for (let i = 0; i < 700; i++) {
       throw new Error(`Missing or empty asset file: ${full}`);
     }
   }
+}
+
+const over3Images = [...imageCounts.entries()].filter(([, count]) => count > 3);
+const duplicateImageClustersOver3 = over3Images.length;
+if (duplicateImageClustersOver3 > 0) {
+  throw new Error(`Found ${duplicateImageClustersOver3} image clusters used >3 times: ${JSON.stringify(over3Images.slice(0, 10))}`);
 }
 
 // Check legacy artifacts removed
@@ -76,6 +89,7 @@ const forbiddenRe = new RegExp(
   ['punya' + 'setu', 'puny' + 'setu', 'pinya' + 'setu', 'dave' + 'kalash'].join('|'),
   'i'
 );
+let legacyBrandMatches = 0;
 function scanDir(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name === '.git') continue;
@@ -84,6 +98,7 @@ function scanDir(dir) {
     else if (/\.(ts|tsx|json|html|md|yml|yaml|js|mjs)$/i.test(entry.name)) {
       const content = fs.readFileSync(full, 'utf8');
       if (forbiddenRe.test(content)) {
+        legacyBrandMatches++;
         throw new Error(`Forbidden legacy brand string found in ${full}`);
       }
     }
@@ -92,11 +107,13 @@ function scanDir(dir) {
 scanDir(ROOT);
 
 console.log('VERIFICATION PASSED:', {
-  productsCount: data.products.length,
+  totalProducts: data.products.length,
+  uniqueNormalizedNames: normNames.size,
+  duplicateImageClustersOver3,
+  legacyBrandMatches,
   categoriesCount: data.categories.length,
+  distinctAssetsUsed: imageCounts.size,
+  maxImageReuse: Math.max(...imageCounts.values()),
   firstItem: { id: data.products[0].id, sku: data.products[0].sku, name: data.products[0].name, image: data.products[0].image },
   lastItem: { id: data.products[699].id, sku: data.products[699].sku, name: data.products[699].name, image: data.products[699].image },
-  legacyFilesRemaining: 0,
-  forbiddenBrandOccurrences: 0,
-  badImagePaths: 0,
 });

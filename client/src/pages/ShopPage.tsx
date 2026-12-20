@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X, Search, Star, ChevronDown } from 'lucide-react';
-import { apiFetch, formatINR } from '../lib/api';
+import { apiFetch, dedupeProducts, formatINR } from '../lib/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { ProductGridSkeleton } from '../components/Skeletons';
@@ -75,7 +75,7 @@ export const ShopPage: React.FC = () => {
 
     apiFetch<{ products: Product[]; total: number; hasMore: boolean }>(`/api/products?${buildQuery(1)}`)
       .then((res) => {
-        setProducts(res.products);
+        setProducts(dedupeProducts(res.products));
         setTotalCount(res.total);
         setHasMore(res.hasMore);
       })
@@ -90,7 +90,7 @@ export const ShopPage: React.FC = () => {
       const res = await apiFetch<{ products: Product[]; total: number; hasMore: boolean }>(
         `/api/products?${buildQuery(nextPage)}`
       );
-      setProducts((prev) => [...prev, ...res.products]);
+      setProducts((prev) => dedupeProducts([...prev, ...res.products]));
       setTotalCount(res.total);
       setHasMore(res.hasMore);
       setPage(nextPage);

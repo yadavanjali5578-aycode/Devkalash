@@ -11,7 +11,7 @@ import {
   Star,
   Check,
 } from 'lucide-react';
-import { apiFetch, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
+import { apiFetch, dedupeProducts, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { CategoryGridSkeleton, ProductGridSkeleton } from '../components/Skeletons';
@@ -97,10 +97,10 @@ export const HomePage: React.FC = () => {
     ])
       .then(([catRes, bestRes, kitRes, premRes, newRes]) => {
         setCategories(catRes.categories);
-        setBestsellers(bestRes.products);
-        setKits(kitRes.products);
-        setPremiumCollection(premRes.products);
-        setNewArrivals(newRes.products);
+        setBestsellers(dedupeProducts(bestRes.products));
+        setKits(dedupeProducts(kitRes.products));
+        setPremiumCollection(dedupeProducts(premRes.products));
+        setNewArrivals(dedupeProducts(newRes.products));
       })
       .finally(() => setLoading(false));
   }, []);

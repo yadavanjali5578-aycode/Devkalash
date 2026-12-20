@@ -35,6 +35,35 @@ export function handleImageError(e: SyntheticEvent<HTMLImageElement>): void {
   img.src = FALLBACK_POOJA_IMAGE;
 }
 
+export function normalizeProductName(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function dedupeProducts<T extends { id?: number; slug?: string; title?: string; name?: string }>(items: T[]): T[] {
+  const seenIds = new Set<number>();
+  const seenSlugs = new Set<string>();
+  const seenNames = new Set<string>();
+  const out: T[] = [];
+
+  for (const item of items) {
+    const id = typeof item.id === 'number' ? item.id : undefined;
+    const slug = (item.slug || '').trim().toLowerCase();
+    const norm = normalizeProductName(item.name || item.title || '');
+    if ((id !== undefined && seenIds.has(id)) || (slug && seenSlugs.has(slug)) || (norm && seenNames.has(norm))) {
+      continue;
+    }
+    if (id !== undefined) seenIds.add(id);
+    if (slug) seenSlugs.add(slug);
+    if (norm) seenNames.add(norm);
+    out.push(item);
+  }
+  return out;
+}
+
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
 }

@@ -78,6 +78,31 @@ export function serializeProduct(row: DbProductRow) {
   };
 }
 
+function normalizeProductName(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function dedupeByProduct<T extends { id: number; slug: string; title: string }>(items: T[]): T[] {
+  const seenIds = new Set<number>();
+  const seenSlugs = new Set<string>();
+  const seenNames = new Set<string>();
+  const result: T[] = [];
+  for (const item of items) {
+    const slug = item.slug.trim().toLowerCase();
+    const norm = normalizeProductName(item.title);
+    if (seenIds.has(item.id) || seenSlugs.has(slug) || seenNames.has(norm)) continue;
+    seenIds.add(item.id);
+    seenSlugs.add(slug);
+    seenNames.add(norm);
+    result.push(item);
+  }
+  return result;
+}
+
 router.get('/categories', (_req: Request, res: Response) => {
   const rows = db
     .prepare(
@@ -199,7 +224,7 @@ router.get('/products', (req: Request, res: Response) => {
     ${limitClause}
   `;
 
-  const rows = db.prepare(sql).all(...params) as unknown as DbProductRow[];
+  const rows = dedupeByProduct(db.prepare(sql).all(...params) as unknown as DbProductRow[]);
   const totalPages = limitNum > 0 ? Math.max(1, Math.ceil(total / limitNum)) : 1;
 
   res.json({
@@ -239,7 +264,7 @@ router.get('/products/search-suggestions', (req: Request, res: Response) => {
   }>;
 
   res.json({
-    suggestions: rows.map((r) => ({
+    suggestions: dedupeByProduct(rows).map((r) => ({
       id: r.id,
       slug: r.slug,
       title: r.title,
