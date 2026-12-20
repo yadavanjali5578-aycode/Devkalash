@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { apiFetch, formatINR, resolveImageUrl } from '../lib/api';
+import { apiFetch, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 import { Category, Coupon, Order, OrderStatus, Product } from '../types';
 
 interface AdminStats {
@@ -493,7 +493,7 @@ export const AdminPage: React.FC = () => {
                   <tr key={p.id} className="hover:bg-[#FDF8F0]/50">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
-                        <img src={resolveImageUrl(p.images[0])} alt={p.title} className="w-10 h-10 rounded-lg object-cover" />
+                        <img src={resolveImageUrl(p.images[0])} alt={p.title} onError={handleImageError} className="w-10 h-10 rounded-lg object-cover" />
                         <span className="font-bold text-[#2A1810] max-w-xs truncate">{p.title}</span>
                       </div>
                     </td>

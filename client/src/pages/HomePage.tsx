@@ -11,7 +11,7 @@ import {
   Star,
   Check,
 } from 'lucide-react';
-import { apiFetch, formatINR, resolveImageUrl } from '../lib/api';
+import { apiFetch, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { ProductGridSkeleton } from '../components/Skeletons';
@@ -115,6 +115,7 @@ export const HomePage: React.FC = () => {
             key={item.title}
             src={resolveImageUrl(item.image)}
             alt={item.title}
+            onError={handleImageError}
             className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ${
               idx === slide ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
             }`}
@@ -250,6 +251,7 @@ export const HomePage: React.FC = () => {
                 <img
                   src={resolveImageUrl(cat.image_url)}
                   alt={cat.name}
+                  onError={handleImageError}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -311,6 +313,7 @@ export const HomePage: React.FC = () => {
                     <img
                       src={resolveImageUrl(kit.images[0])}
                       alt={kit.title}
+                      onError={handleImageError}
                       className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute top-3 left-3 flex gap-2">

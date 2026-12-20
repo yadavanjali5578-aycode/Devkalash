@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Trash2, ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { formatINR, resolveImageUrl } from '../lib/api';
+import { formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 
 export const WishlistPage: React.FC = () => {
   const { wishlist, toggleWishlist, addToCart } = useStore();
@@ -40,7 +40,7 @@ export const WishlistPage: React.FC = () => {
                 to={`/product/${product.slug}`}
                 className="aspect-square bg-white p-3 border-b border-[#C89B3C]/15 overflow-hidden flex items-center justify-center"
               >
-                <img src={resolveImageUrl(product.images[0])} alt={product.title} className="w-full h-full object-contain" />
+                <img src={resolveImageUrl(product.images[0])} alt={product.title} onError={handleImageError} className="w-full h-full object-contain" />
               </Link>
               <div className="p-4 flex-1 flex flex-col">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#D96B27]">

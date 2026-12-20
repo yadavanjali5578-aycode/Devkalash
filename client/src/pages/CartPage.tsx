@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, Plus, Minus, Truck, Tag, ArrowRight, ShoppingBag } from 'lucide-react';
 import { useStore, FREE_SHIPPING_THRESHOLD } from '../context/StoreContext';
-import { formatINR, resolveImageUrl } from '../lib/api';
+import { formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 
 export const CartPage: React.FC = () => {
   const {
@@ -84,7 +84,7 @@ export const CartPage: React.FC = () => {
               className="bg-white rounded-2xl p-4 sm:p-5 border border-[#C89B3C]/20 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-xs"
             >
               <Link to={`/product/${item.slug}`} className="w-24 h-24 rounded-xl overflow-hidden bg-[#F7EFE3] shrink-0">
-                <img src={resolveImageUrl(item.image)} alt={item.title} className="w-full h-full object-cover" />
+                <img src={resolveImageUrl(item.image)} alt={item.title} onError={handleImageError} className="w-full h-full object-cover" />
               </Link>
               <div className="flex-1 min-w-0">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#D96B27]">

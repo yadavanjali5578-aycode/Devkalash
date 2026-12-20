@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Package, MapPin, User as UserIcon, Plus, Trash2, CheckCircle2, Truck, Clock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { apiFetch, formatINR, resolveImageUrl } from '../lib/api';
+import { apiFetch, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 import { Address, Order, OrderStatus } from '../types';
 
 const STATUS_STEPS: OrderStatus[] = ['Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
@@ -266,7 +266,7 @@ export const AccountPage: React.FC = () => {
                       className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FDF8F0]/60 border border-[#C89B3C]/15 text-xs"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <img src={resolveImageUrl(item.product_image)} alt={item.product_title} className="w-11 h-11 rounded-lg object-cover" />
+                        <img src={resolveImageUrl(item.product_image)} alt={item.product_title} onError={handleImageError} className="w-11 h-11 rounded-lg object-cover" />
                         <div className="min-w-0">
                           <p className="font-bold text-[#2A1810] truncate">{item.product_title}</p>
                           <p className="text-[#6E5A4F]">

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import { CheckCircle2, Printer, ArrowRight, PackageCheck } from 'lucide-react';
-import { apiFetch, formatINR, resolveImageUrl } from '../lib/api';
+import { apiFetch, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 import { Order } from '../types';
 
 export const OrderConfirmationPage: React.FC = () => {
@@ -92,6 +92,7 @@ export const OrderConfirmationPage: React.FC = () => {
                     <img
                       src={resolveImageUrl(item.product_image)}
                       alt={item.product_title}
+                      onError={handleImageError}
                       className="w-12 h-12 rounded-lg object-cover bg-[#F7EFE3] shrink-0"
                     />
                     <div className="min-w-0">

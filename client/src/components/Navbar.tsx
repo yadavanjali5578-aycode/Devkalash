@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useStore } from '../context/StoreContext';
-import { apiFetch, formatINR, resolveImageUrl } from '../lib/api';
+import { apiFetch, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 
 interface Suggestion {
   id: number;
@@ -198,6 +198,7 @@ export const Navbar: React.FC = () => {
                       <img
                         src={resolveImageUrl(item.image)}
                         alt={item.title}
+                        onError={handleImageError}
                         className="w-11 h-11 rounded-lg object-contain bg-white border border-[#C89B3C]/20 p-0.5 shrink-0"
                       />
                       <div className="flex-1 min-w-0">

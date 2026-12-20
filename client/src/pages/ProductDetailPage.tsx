@@ -13,7 +13,7 @@ import {
   Sparkles,
   ChevronRight,
 } from 'lucide-react';
-import { apiFetch, formatINR, resolveImageUrl } from '../lib/api';
+import { apiFetch, formatINR, handleImageError, resolveImageUrl } from '../lib/api';
 import { Product, Review } from '../types';
 import { useStore } from '../context/StoreContext';
 import { useAuth } from '../context/AuthContext';
@@ -210,6 +210,7 @@ export const ProductDetailPage: React.FC = () => {
             <img
               src={resolveImageUrl(product.images[activeImage] || product.images[0])}
               alt={product.title}
+              onError={handleImageError}
               style={{
                 transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
               }}
@@ -229,7 +230,7 @@ export const ProductDetailPage: React.FC = () => {
                     idx === activeImage ? 'border-[#5B1A1A] shadow-md' : 'border-transparent opacity-75 hover:opacity-100'
                   }`}
                 >
-                  <img src={resolveImageUrl(img)} alt={`${product.title} view ${idx + 1}`} className="w-full h-full object-contain" />
+                  <img src={resolveImageUrl(img)} alt={`${product.title} view ${idx + 1}`} onError={handleImageError} className="w-full h-full object-contain" />
                 </button>
               ))}
             </div>

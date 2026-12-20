@@ -1,6 +1,9 @@
+import type { SyntheticEvent } from 'react';
+
 const TOKEN_KEY = 'dk_token';
 
 export const API_BASE_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+export const FALLBACK_POOJA_IMAGE = '/images/sacred-placeholder.jpg';
 
 export function resolveApiUrl(path: string): string {
   if (!API_BASE_URL || /^https?:\/\//i.test(path)) {
@@ -10,13 +13,23 @@ export function resolveApiUrl(path: string): string {
 }
 
 export function resolveImageUrl(src: string): string {
-  if (!src || /^https?:\/\//i.test(src) || src.startsWith('data:') || !API_BASE_URL) {
+  if (!src) {
+    return FALLBACK_POOJA_IMAGE;
+  }
+  if (/^https?:\/\//i.test(src) || src.startsWith('data:') || !API_BASE_URL) {
     return src;
   }
   if (src.startsWith('/images/')) {
     return `${API_BASE_URL}${src}`;
   }
   return src;
+}
+
+export function handleImageError(e: SyntheticEvent<HTMLImageElement>): void {
+  const img = e.currentTarget;
+  if (img.dataset.fallbackApplied === '1') return;
+  img.dataset.fallbackApplied = '1';
+  img.src = FALLBACK_POOJA_IMAGE;
 }
 
 export function getToken(): string | null {
