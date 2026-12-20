@@ -66,13 +66,20 @@ export function dedupeProducts<T extends { id?: number; slug?: string; title?: s
 
 export function enforceRowLockedProducts<
   T extends { id?: number; slug?: string; title?: string; name?: string; images?: string[]; image?: string }
->(
-  existing: T[],
-  incoming: T[],
-  seenProductIds: Set<number>,
-  seenNormalizedNames: Set<string>,
-  seenSlugs: Set<string>
-): T[] {
+>(existing: T[], incoming: T[]): T[] {
+  // Always construct seen sets purely from `existing` so React StrictMode double-invocations never drop items.
+  const seenProductIds = new Set<number>();
+  const seenNormalizedNames = new Set<string>();
+  const seenSlugs = new Set<string>();
+
+  for (const item of existing) {
+    if (typeof item.id === 'number') seenProductIds.add(item.id);
+    const slug = (item.slug || '').trim().toLowerCase();
+    if (slug) seenSlugs.add(slug);
+    const norm = normalizeProductName(item.name || item.title || '');
+    if (norm) seenNormalizedNames.add(norm);
+  }
+
   const fresh: T[] = [];
 
   for (const item of incoming) {

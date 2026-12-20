@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X, Search, Star, ChevronDown } from 'lucide-react';
-import { apiFetch, enforceRowLockedProducts, formatINR } from '../lib/api';
+import { apiFetch, enforceRowLockedProducts, formatINR, normalizeProductName } from '../lib/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { ProductGridSkeleton } from '../components/Skeletons';
@@ -29,15 +29,16 @@ export const ShopPage: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [totalCount, setTotalCount] = useState(0);
+  const [startPage, setStartPage] = useState(1);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  const seenProductIdsRef = useRef<Set<number>>(new Set());
-  const seenNormalizedNamesRef = useRef<Set<string>>(new Set());
-  const seenSlugsRef = useRef<Set<string>>(new Set());
+  const activeRequestRef = useRef(0);
+  const seenProductIds = useMemo(() => new Set(products.map((p) => p.id)), [products]);
+  const seenNormalizedNames = useMemo(() => new Set(products.map((p) => normalizeProductName(p.title))), [products]);
 
   const category = searchParams.get('category') || 'all';
   const q = searchParams.get('q') || '';
@@ -53,7 +54,7 @@ export const ShopPage: React.FC = () => {
     apiFetch<{ categories: Category[] }>('/api/categories').then((res) => setCategories(res.categories));
   }, []);
 
-  const buildQuery = (pageNum: number) => {
+  const buildQuery = (pageNum: number, customLimit = PAGE_SIZE) => {
     const params = new URLSearchParams();
     if (q) params.set('q', q);
     if (category !== 'all') params.set('category', category);
@@ -64,7 +65,7 @@ export const ShopPage: React.FC = () => {
     if (inStock) params.set('inStock', 'true');
     if (bestseller) params.set('bestseller', 'true');
     if (sort) params.set('sort', sort);
-    params.set('limit', String(PAGE_SIZE));
+    params.set('limit', String(customLimit));
     params.set('page', String(pageNum));
     return params.toString();
   };
@@ -74,51 +75,81 @@ export const ShopPage: React.FC = () => {
   }, [category, bestseller, q]);
 
   useEffect(() => {
+    const reqId = ++activeRequestRef.current;
     setLoading(true);
+    setStartPage(1);
     setPage(1);
-    seenProductIdsRef.current = new Set();
-    seenNormalizedNamesRef.current = new Set();
-    seenSlugsRef.current = new Set();
 
     apiFetch<{ products: Product[]; total: number; hasMore: boolean }>(`/api/products?${buildQuery(1)}`)
       .then((res) => {
-        setProducts(
-          enforceRowLockedProducts(
-            [],
-            res.products,
-            seenProductIdsRef.current,
-            seenNormalizedNamesRef.current,
-            seenSlugsRef.current
-          )
-        );
+        if (reqId !== activeRequestRef.current) return;
+        setProducts(enforceRowLockedProducts([], res.products));
         setTotalCount(res.total);
         setHasMore(res.hasMore);
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (reqId === activeRequestRef.current) setLoading(false);
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, category, material, minPrice, maxPrice, minRating, inStock, bestseller, sort]);
 
   const handleLoadMore = async () => {
+    if (loadingMore || !hasMore) return;
     const nextPage = page + 1;
+    const reqId = ++activeRequestRef.current;
     setLoadingMore(true);
     try {
       const res = await apiFetch<{ products: Product[]; total: number; hasMore: boolean }>(
         `/api/products?${buildQuery(nextPage)}`
       );
-      setProducts((prev) =>
-        enforceRowLockedProducts(
-          prev,
-          res.products,
-          seenProductIdsRef.current,
-          seenNormalizedNamesRef.current,
-          seenSlugsRef.current
-        )
-      );
+      if (reqId !== activeRequestRef.current) return;
+      setProducts((prev) => enforceRowLockedProducts(prev, res.products));
       setTotalCount(res.total);
       setHasMore(res.hasMore);
       setPage(nextPage);
     } finally {
-      setLoadingMore(false);
+      if (reqId === activeRequestRef.current) setLoadingMore(false);
+    }
+  };
+
+  const handleJumpBatch = async (targetBatch: number) => {
+    const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+    const safeBatch = Math.min(Math.max(1, targetBatch), totalPages);
+    if (loadingMore) return;
+    const reqId = ++activeRequestRef.current;
+    setLoadingMore(true);
+    try {
+      const res = await apiFetch<{ products: Product[]; total: number; hasMore: boolean }>(
+        `/api/products?${buildQuery(safeBatch)}`
+      );
+      if (reqId !== activeRequestRef.current) return;
+      setProducts(enforceRowLockedProducts([], res.products));
+      setStartPage(safeBatch);
+      setPage(safeBatch);
+      setTotalCount(res.total);
+      setHasMore(res.hasMore);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } finally {
+      if (reqId === activeRequestRef.current) setLoadingMore(false);
+    }
+  };
+
+  const handleShowAll = async () => {
+    if (loadingMore || products.length >= totalCount) return;
+    const reqId = ++activeRequestRef.current;
+    setLoadingMore(true);
+    try {
+      const res = await apiFetch<{ products: Product[]; total: number; hasMore: boolean }>(
+        `/api/products?${buildQuery(1, Math.max(totalCount, 1000))}`
+      );
+      if (reqId !== activeRequestRef.current) return;
+      setProducts(enforceRowLockedProducts([], res.products));
+      setStartPage(1);
+      setPage(Math.max(1, Math.ceil(res.total / PAGE_SIZE)));
+      setTotalCount(res.total);
+      setHasMore(false);
+    } finally {
+      if (reqId === activeRequestRef.current) setLoadingMore(false);
     }
   };
 
@@ -382,6 +413,13 @@ export const ShopPage: React.FC = () => {
               <p className="text-xs sm:text-sm text-[#6E5A4F]">
                 Showing <strong className="text-[#5B1A1A]">{products.length}</strong> of{' '}
                 <strong className="text-[#5B1A1A]">{totalCount}</strong> sacred offerings
+                {totalCount > PAGE_SIZE && (
+                  <span className="ml-1.5 text-[11px] text-[#9A3810] font-semibold">
+                    (Items {totalCount === 0 ? 0 : (startPage - 1) * PAGE_SIZE + 1}–
+                    {Math.min(totalCount, (startPage - 1) * PAGE_SIZE + products.length)} ·{' '}
+                    {seenProductIds.size === seenNormalizedNames.size ? `${seenProductIds.size} unique` : `${products.length} unique`})
+                  </span>
+                )}
               </p>
             </div>
 
@@ -430,53 +468,155 @@ export const ShopPage: React.FC = () => {
                 ))}
               </div>
 
-              {(hasMore || products.length > PAGE_SIZE) && (
-                <div className="mt-10 bg-white rounded-2xl border border-[#C89B3C]/25 p-5 text-center space-y-3 shadow-xs">
-                  <p className="text-xs font-medium text-[#4A362B]">
-                    Showing <strong className="text-[#5B1A1A]">{products.length}</strong> of{' '}
-                    <strong className="text-[#5B1A1A]">{totalCount}</strong> sacred offerings
-                    {totalCount > PAGE_SIZE && (
-                      <span>
-                        {' '}
-                        · Batch {page} of {Math.ceil(totalCount / PAGE_SIZE)}
-                      </span>
-                    )}
-                  </p>
-                  {totalCount > 0 && (
-                    <div className="max-w-xs mx-auto h-1.5 rounded-full bg-[#EFE4D4] overflow-hidden">
-                      <div
-                        className="h-full bg-[#5B1A1A] transition-all duration-300"
-                        style={{ width: `${Math.min(100, Math.round((products.length / totalCount) * 100))}%` }}
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                    {hasMore && (
-                      <button
-                        onClick={handleLoadMore}
-                        disabled={loadingMore}
-                        className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[#5B1A1A] hover:bg-[#3F1010] disabled:opacity-60 text-white text-xs font-bold tracking-wide transition-colors cursor-pointer shadow-sm"
-                      >
+              {(hasMore || products.length > PAGE_SIZE || startPage > 1) && (() => {
+                const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+                const rangeStart = totalCount === 0 ? 0 : (startPage - 1) * PAGE_SIZE + 1;
+                const rangeEnd = Math.min(totalCount, rangeStart + products.length - 1);
+                const remainingAfterEnd = Math.max(0, totalCount - rangeEnd);
+
+                const pagePills: Array<number | '...'> = [];
+                if (totalPages <= 7) {
+                  for (let i = 1; i <= totalPages; i++) pagePills.push(i);
+                } else {
+                  pagePills.push(1);
+                  if (page > 3) pagePills.push('...');
+                  for (let i = Math.max(2, page - 1); i <= Math.min(totalPages - 1, page + 1); i++) {
+                    pagePills.push(i);
+                  }
+                  if (page < totalPages - 2) pagePills.push('...');
+                  pagePills.push(totalPages);
+                }
+
+                return (
+                  <div className="mt-10 bg-white rounded-2xl border border-[#C89B3C]/25 p-5 sm:p-6 text-center space-y-4 shadow-xs">
+                    <p className="text-xs font-medium text-[#4A362B]">
+                      Showing <strong className="text-[#5B1A1A]">{products.length}</strong> of{' '}
+                      <strong className="text-[#5B1A1A]">{totalCount}</strong> sacred offerings
+                      {totalCount > 0 && (
                         <span>
-                          {loadingMore
-                            ? 'Loading More Offerings...'
-                            : `Load More Offerings (${Math.min(PAGE_SIZE, totalCount - products.length)} more)`}
+                          {' '}
+                          · Items <strong className="text-[#5B1A1A]">{rangeStart}–{rangeEnd}</strong>
                         </span>
-                        <ChevronDown className="w-4 h-4" />
-                      </button>
+                      )}
+                      {totalPages > 1 && (
+                        <span>
+                          {' '}
+                          · {startPage === page ? `Batch ${page} of ${totalPages}` : `Batches ${startPage}–${page} of ${totalPages}`}
+                        </span>
+                      )}
+                    </p>
+                    {totalCount > 0 && (
+                      <div className="max-w-xs mx-auto h-1.5 rounded-full bg-[#EFE4D4] overflow-hidden">
+                        <div
+                          className="h-full bg-[#5B1A1A] transition-all duration-300"
+                          style={{ width: `${Math.min(100, Math.round((rangeEnd / totalCount) * 100))}%` }}
+                        />
+                      </div>
                     )}
-                    {products.length > PAGE_SIZE && (
-                      <button
-                        type="button"
-                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        className="px-5 py-3 rounded-xl border border-[#C89B3C]/45 bg-[#FDF8F0] hover:bg-[#EFE4D4] text-[#5B1A1A] text-xs font-bold tracking-wide transition-colors cursor-pointer"
-                      >
-                        Back to Top
-                      </button>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                      {hasMore && remainingAfterEnd > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleLoadMore}
+                          disabled={loadingMore}
+                          className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[#5B1A1A] hover:bg-[#3F1010] disabled:opacity-60 text-white text-xs font-bold tracking-wide transition-colors cursor-pointer shadow-sm"
+                        >
+                          <span>
+                            {loadingMore
+                              ? 'Loading More Offerings...'
+                              : `Load More Offerings (${Math.min(PAGE_SIZE, remainingAfterEnd)} more)`}
+                          </span>
+                          <ChevronDown className="w-4 h-4" />
+                        </button>
+                      )}
+                      {products.length < totalCount && (
+                        <button
+                          type="button"
+                          onClick={handleShowAll}
+                          disabled={loadingMore}
+                          className="px-5 py-3 rounded-xl border border-[#C89B3C]/50 bg-[#F9EFE0] hover:bg-[#EFE4D4] disabled:opacity-60 text-[#5B1A1A] text-xs font-bold tracking-wide transition-colors cursor-pointer"
+                        >
+                          Show All ({totalCount})
+                        </button>
+                      )}
+                      {(products.length > PAGE_SIZE || startPage > 1) && (
+                        <button
+                          type="button"
+                          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                          className="px-5 py-3 rounded-xl border border-[#C89B3C]/45 bg-[#FDF8F0] hover:bg-[#EFE4D4] text-[#5B1A1A] text-xs font-bold tracking-wide transition-colors cursor-pointer"
+                        >
+                          Back to Top
+                        </button>
+                      )}
+                    </div>
+
+                    {totalPages > 1 && (
+                      <div className="pt-3 border-t border-[#C89B3C]/15 flex flex-wrap items-center justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleJumpBatch(page - 1)}
+                          disabled={loadingMore || page <= 1}
+                          className="px-3 py-1.5 rounded-lg border border-[#C89B3C]/35 text-xs font-semibold text-[#5B1A1A] hover:bg-[#F9EFE0] disabled:opacity-40 cursor-pointer"
+                        >
+                          Prev
+                        </button>
+                        {pagePills.map((pill, idx) =>
+                          pill === '...' ? (
+                            <span key={`el-${idx}`} className="px-1.5 text-xs text-[#6E5A4F]">
+                              …
+                            </span>
+                          ) : (
+                            <button
+                              key={pill}
+                              type="button"
+                              onClick={() => handleJumpBatch(pill)}
+                              disabled={loadingMore}
+                              className={`min-w-[32px] px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                                pill >= startPage && pill <= page
+                                  ? 'bg-[#5B1A1A] text-white'
+                                  : 'border border-[#C89B3C]/35 bg-white text-[#2A1810] hover:bg-[#F9EFE0]'
+                              }`}
+                            >
+                              {pill}
+                            </button>
+                          )
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleJumpBatch(page + 1)}
+                          disabled={loadingMore || page >= totalPages}
+                          className="px-3 py-1.5 rounded-lg border border-[#C89B3C]/35 text-xs font-semibold text-[#5B1A1A] hover:bg-[#F9EFE0] disabled:opacity-40 cursor-pointer"
+                        >
+                          Next
+                        </button>
+
+                        <div className="flex items-center gap-1.5 ml-2">
+                          <label htmlFor="batch-jump-select" className="text-[11px] text-[#6E5A4F] font-medium">
+                            Jump:
+                          </label>
+                          <select
+                            id="batch-jump-select"
+                            value={page}
+                            disabled={loadingMore}
+                            onChange={(e) => handleJumpBatch(Number(e.target.value))}
+                            className="px-2.5 py-1.5 rounded-lg bg-[#FDF8F0] border border-[#C89B3C]/40 text-xs font-semibold text-[#5B1A1A] focus:outline-none focus:border-[#5B1A1A]"
+                          >
+                            {Array.from({ length: totalPages }, (_, i) => i + 1).map((b) => {
+                              const bStart = (b - 1) * PAGE_SIZE + 1;
+                              const bEnd = Math.min(totalCount, b * PAGE_SIZE);
+                              return (
+                                <option key={b} value={b}>
+                                  Batch {b} ({bStart}–{bEnd})
+                                </option>
+                              );
+                            })}
+                          </select>
+                        </div>
+                      </div>
                     )}
                   </div>
-                </div>
-              )}
+                );
+              })()}
             </>
           )}
         </div>
