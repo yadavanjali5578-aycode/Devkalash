@@ -73,6 +73,70 @@ if (duplicateImageClustersOver3 > 0) {
   throw new Error(`Found ${duplicateImageClustersOver3} image clusters used >3 times: ${JSON.stringify(over3Images.slice(0, 10))}`);
 }
 
+// Verify specific replacement titles for #271 and #552
+if (data.products[270]?.name !== 'Kanakadhara Stotram Book') {
+  throw new Error(`Expected #271 to be Kanakadhara Stotram Book, got ${data.products[270]?.name}`);
+}
+if (data.products[551]?.name !== 'Brass Mandap Kalash Pillar') {
+  throw new Error(`Expected #552 to be Brass Mandap Kalash Pillar, got ${data.products[551]?.name}`);
+}
+
+// Cross-row product repeat & same-row image repeat check (3-col & 4-col rows)
+const BESTSELLER_IDS = new Set([1, 4, 26, 32, 36, 41, 46, 51, 121, 144, 181, 202, 222, 242, 261, 281]);
+let crossRowDuplicateProducts = 0;
+function verifyRowLocked(list, label) {
+  const seenRowIds = new Set();
+  const seenRowNames = new Set();
+  for (let i = 1; i < list.length; i++) {
+    if (list[i].image === list[i - 1].image) {
+      throw new Error(`Adjacent duplicate image (${label}) at #${list[i - 1].id} and #${list[i].id}: ${list[i].image}`);
+    }
+  }
+  for (const cols of [3, 4]) {
+    const rIds = new Set();
+    const rNames = new Set();
+    for (let start = 0; start < list.length; start += cols) {
+      const rowImgs = new Set();
+      for (const item of list.slice(start, start + cols)) {
+        const nn = norm(item.name);
+        if (rIds.has(item.id) || rNames.has(nn)) crossRowDuplicateProducts++;
+        rIds.add(item.id);
+        rNames.add(nn);
+        if (rowImgs.has(item.image)) {
+          throw new Error(`Same ${cols}-col row image duplicate (${label}) at #${item.id}: ${item.image}`);
+        }
+        rowImgs.add(item.image);
+      }
+    }
+    if (rIds.size !== list.length || rNames.size !== list.length) crossRowDuplicateProducts++;
+  }
+  for (const item of list) {
+    seenRowIds.add(item.id);
+    seenRowNames.add(norm(item.name));
+  }
+  if (seenRowIds.size !== list.length || seenRowNames.size !== list.length) crossRowDuplicateProducts++;
+}
+
+verifyRowLocked(data.products, 'global id ASC');
+const featuredOrder = [...data.products].sort((a, b) => {
+  const aIdx = a.id - 1;
+  const bIdx = b.id - 1;
+  const af = aIdx % 18 === 0 || a.id <= 12 ? 1 : 0;
+  const bf = bIdx % 18 === 0 || b.id <= 12 ? 1 : 0;
+  if (af !== bf) return bf - af;
+  const ab = aIdx % 11 === 0 || BESTSELLER_IDS.has(a.id) ? 1 : 0;
+  const bb = bIdx % 11 === 0 || BESTSELLER_IDS.has(b.id) ? 1 : 0;
+  if (ab !== bb) return bb - ab;
+  return a.id - b.id;
+});
+verifyRowLocked(featuredOrder, 'featured+bestseller');
+for (const cat of data.categories) {
+  verifyRowLocked(data.products.filter((p) => p.categoryCode === cat.code), `category ${cat.code}`);
+}
+if (crossRowDuplicateProducts > 0) {
+  throw new Error(`Found ${crossRowDuplicateProducts} cross-row duplicate products!`);
+}
+
 // Check legacy artifacts removed
 const legacyPaths = [
   path.join(ROOT, 'server/src/db/catalog328.ts'),
@@ -109,6 +173,7 @@ scanDir(ROOT);
 console.log('VERIFICATION PASSED:', {
   totalProducts: data.products.length,
   uniqueNormalizedNames: normNames.size,
+  crossRowDuplicateProducts,
   duplicateImageClustersOver3,
   legacyBrandMatches,
   categoriesCount: data.categories.length,

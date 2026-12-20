@@ -1016,17 +1016,19 @@ function buildUniqueCatalog() {
     }
   }
 
-  // Strict ZERO-REPEAT asset assignment:
-  // Enforces MAX_PER_IMAGE = 3 globally AND zero adjacent duplicates in id order, category order, and featured sort.
+  // Strict ROW-LOCKED ZERO-REPEAT asset assignment:
+  // Enforces MAX_PER_IMAGE = 3 globally AND zero adjacent/same-row duplicates (window=12) across id order, category order, and featured+bestseller sort.
   const MAX_PER_IMAGE = 3;
+  const BESTSELLER_IDS = new Set([1, 4, 26, 32, 36, 41, 46, 51, 121, 144, 181, 202, 222, 242, 261, 281]);
   const allAssets = [...assetFiles].filter((f) => f !== 'sacred-placeholder.jpg');
   const lastCatImgs = new Map();
   const recentGlobal = [];
-  const recentFeatured = [];
+  const recentByTier = new Map([[0, []], [1, []], [2, []]]);
   const usageCounts = new Map();
 
-  const pickBest = (candidates, item, idx, isFeatured, allowAdjacentFallback = false) => {
+  const pickBest = (candidates, item, idx, tier, allowAdjacentFallback = false) => {
     const recentCat = lastCatImgs.get(item.categoryCode) || [];
+    const recentTier = recentByTier.get(tier) || [];
     const underCap = candidates.filter((img) => (usageCounts.get(img) || 0) < MAX_PER_IMAGE);
     if (underCap.length === 0) return null;
 
@@ -1040,34 +1042,46 @@ function buildUniqueCatalog() {
       return ha - hb;
     });
 
-    const noWindowDup = sorted.find(
+    const noWideWindowDup = sorted.find(
+      (img) =>
+        !recentGlobal.slice(-12).includes(img) &&
+        !recentCat.slice(-12).includes(img) &&
+        !recentTier.slice(-12).includes(img)
+    );
+    if (noWideWindowDup) return noWideWindowDup;
+
+    const noRowDup = sorted.find(
       (img) =>
         !recentGlobal.slice(-4).includes(img) &&
         !recentCat.slice(-4).includes(img) &&
-        (!isFeatured || !recentFeatured.slice(-4).includes(img))
+        !recentTier.slice(-4).includes(img)
     );
-    if (noWindowDup) return noWindowDup;
+    if (noRowDup) return noRowDup;
 
-    const noAdjDup = sorted.find(
-      (img) =>
-        img !== recentGlobal[recentGlobal.length - 1] &&
-        img !== recentCat[recentCat.length - 1] &&
-        (!isFeatured || img !== recentFeatured[recentFeatured.length - 1])
-    );
+    const noAdjDup =
+      allowAdjacentFallback &&
+      sorted.find(
+        (img) =>
+          !recentGlobal.slice(-4).includes(img) &&
+          !recentCat.slice(-4).includes(img) &&
+          !recentTier.slice(-4).includes(img)
+      );
     if (noAdjDup) return noAdjDup;
 
-    return allowAdjacentFallback ? sorted[0] : null;
+    return allowAdjacentFallback ? sorted.find((img) => !recentGlobal.slice(-3).includes(img)) || sorted[0] : null;
   };
 
   const products = rawProducts.map((item, idx) => {
     const catPool = CATEGORY_META[item.categoryCode]?.pool.filter((f) => assetFiles.has(f)) || [];
     const isFeatured = idx % 18 === 0 || item.id <= 12;
+    const isBestseller = idx % 11 === 0 || BESTSELLER_IDS.has(item.id);
+    const tier = isFeatured ? 0 : isBestseller ? 1 : 2;
 
     // Tiered preference: exact item pool -> category pool -> rest of curated sacred assets
     const chosen =
-      pickBest(item.pool, item, idx, isFeatured, false) ||
-      pickBest(catPool, item, idx, isFeatured, false) ||
-      pickBest(allAssets, item, idx, isFeatured, true);
+      pickBest(item.pool, item, idx, tier, false) ||
+      pickBest(catPool, item, idx, tier, false) ||
+      pickBest(allAssets, item, idx, tier, true);
 
     if (!chosen) {
       throw new Error(`Exhausted <=${MAX_PER_IMAGE} asset cap at product #${item.id} (${item.name})`);
@@ -1078,7 +1092,7 @@ function buildUniqueCatalog() {
     const recentCat = lastCatImgs.get(item.categoryCode) || [];
     recentCat.push(chosen);
     lastCatImgs.set(item.categoryCode, recentCat);
-    if (isFeatured) recentFeatured.push(chosen);
+    recentByTier.get(tier).push(chosen);
 
     const { pool, ...clean } = item;
     return { ...clean, image: `/images/devkalash/${chosen}` };
@@ -1096,19 +1110,41 @@ function buildUniqueCatalog() {
     throw new Error(`Image cluster > ${MAX_PER_IMAGE} found: ${JSON.stringify(overCap)}`);
   }
 
-  // Check zero adjacent duplicates globally and per category
-  for (let i = 1; i < products.length; i++) {
-    if (products[i].image === products[i - 1].image) {
-      throw new Error(`Adjacent global duplicate image at #${products[i - 1].id} and #${products[i].id}: ${products[i].image}`);
-    }
-  }
-  for (const cat of categories) {
-    const catItems = products.filter((p) => p.categoryCode === cat.code);
-    for (let i = 1; i < catItems.length; i++) {
-      if (catItems[i].image === catItems[i - 1].image) {
-        throw new Error(`Adjacent category ${cat.code} duplicate image at #${catItems[i - 1].id} and #${catItems[i].id}`);
+  // Check zero adjacent AND same-row (3-col & 4-col) duplicates globally, in featured order, and per category
+  const assertNoRowDuplicates = (list, label) => {
+    for (let i = 1; i < list.length; i++) {
+      if (list[i].image === list[i - 1].image) {
+        throw new Error(`Adjacent duplicate (${label}) at #${list[i - 1].id} and #${list[i].id}: ${list[i].image}`);
       }
     }
+    for (const cols of [3, 4]) {
+      for (let start = 0; start < list.length; start += cols) {
+        const rowImgs = new Set();
+        for (const item of list.slice(start, start + cols)) {
+          if (rowImgs.has(item.image)) {
+            throw new Error(`Same ${cols}-col row duplicate (${label}) around #${item.id}: ${item.image}`);
+          }
+          rowImgs.add(item.image);
+        }
+      }
+    }
+  };
+
+  assertNoRowDuplicates(products, 'global id ASC');
+  const featuredOrder = [...products].sort((a, b) => {
+    const aIdx = a.id - 1;
+    const bIdx = b.id - 1;
+    const af = aIdx % 18 === 0 || a.id <= 12 ? 1 : 0;
+    const bf = bIdx % 18 === 0 || b.id <= 12 ? 1 : 0;
+    if (af !== bf) return bf - af;
+    const ab = aIdx % 11 === 0 || BESTSELLER_IDS.has(a.id) ? 1 : 0;
+    const bb = bIdx % 11 === 0 || BESTSELLER_IDS.has(b.id) ? 1 : 0;
+    if (ab !== bb) return bb - ab;
+    return a.id - b.id;
+  });
+  assertNoRowDuplicates(featuredOrder, 'featured+bestseller');
+  for (const cat of categories) {
+    assertNoRowDuplicates(products.filter((p) => p.categoryCode === cat.code), `category ${cat.code}`);
   }
 
   return { categories, products };

@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X, Search, Star, ChevronDown } from 'lucide-react';
-import { apiFetch, dedupeProducts, formatINR } from '../lib/api';
+import { apiFetch, enforceRowLockedProducts, formatINR } from '../lib/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { ProductGridSkeleton } from '../components/Skeletons';
@@ -34,6 +34,10 @@ export const ShopPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  const seenProductIdsRef = useRef<Set<number>>(new Set());
+  const seenNormalizedNamesRef = useRef<Set<string>>(new Set());
+  const seenSlugsRef = useRef<Set<string>>(new Set());
 
   const category = searchParams.get('category') || 'all';
   const q = searchParams.get('q') || '';
@@ -72,10 +76,21 @@ export const ShopPage: React.FC = () => {
   useEffect(() => {
     setLoading(true);
     setPage(1);
+    seenProductIdsRef.current = new Set();
+    seenNormalizedNamesRef.current = new Set();
+    seenSlugsRef.current = new Set();
 
     apiFetch<{ products: Product[]; total: number; hasMore: boolean }>(`/api/products?${buildQuery(1)}`)
       .then((res) => {
-        setProducts(dedupeProducts(res.products));
+        setProducts(
+          enforceRowLockedProducts(
+            [],
+            res.products,
+            seenProductIdsRef.current,
+            seenNormalizedNamesRef.current,
+            seenSlugsRef.current
+          )
+        );
         setTotalCount(res.total);
         setHasMore(res.hasMore);
       })
@@ -90,7 +105,15 @@ export const ShopPage: React.FC = () => {
       const res = await apiFetch<{ products: Product[]; total: number; hasMore: boolean }>(
         `/api/products?${buildQuery(nextPage)}`
       );
-      setProducts((prev) => dedupeProducts([...prev, ...res.products]));
+      setProducts((prev) =>
+        enforceRowLockedProducts(
+          prev,
+          res.products,
+          seenProductIdsRef.current,
+          seenNormalizedNamesRef.current,
+          seenSlugsRef.current
+        )
+      );
       setTotalCount(res.total);
       setHasMore(res.hasMore);
       setPage(nextPage);

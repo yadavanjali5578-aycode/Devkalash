@@ -64,6 +64,59 @@ export function dedupeProducts<T extends { id?: number; slug?: string; title?: s
   return out;
 }
 
+export function enforceRowLockedProducts<
+  T extends { id?: number; slug?: string; title?: string; name?: string; images?: string[]; image?: string }
+>(
+  existing: T[],
+  incoming: T[],
+  seenProductIds: Set<number>,
+  seenNormalizedNames: Set<string>,
+  seenSlugs: Set<string>
+): T[] {
+  const fresh: T[] = [];
+
+  for (const item of incoming) {
+    const id = typeof item.id === 'number' ? item.id : undefined;
+    const slug = (item.slug || '').trim().toLowerCase();
+    const norm = normalizeProductName(item.name || item.title || '');
+
+    if ((id !== undefined && seenProductIds.has(id)) || (slug && seenSlugs.has(slug)) || (norm && seenNormalizedNames.has(norm))) {
+      continue;
+    }
+    if (id !== undefined) seenProductIds.add(id);
+    if (slug) seenSlugs.add(slug);
+    if (norm) seenNormalizedNames.add(norm);
+    fresh.push(item);
+  }
+
+  const getImg = (p: T | undefined) => (p?.images && p.images[0]) || p?.image || FALLBACK_POOJA_IMAGE;
+  const combined = [...existing];
+  const pool = [...fresh];
+
+  while (pool.length > 0) {
+    const pos = combined.length;
+    const prevImg = pos > 0 ? getImg(combined[pos - 1]) : '';
+    const row3Start = Math.floor(pos / 3) * 3;
+    const row4Start = Math.floor(pos / 4) * 4;
+    const row3Imgs = new Set(combined.slice(row3Start, pos).map(getImg));
+    const row4Imgs = new Set(combined.slice(row4Start, pos).map(getImg));
+
+    let pickIdx = pool.findIndex((cand) => {
+      const img = getImg(cand);
+      return img !== prevImg && !row3Imgs.has(img) && !row4Imgs.has(img);
+    });
+    if (pickIdx < 0) {
+      pickIdx = pool.findIndex((cand) => getImg(cand) !== prevImg);
+    }
+    if (pickIdx < 0) pickIdx = 0;
+
+    const [picked] = pool.splice(pickIdx, 1);
+    combined.push(picked);
+  }
+
+  return combined;
+}
+
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
 }
