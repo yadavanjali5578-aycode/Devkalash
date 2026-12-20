@@ -6,6 +6,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
+// Master catalog (700 unique items across 33 categories):
+// #271 updated from repeated "Shiv Chalisa" -> "Kanakadhara Stotram Book"
+// #552 updated from repeated "Wooden Temple Pillar Set" -> "Brass Mandap Kalash Pillar"
 const MASTER_TEXT = `
 01. DAILY POOJA, TILAK & CHANDAN
 1. Red Kumkum Powder
@@ -304,7 +307,7 @@ const MASTER_TEXT = `
 268. Devi Bhagwat Puran
 269. Durga Saptashati
 270. Hanuman Chalisa
-271. Shiv Chalisa
+271. Kanakadhara Stotram Book
 272. Durga Chalisa
 273. Ganesh Chalisa
 274. Vishnu Sahasranama Book
@@ -615,7 +618,7 @@ const MASTER_TEXT = `
 
 29. MANDIR CONSTRUCTION & TEMPLE ESSENTIALS
 551. Marble Temple Pillar Set
-552. Wooden Temple Pillar Set
+552. Brass Mandap Kalash Pillar
 553. Brass Temple Kalash Top
 554. Temple Dome Decoration
 555. Temple Entrance Arch
@@ -775,89 +778,133 @@ const MASTER_TEXT = `
 `;
 
 const CATEGORY_META = {
-  '01': { tagline: 'Pure Kumkum, Chandan, Roli, Akshat & Bhasma', asset: 'kumkum-tilak.jpg', basePrice: 49, material: 'Natural Botanical' },
-  '02': { tagline: 'Cotton Battis, Brass Diyas, Cow Ghee & Agarbatti', asset: 'brass-diya.jpg', basePrice: 129, material: 'Brass & Cotton' },
-  '03': { tagline: 'Brass, Copper & Silver Thalis, Kalash & Bells', asset: 'brass-thali.jpg', basePrice: 499, material: 'Brass' },
-  '04': { tagline: 'Wooden & Marble Home Mandirs, Chowkis & Torans', asset: 'home-mandir.jpg', basePrice: 1299, material: 'Teak Wood & Marble' },
-  '05': { tagline: 'Garlands, Bel Patra, Tulsi, Durva & Sacred Leaves', asset: 'flowers-tulsi-leaves.jpg', basePrice: 99, material: 'Organic Botanical' },
-  '06': { tagline: 'Mishri, Batasha, Panchmeva, Dry Fruits & Bhog', asset: 'panchmeva-prasad.jpg', basePrice: 119, material: 'Pure Sattvic' },
-  '07': { tagline: 'Gangajal, Mauli, Janeu, Coins & Sankalp Samagri', asset: 'sacred-water-ittar.jpg', basePrice: 89, material: 'Sacred Natural' },
-  '08': { tagline: 'Handcrafted Marble, Brass & Ashtadhatu Deity Murtis', asset: 'marble-idols-yantra.jpg', basePrice: 1199, material: 'Marble & Brass' },
-  '09': { tagline: 'Poshaks, Chunris, Mukuts, Bansuri & Shringar Sets', asset: 'vivah-kit.jpg', basePrice: 249, material: 'Silk & Zari' },
-  '10': { tagline: 'Narmadeshwar Shivlings, Jaladhari, Trishul & Kits', asset: 'shivling-shiva.jpg', basePrice: 699, material: 'Stone & Brass' },
-  '11': { tagline: 'Rudraksha, Tulsi, Sphatik Malas & Jaap Counters', asset: 'rudraksha-mala.jpg', basePrice: 349, material: 'Sacred Beads' },
-  '12': { tagline: 'Havan Kunds, Samidha Wood, Guggul, Loban & Herbs', asset: 'copper-havan-kund.jpg', basePrice: 249, material: 'Copper & Herbs' },
-  '13': { tagline: 'All-In-One Festival, Vrat & Griha Pravesh Kits', asset: 'festival-pooja-kit.jpg', basePrice: 799, material: 'Complete Kit' },
-  '14': { tagline: 'Gita, Ramcharitmanas, Puranas, Chalisas & Panchang', asset: 'sacred-grantha.jpg', basePrice: 199, material: 'Archival Print' },
-  '15': { tagline: 'Energised Yantras, Om, Swastik & Temple Wall Decor', asset: 'tilak-stamps-coins.jpg', basePrice: 449, material: 'Brass & Copper' },
-  '16': { tagline: 'Samagri Boxes, Danis, Pitambari & Pooja Care', asset: 'haldi-turmeric.jpg', basePrice: 179, material: 'Brass & Wood' },
-  '17': { tagline: 'Shankh Stands, Charan Paduka & Sacred Statues', asset: 'brass-urli-vessel.jpg', basePrice: 549, material: 'Brass & Silver-Plated' },
-  '18': { tagline: 'Heavy-Gauge Silver, Brass & Copper Temple Vessels', asset: 'panchpatra-achmani.jpg', basePrice: 799, material: 'Brass & Copper' },
-  '19': { tagline: 'Akhand Battis, Panchdeep Oil, Dhoop Cones & Loban', asset: 'incense-agarbatti.jpg', basePrice: 149, material: 'Botanical & Brass' },
-  '20': { tagline: 'Crystal & Black Stone Shivlings, Jalhari & Frames', asset: 'shivling-shiva.jpg', basePrice: 899, material: 'Stone & Copper' },
-  '21': { tagline: 'Laddu Gopal Dresses, Brass Jhulas & Mor Pankh Sets', asset: 'shivling-shiva.jpg', basePrice: 399, material: 'Silk & Brass' },
-  '22': { tagline: 'Banarasi Chunris, Cholas, Crowns & Shringar Boxes', asset: 'navratri-kit.jpg', basePrice: 299, material: 'Velvet & Zari' },
-  '23': { tagline: 'Eco Ganesh, Ram Darbar, Hanuman & Navgraha Idols', asset: 'marble-idols-yantra.jpg', basePrice: 1099, material: 'Brass & Marble' },
-  '24': { tagline: 'Ekadashi, Pradosh, Chhath & Pitru Tarpan Kits', asset: 'satyanarayan-kit.jpg', basePrice: 599, material: 'Complete Kit' },
-  '25': { tagline: 'Gauri Shankar Rudraksha, Sphatik & Mantra Lockets', asset: 'rudraksha-mala.jpg', basePrice: 449, material: 'Natural Crystal & Seed' },
-  '26': { tagline: 'Temple Pillars, Brass Domes, Bells & Rangoli Setup', asset: 'home-mandir.jpg', basePrice: 699, material: 'Wood & Brass' },
-  '27': { tagline: 'Upanishads, Vedas, Stotras & Digital Mantra Players', asset: 'sacred-grantha.jpg', basePrice: 249, material: 'Print & Electronics' },
-  '28': { tagline: 'Chimneys, Netras, Sankalp Plates & Grinding Stones', asset: 'chandan-stone.jpg', basePrice: 249, material: 'Brass & Stone' },
-  '29': { tagline: 'Marble & Wood Temple Pillars, Deep Stambh & Dhwaja', asset: 'home-mandir.jpg', basePrice: 1899, material: 'Marble & Teak' },
-  '30': { tagline: 'Cotton & Silk Dhotis, Sarees, Angavastram & Asans', asset: 'vivah-kit.jpg', basePrice: 499, material: 'Cotton & Silk' },
-  '31': { tagline: 'Maharashtrian, Bengali, Gujarati & South Indian Pooja', asset: 'brass-bhog-plate.jpg', basePrice: 599, material: 'Regional Craft' },
-  '32': { tagline: 'Pure Silver & Heirloom Brass Pooja Offerings & Gift Sets', asset: 'steel-thali.jpg', basePrice: 2499, material: 'Silver & Brass' },
-  '33': { tagline: 'Vivah, Griha Pravesh, Namkaran & Sanskar Kits', asset: 'diwali-puja-kit.jpg', basePrice: 1299, material: 'Complete Trunk' },
+  '01': { basePrice: 49, material: 'Natural Botanical', pool: ['kumkum-tilak.jpg', 'roli-powder.jpg', 'sindoor-red.jpg', 'haldi-turmeric.jpg', 'wild-turmeric-chandan.jpg', 'chandan-stone.jpg', 'akshat-rice.jpg', 'abir-blue.jpg', 'gulal-colors.jpg', 'pooja-ittar.jpg'] },
+  '02': { basePrice: 129, material: 'Brass & Cotton', pool: ['brass-diya.jpg', 'brass-kuber-diya.jpg', 'brass-pancharti.jpg', 'mitti-diya.jpg', 'painted-diya.jpg', 'cow-ghee.jpg', 'pooja-oils.jpg', 'camphor-tablets.jpg', 'incense-agarbatti.jpg', 'loban-agarbatti.jpg', 'dhoop-cones.jpg', 'sambrani-cups.jpg'] },
+  '03': { basePrice: 499, material: 'Brass & Copper', pool: ['brass-thali.jpg', 'steel-thali.jpg', 'brass-bhog-plate.jpg', 'panchpatra-achmani.jpg', 'copper-kalash.jpg', 'brass-kalash.jpg', 'brass-ghanti.jpg', 'brass-hanging-bell.jpg', 'shankh-conch.jpg', 'vamavarti-shankh.jpg', 'brass-urli-vessel.jpg', 'brass-chandan-katori.jpg', 'brass-kamandal.jpg'] },
+  '04': { basePrice: 1299, material: 'Teak Wood & Marble', pool: ['home-mandir.jpg', 'wooden-rehal.jpg', 'red-chowki-cloth.jpg', 'saffron-silk-cloth.jpg', 'kusha-aasan.jpg', 'marigold-garland.jpg', 'tilak-stamps-coins.jpg', 'brass-hanging-bell.jpg'] },
+  '05': { basePrice: 99, material: 'Organic Botanical', pool: ['flowers-tulsi-leaves.jpg', 'durva-grass.jpg', 'marigold-garland.jpg', 'jasmine-garland.jpg', 'gulab-jal.jpg', 'kamal-gatta-mala.jpg'] },
+  '06': { basePrice: 119, material: 'Pure Sattvic', pool: ['panchmeva-prasad.jpg', 'mishri-sugar.jpg', 'batasha-prasad.jpg', 'makhana-bowl.jpg', 'dry-dates.jpg', 'almonds-badam.jpg', 'cashews-kaju.jpg', 'raisins-kishmish.jpg', 'dry-coconut-gola.jpg', 'cloves-laung.jpg', 'cardamom-elaichi.jpg', 'vrat-flours-salt.jpg'] },
+  '07': { basePrice: 89, material: 'Sacred Natural', pool: ['sacred-water-ittar.jpg', 'cotton-batti.jpg', 'janeu-thread.jpg', 'tilak-stamps-coins.jpg', 'gomti-chakra.jpg', 'peeli-kaudi.jpg', 'kuber-yantra-kit.jpg', 'akshat-rice.jpg'] },
+  '08': { basePrice: 1199, material: 'Marble & Brass', pool: ['marble-idols-yantra.jpg', 'shivling-shiva.jpg', 'ganesh-murti.jpg', 'krishna-murti.jpg', 'kaal-sarp-shivling.jpg', 'brass-garuda.jpg', 'tilak-stamps-coins.jpg'] },
+  '09': { basePrice: 249, material: 'Silk & Zari', pool: ['vivah-kit.jpg', 'red-chowki-cloth.jpg', 'saffron-silk-cloth.jpg', 'zari-cloth.jpg', 'blouse-piece-silk.jpg', 'navratri-kit.jpg', 'krishna-murti.jpg', 'tilak-stamps-coins.jpg'] },
+  '10': { basePrice: 699, material: 'Stone & Brass', pool: ['shivling-shiva.jpg', 'kaal-sarp-shivling.jpg', 'brass-urli-vessel.jpg', 'copper-kalash.jpg', 'flowers-tulsi-leaves.jpg', 'rudraksha-mala.jpg', 'brass-ghanti.jpg', 'shiv-mahapuran-book.jpg'] },
+  '11': { basePrice: 349, material: 'Sacred Beads', pool: ['rudraksha-mala.jpg', 'tulsi-jap-mala.jpg', 'kamal-gatta-mala.jpg', 'sphatik-mala.jpg', 'haldi-mala.jpg', 'rudraksha-bead.jpg', 'gauri-shankar-rudraksha.jpg', 'digital-counter.jpg', 'gold-tally-counter.jpg', 'wooden-jap-counter.jpg', 'kusha-aasan.jpg'] },
+  '12': { basePrice: 249, material: 'Copper & Herbs', pool: ['copper-havan-kund.jpg', 'brass-havan-kund.jpg', 'havan-wood-samidha.jpg', 'cow-ghee.jpg', 'camphor-tablets.jpg', 'raw-guggal.jpg', 'raw-loban.jpg', 'dry-coconut-gola.jpg', 'akshat-rice.jpg', 'navagraha-spices-kit.jpg'] },
+  '13': { basePrice: 799, material: 'Complete Kit', pool: ['festival-pooja-kit.jpg', 'diwali-puja-kit.jpg', 'satyanarayan-kit.jpg', 'navratri-kit.jpg', 'vivah-kit.jpg', 'kuber-yantra-kit.jpg', 'ganesh-murti.jpg', 'krishna-murti.jpg', 'bhoomi-kalash-kit.jpg'] },
+  '14': { basePrice: 199, material: 'Archival Print', pool: ['sacred-grantha.jpg', 'ramcharitmanas-book.jpg', 'sundarkand-book.jpg', 'hanuman-chalisa-book.jpg', 'shiv-mahapuran-book.jpg', 'durga-saptashati-book.jpg', 'vishnu-sahasranam-book.jpg', 'lalita-sahasranam-book.jpg', 'garuda-puran-book.jpg', 'wooden-rehal.jpg'] },
+  '15': { basePrice: 449, material: 'Brass & Copper', pool: ['tilak-stamps-coins.jpg', 'kuber-yantra-kit.jpg', 'marble-idols-yantra.jpg', 'brass-hanging-bell.jpg', 'brass-hanging-diya.jpg', 'shankh-conch.jpg', 'home-mandir.jpg'] },
+  '16': { basePrice: 179, material: 'Brass & Wood', pool: ['haldi-turmeric.jpg', 'brass-chandan-katori.jpg', 'brass-thali.jpg', 'steel-thali.jpg', 'incense-agarbatti.jpg', 'brass-dhuni.jpg', 'mitti-dhuni.jpg', 'kapoor-dani.jpg', 'kusha-aasan.jpg'] },
+  '17': { basePrice: 549, material: 'Brass & Silver-Plated', pool: ['brass-urli-vessel.jpg', 'shankh-conch.jpg', 'tilak-stamps-coins.jpg', 'marble-idols-yantra.jpg', 'brass-diya.jpg', 'wooden-rehal.jpg', 'panchmeva-prasad.jpg'] },
+  '18': { basePrice: 799, material: 'Brass & Copper', pool: ['panchpatra-achmani.jpg', 'copper-kalash.jpg', 'brass-kalash.jpg', 'steel-thali.jpg', 'brass-bhog-plate.jpg', 'brass-thali.jpg', 'brass-pancharti.jpg', 'brass-lotus-diya.jpg', 'brass-nilavilakku.jpg', 'brass-urli-vessel.jpg'] },
+  '19': { basePrice: 149, material: 'Botanical & Brass', pool: ['brass-diya.jpg', 'pooja-oils.jpg', 'mitti-diya.jpg', 'painted-diya.jpg', 'panchmukhi-diya.jpg', 'chaumukhi-diya.jpg', 'dhoop-cones.jpg', 'loban-agarbatti.jpg', 'guggal-agarbatti.jpg', 'sambrani-cups.jpg', 'pooja-ittar.jpg', 'brass-dhuni.jpg'] },
+  '20': { basePrice: 899, material: 'Stone & Copper', pool: ['shivling-shiva.jpg', 'kaal-sarp-shivling.jpg', 'copper-kalash.jpg', 'brass-urli-vessel.jpg', 'rudraksha-mala.jpg', 'shiv-mahapuran-book.jpg', 'brass-ghanti.jpg'] },
+  '21': { basePrice: 399, material: 'Silk & Brass', pool: ['krishna-murti.jpg', 'vivah-kit.jpg', 'zari-cloth.jpg', 'blouse-piece-silk.jpg', 'saffron-silk-cloth.jpg', 'tilak-stamps-coins.jpg', 'brass-chandan-katori.jpg'] },
+  '22': { basePrice: 299, material: 'Velvet & Zari', pool: ['navratri-kit.jpg', 'red-chowki-cloth.jpg', 'blouse-piece-silk.jpg', 'zari-cloth.jpg', 'durga-saptashati-book.jpg', 'tilak-stamps-coins.jpg', 'gulab-jal.jpg'] },
+  '23': { basePrice: 1099, material: 'Brass & Marble', pool: ['ganesh-murti.jpg', 'marble-idols-yantra.jpg', 'hanuman-chalisa-book.jpg', 'modak-prasad.jpg', 'kumkum-tilak.jpg', 'brass-ghanti.jpg'] },
+  '24': { basePrice: 599, material: 'Complete Kit', pool: ['satyanarayan-kit.jpg', 'festival-pooja-kit.jpg', 'navratri-kit.jpg', 'diwali-puja-kit.jpg', 'bhoomi-kalash-kit.jpg', 'mundan-pooja-kit.jpg', 'panchmeva-prasad.jpg'] },
+  '25': { basePrice: 449, material: 'Natural Crystal & Seed', pool: ['gauri-shankar-rudraksha.jpg', 'rudraksha-bead.jpg', 'rudraksha-mala.jpg', 'tulsi-jap-mala.jpg', 'sphatik-mala.jpg', 'kamal-gatta-mala.jpg', 'digital-counter.jpg', 'gold-tally-counter.jpg', 'wooden-jap-counter.jpg', 'tilak-stamps-coins.jpg'] },
+  '26': { basePrice: 699, material: 'Wood & Brass', pool: ['home-mandir.jpg', 'brass-hanging-bell.jpg', 'brass-hanging-diya.jpg', 'gulal-colors.jpg', 'marigold-garland.jpg', 'kusha-aasan.jpg', 'brass-bhog-plate.jpg'] },
+  '27': { basePrice: 249, material: 'Print & Electronics', pool: ['sacred-grantha.jpg', 'ramcharitmanas-book.jpg', 'vishnu-sahasranam-book.jpg', 'lalita-sahasranam-book.jpg', 'durga-saptashati-book.jpg', 'chanting-audio-bell.jpg', 'wooden-rehal.jpg'] },
+  '28': { basePrice: 249, material: 'Brass & Stone', pool: ['chandan-stone.jpg', 'brass-diya.jpg', 'tilak-stamps-coins.jpg', 'panchpatra-achmani.jpg', 'brass-chandan-katori.jpg', 'cotton-batti.jpg', 'festival-pooja-kit.jpg', 'mini-khalbatta.jpg'] },
+  '29': { basePrice: 1899, material: 'Marble & Teak', pool: ['home-mandir.jpg', 'marble-idols-yantra.jpg', 'brass-hanging-bell.jpg', 'brass-nilavilakku.jpg', 'brass-pancharti.jpg', 'brass-urli-vessel.jpg'] },
+  '30': { basePrice: 499, material: 'Cotton & Silk', pool: ['red-chowki-cloth.jpg', 'saffron-silk-cloth.jpg', 'zari-cloth.jpg', 'blouse-piece-silk.jpg', 'kusha-aasan.jpg', 'vivah-kit.jpg'] },
+  '31': { basePrice: 599, material: 'Regional Craft', pool: ['brass-bhog-plate.jpg', 'brass-nilavilakku.jpg', 'brass-dhuni.jpg', 'mitti-dhuni.jpg', 'haldi-turmeric.jpg', 'navratri-kit.jpg', 'panchpatra-achmani.jpg', 'vrat-flours-salt.jpg'] },
+  '32': { basePrice: 2499, material: 'Silver & Brass', pool: ['steel-thali.jpg', 'silver-diya.jpg', 'brass-thali.jpg', 'brass-urli-vessel.jpg', 'shankh-conch.jpg', 'panchpatra-achmani.jpg', 'brass-bhog-plate.jpg', 'brass-lotus-diya.jpg', 'marble-idols-yantra.jpg', 'diwali-puja-kit.jpg'] },
+  '33': { basePrice: 1299, material: 'Complete Trunk', pool: ['diwali-puja-kit.jpg', 'vivah-kit.jpg', 'satyanarayan-kit.jpg', 'navratri-kit.jpg', 'bhoomi-kalash-kit.jpg', 'mundan-pooja-kit.jpg', 'navagraha-spices-kit.jpg', 'festival-pooja-kit.jpg', 'kuber-yantra-kit.jpg'] },
 };
 
-function pickAsset(name, catCode) {
+function getCandidatePool(name, catCode) {
   const n = name.toLowerCase();
-  if (/(kumkum|roli|sindoor|abir|gulal|rangoli|bhasma|vibhuti)/.test(n)) return 'kumkum-tilak.jpg';
-  if (/(haldi dani|kumkum storage|chandan dani|sindoor dani|storage box|organiser)/.test(n)) return 'haldi-turmeric.jpg';
-  if (/(haldi|turmeric)/.test(n) && !/(kit)/.test(n)) return /whole/.test(n) ? 'wild-turmeric-chandan.jpg' : 'haldi-turmeric.jpg';
-  if (/(grinding stone|chandan paste|gopi chandan)/.test(n)) return 'chandan-stone.jpg';
-  if (/(chandan|sandalwood)/.test(n) && !/(mala|agarbatti|dhoop|counter)/.test(n)) return 'wild-turmeric-chandan.jpg';
-  if (/(akshat|barley|jau|havan rice|navadhanya|kheel)/.test(n)) return 'akshat-rice.jpg';
-  if (/(gangajal|narmada jal|sacred pooja water|water sprinkler)/.test(n)) return 'sacred-water-ittar.jpg';
-  if (/(ittar|fragrance oil)/.test(n)) return 'pooja-ittar.jpg';
-  if (/(rose|gulab)/.test(n) && !/(dhoop|agarbatti)/.test(n)) return 'gulab-jal.jpg';
-  if (/(mauli|kalawa|sacred thread|raksha sutra|winding holder)/.test(n)) return 'cotton-batti.jpg';
-  if (/(janeu|yagyopavit|batti|wick)/.test(n)) return 'janeu-thread.jpg';
-  if (/(ghee)/.test(n) && !/(diya|wicks)/.test(n)) return 'cow-ghee.jpg';
-  if (/(sesame oil|mustard oil|diya oil|panchdeep)/.test(n)) return 'pooja-oils.jpg';
-  if (/(coconut)/.test(n) && !/(holder|stand|cover|grater)/.test(n)) return 'coconut-oil-coconut.jpg';
-  if (/(kapoor dani|dhoop burner|dhoop dani|dhunuchi)/.test(n)) return 'kapoor-dani.jpg';
-  if (/(camphor|kapoor)/.test(n)) return 'camphor-tablets.jpg';
-  if (/(agarbatti|dhoop|sambrani|loban|guggul)/.test(n)) return 'incense-agarbatti.jpg';
-  if (/(diya|deep|vilakku|nilavilakku|deepak|jyot|chimney)/.test(n) && !/(thali|plate)/.test(n)) return 'brass-diya.jpg';
-  if (/(panchpatra|panchapatram|achmani|uddharini|spoon|sruva|tarpan spoon)/.test(n)) return 'panchpatra-achmani.jpg';
-  if (/(ghanti|bell|damru)/.test(n) && !/(audio|speaker)/.test(n)) return 'brass-ghanti.jpg';
-  if (/(shankh)/.test(n) && !/(stand|pola)/.test(n)) return 'shankh-conch.jpg';
-  if (/(steel|silver).*(thali|plate|kalash|panchpatra|bell|diya|bowl|spoon|aarti|patra|stand|chowki|pot)/.test(n)) return 'steel-thali.jpg';
-  if (/(bhog|aarti plate|taat|tray|sup|patta silver bowl)/.test(n)) return 'brass-bhog-plate.jpg';
-  if (/(urli|uruli|abhishek pot|water pot|jal patra|arghya|katori|ghot|tambya|abhishek vessel|lota)/.test(n)) return 'brass-urli-vessel.jpg';
-  if (/(thali|kalash|container set|cleaning powder|brush)/.test(n)) return 'brass-thali.jpg';
-  if (/(counter|counting beads)/.test(n)) return 'digital-counter.jpg';
-  if (/(audio|speaker)/.test(n)) return 'chanting-audio-bell.jpg';
-  if (/(rudraksha|tulsi mala|kanthi|sphatik|kamal gatta|vaijayanti|mala|bracelet|beads|pendant|locket|bangles|shringi)/.test(n) && !/(garland|bag|box|pouch)/.test(n)) return 'rudraksha-mala.jpg';
-  if (/(durva|grass)/.test(n)) return 'durva-grass.jpg';
-  if (/(flower|marigold|jasmine|hibiscus|lotus|bel patra|tulsi leaves|mango leaves|ashoka|banana|garland|toran|basket)/.test(n) && !/(pot|vase)/.test(n)) return 'flowers-tulsi-leaves.jpg';
-  if (/(panchmeva|makhana|almonds|cashew|raisins|dates|panchamrit|modak|prasad box|prasad tray|prasad pack|prasad counter)/.test(n)) return 'panchmeva-prasad.jpg';
-  if (/(mishri|batasha|sugar|jaggery|supari|cloves|cardamom|kolam|sesame seeds)/.test(n)) return 'vrat-flours-salt.jpg';
-  if (/(copper havan)/.test(n)) return 'copper-havan-kund.jpg';
-  if (/(havan|samidha|herbs|gomay)/.test(n)) return 'brass-havan-kund.jpg';
-  if (/(tilak stamp|coin|yantra|symbol|charan paduka|mukut|crown|jewellery|haar|bansuri|payal|bajuband|netra)/.test(n)) return 'tilak-stamps-coins.jpg';
-  if (/(shivling|shiv|rudrabhishek|rudra|trishul|nandi|ardhanarishwar|laddu gopal|bal gopal|krishna|radha)/.test(n) && !/(book|chalisa|kit|frame|dress|poshak|dhoti|pitambar|jhula|swing|vastra|lehenga)/.test(n)) return 'shivling-shiva.jpg';
-  if (/(murti|idol|statue|ganesh|hanuman|durga|lakshmi|saraswati|parvati|kali|vishnu|ram|surya|shani|dattatreya|shaligram|garuda|kamdhenu|kalpavriksha|patachitra)/.test(n) && !/(kit|frame|book|crown|vastra|jewellery|mala)/.test(n)) return 'marble-idols-yantra.jpg';
-  if (/(book|gita|ramcharitmanas|ramayana|puran|saptashati|chalisa|sahasranama|sundarkand|sangrah|katha|panchang|upanishad|vedas|sutra|vashishtha|hridayam|stotra|atharvashirsha|kavach|cards|calendar)/.test(n)) return 'sacred-grantha.jpg';
-  if (/(satyanarayan|ekadashi|pradosh|somvar|mangalvar|shukravar|santoshi|vrat)/.test(n)) return 'satyanarayan-kit.jpg';
-  if (/(navratri|durga ashtami|garba|mata|devi)/.test(n)) return 'navratri-kit.jpg';
-  if (/(diwali|dhanteras|lakshmi|kuber|navratna|gomti|kaudi|cowrie|sankalp|panchaloha)/.test(n)) return 'kuber-yantra-kit.jpg';
-  if (/(vivah|wedding|dhoti|saree|poshak|dress|lehenga|pitambar|chunri|vastra|chola|angavastram|uttariya|kurta|dupatta|shawl|aasan|cover|curtain|mat|bedding|pillow|blanket|bedsheet|handkerchief|flag|backdrop)/.test(n)) return 'vivah-kit.jpg';
-  if (/(mandir|temple|chowki|bajot|singhasan|jhula|swing|pillar|arch|dome|frame|lighting|led|wall hanging|mirror|umbrella|halo|tiles|panels|platform|railing|name plate|donation box|stand)/.test(n)) return 'home-mandir.jpg';
-  if (/(kit|hamper)/.test(n)) return 'festival-pooja-kit.jpg';
+  if (/(kumkum|roli|sindoor)/.test(n) && !/(box|dani|kit)/.test(n)) {
+    return ['kumkum-tilak.jpg', 'roli-powder.jpg', 'sindoor-red.jpg', 'haldi-turmeric.jpg'];
+  }
+  if (/(abir|gulal|rangoli)/.test(n)) return ['gulal-colors.jpg', 'abir-blue.jpg', 'kumkum-tilak.jpg'];
+  if (/(haldi|turmeric)/.test(n) && !/(mala|kit|dani|box)/.test(n)) {
+    return /whole/.test(n) ? ['haldi-ganth.jpg', 'wild-turmeric-chandan.jpg', 'haldi-turmeric.jpg'] : ['haldi-turmeric.jpg', 'haldi-ganth.jpg', 'wild-turmeric-chandan.jpg'];
+  }
+  if (/(chandan|sandalwood|bhasma|vibhuti|ashtagandha|gopi)/.test(n) && !/(mala|agarbatti|dhoop|counter|dani)/.test(n)) {
+    return ['chandan-stone.jpg', 'wild-turmeric-chandan.jpg', 'haldi-turmeric.jpg', 'kumkum-tilak.jpg'];
+  }
+  if (/(akshat|barley|jau|havan rice|navadhanya|kheel)/.test(n)) {
+    return ['akshat-rice.jpg', 'vrat-flours-salt.jpg', 'makhana-bowl.jpg'];
+  }
+  if (/(gangajal|narmada jal|sacred pooja water|water sprinkler|abhishek pot|abhishek vessel)/.test(n)) {
+    return ['sacred-water-ittar.jpg', 'copper-kalash.jpg', 'brass-urli-vessel.jpg'];
+  }
+  if (/(ittar|fragrance oil|gulab|rose)/.test(n) && !/(dhoop|agarbatti|garland)/.test(n)) {
+    return ['pooja-ittar.jpg', 'gulab-jal.jpg', 'sacred-water-ittar.jpg'];
+  }
+  if (/(mauli|kalawa|sacred thread|raksha sutra|janeu|yagyopavit|batti|wick)/.test(n)) {
+    return ['cotton-batti.jpg', 'janeu-thread.jpg', 'ghee-batti-diya.jpg'];
+  }
+  if (/(ghee)/.test(n) && !/(diya|wicks)/.test(n)) return ['cow-ghee.jpg', 'ghee-batti-diya.jpg', 'pooja-oils.jpg'];
+  if (/(sesame oil|mustard oil|diya oil|panchdeep)/.test(n)) return ['pooja-oils.jpg', 'cow-ghee.jpg', 'coconut-oil-coconut.jpg'];
+  if (/(coconut)/.test(n) && !/(holder|stand|cover|grater)/.test(n)) return ['coconut-oil-coconut.jpg', 'dry-coconut-gola.jpg'];
+  if (/(camphor|kapoor)/.test(n) && !/(dani|aarti|holder)/.test(n)) return ['camphor-tablets.jpg', 'brass-kapoor-aarti.jpg'];
+  if (/(kapoor dani|dhoop burner|dhoop dani|dhunuchi|aarti holder)/.test(n)) {
+    return ['kapoor-dani.jpg', 'brass-dhuni.jpg', 'mitti-dhuni.jpg', 'brass-kapoor-aarti.jpg'];
+  }
+  if (/(agarbatti|dhoop|sambrani|loban|guggul)/.test(n)) {
+    return ['incense-agarbatti.jpg', 'loban-agarbatti.jpg', 'guggal-agarbatti.jpg', 'dhoop-cones.jpg', 'dry-dhoop-sticks.jpg', 'sambrani-cups.jpg', 'raw-loban.jpg', 'raw-guggal.jpg'];
+  }
+  if (/(diya|deep|vilakku|nilavilakku|deepak|jyot|chimney)/.test(n) && !/(thali|plate|chain)/.test(n)) {
+    if (/(mitti|terracotta)/.test(n)) return ['mitti-diya.jpg', 'painted-diya.jpg', 'panchmukhi-diya.jpg', 'chaumukhi-diya.jpg'];
+    if (/(silver)/.test(n)) return ['silver-diya.jpg', 'brass-lotus-diya.jpg', 'brass-diya.jpg'];
+    return ['brass-diya.jpg', 'brass-kuber-diya.jpg', 'brass-pancharti.jpg', 'brass-nilavilakku.jpg', 'brass-lotus-diya.jpg', 'brass-hanging-diya.jpg', 'ghee-batti-diya.jpg', 'wax-free-diya-jar.jpg'];
+  }
+  if (/(panchpatra|panchapatram|achmani|uddharini|spoon|sruva|tarpan spoon)/.test(n)) {
+    return ['panchpatra-achmani.jpg', 'brass-chandan-katori.jpg', 'brass-urli-vessel.jpg'];
+  }
+  if (/(ghanti|bell|damru)/.test(n) && !/(audio|speaker)/.test(n)) {
+    return ['brass-ghanti.jpg', 'brass-hanging-bell.jpg'];
+  }
+  if (/(shankh)/.test(n) && !/(stand|pola)/.test(n)) {
+    return ['shankh-conch.jpg', 'vamavarti-shankh.jpg'];
+  }
+  if (/(kalash|lota|ghot|tambya|jal patra|arghya|kamandal)/.test(n) && !/(kit|cover|cloth|stand|decoration|top)/.test(n)) {
+    return ['copper-kalash.jpg', 'brass-kalash.jpg', 'brass-kamandal.jpg', 'brass-urli-vessel.jpg', 'steel-thali.jpg'];
+  }
+  if (/(thali|plate|taat|tray|bhog|prasad bowl|katori)/.test(n) && !/(bag|cover|stand|cloth)/.test(n)) {
+    return ['brass-thali.jpg', 'steel-thali.jpg', 'brass-bhog-plate.jpg', 'brass-chandan-katori.jpg', 'brass-urli-vessel.jpg'];
+  }
+  if (/(counter|counting beads)/.test(n)) return ['digital-counter.jpg', 'gold-tally-counter.jpg', 'wooden-jap-counter.jpg'];
+  if (/(audio|speaker)/.test(n)) return ['chanting-audio-bell.jpg', 'sacred-grantha.jpg'];
+  if (/(rudraksha|tulsi mala|kanthi|sphatik|kamal gatta|vaijayanti|mala|bracelet|beads|pendant|locket|bangles|shringi)/.test(n) && !/(garland|bag|box|pouch|crown)/.test(n)) {
+    return ['rudraksha-mala.jpg', 'tulsi-jap-mala.jpg', 'kamal-gatta-mala.jpg', 'sphatik-mala.jpg', 'haldi-mala.jpg', 'rudraksha-bead.jpg', 'gauri-shankar-rudraksha.jpg', 'copper-kada.jpg', 'panchdhatu-kada.jpg'];
+  }
+  if (/(durva|grass)/.test(n)) return ['durva-grass.jpg', 'kusha-aasan.jpg', 'flowers-tulsi-leaves.jpg'];
+  if (/(flower|marigold|jasmine|hibiscus|lotus|bel patra|tulsi leaves|mango leaves|ashoka|banana|garland|toran|basket)/.test(n) && !/(pot|vase)/.test(n)) {
+    return ['flowers-tulsi-leaves.jpg', 'marigold-garland.jpg', 'jasmine-garland.jpg', 'durva-grass.jpg'];
+  }
+  if (/(mishri|batasha|kheel|panchmeva|makhana|dates|almonds|cashew|raisins|supari|cloves|cardamom|jaggery|sugar|panchamrit|modak)/.test(n) && !/(box|kit|holder)/.test(n)) {
+    return ['panchmeva-prasad.jpg', 'mishri-sugar.jpg', 'batasha-prasad.jpg', 'makhana-bowl.jpg', 'almonds-badam.jpg', 'cashews-kaju.jpg', 'raisins-kishmish.jpg', 'dry-dates.jpg', 'cloves-laung.jpg', 'cardamom-elaichi.jpg', 'modak-prasad.jpg', 'vrat-flours-salt.jpg'];
+  }
+  if (/(havan|samidha|herbs|gomay)/.test(n)) {
+    return ['copper-havan-kund.jpg', 'brass-havan-kund.jpg', 'havan-wood-samidha.jpg', 'navagraha-spices-kit.jpg', 'raw-guggal.jpg'];
+  }
+  if (/(book|gita|ramcharitmanas|ramayana|puran|saptashati|chalisa|sahasranama|sundarkand|sangrah|katha|panchang|upanishad|vedas|sutra|vashishtha|hridayam|stotra|atharvashirsha|kavach|cards|calendar|kanakadhara)/.test(n)) {
+    return ['sacred-grantha.jpg', 'ramcharitmanas-book.jpg', 'sundarkand-book.jpg', 'hanuman-chalisa-book.jpg', 'shiv-mahapuran-book.jpg', 'durga-saptashati-book.jpg', 'vishnu-sahasranam-book.jpg', 'lalita-sahasranam-book.jpg', 'garuda-puran-book.jpg', 'wooden-rehal.jpg'];
+  }
+  if (/(shivling|rudra|trishul|nandi|ardhanarishwar|laddu gopal|bal gopal|krishna|radha)/.test(n) && !/(dress|poshak|dhoti|pitambar|jhula|swing|vastra|lehenga|kit|frame)/.test(n)) {
+    return ['shivling-shiva.jpg', 'kaal-sarp-shivling.jpg', 'krishna-murti.jpg', 'marble-idols-yantra.jpg'];
+  }
+  if (/(ganesh|hanuman|durga|lakshmi|saraswati|parvati|kali|vishnu|ram|surya|shani|dattatreya|shaligram|garuda|kamdhenu|kalpavriksha|murti|idol|statue)/.test(n) && !/(kit|frame|crown|vastra|chola|flag)/.test(n)) {
+    return ['ganesh-murti.jpg', 'marble-idols-yantra.jpg', 'krishna-murti.jpg', 'shivling-shiva.jpg'];
+  }
+  if (/(dhoti|saree|poshak|dress|lehenga|pitambar|chunri|vastra|chola|angavastram|uttariya|kurta|dupatta|shawl|aasan|cover|curtain|mat|bedding|pillow|blanket|bedsheet|handkerchief|flag|backdrop)/.test(n)) {
+    return ['red-chowki-cloth.jpg', 'saffron-silk-cloth.jpg', 'zari-cloth.jpg', 'blouse-piece-silk.jpg', 'kusha-aasan.jpg', 'vivah-kit.jpg'];
+  }
+  if (/(kit|hamper)/.test(n)) {
+    return ['festival-pooja-kit.jpg', 'diwali-puja-kit.jpg', 'satyanarayan-kit.jpg', 'navratri-kit.jpg', 'vivah-kit.jpg', 'kuber-yantra-kit.jpg', 'mundan-pooja-kit.jpg', 'bhoomi-kalash-kit.jpg', 'navagraha-spices-kit.jpg'];
+  }
+  if (/(mandir|temple|chowki|bajot|singhasan|jhula|swing|pillar|arch|dome|frame|lighting|led|wall hanging|mirror|umbrella|halo|tiles|panels|platform|railing|name plate|donation box|stand)/.test(n)) {
+    return ['home-mandir.jpg', 'wooden-rehal.jpg', 'marble-idols-yantra.jpg', 'brass-hanging-bell.jpg', 'brass-nilavilakku.jpg'];
+  }
+  if (/(yantra|coin|stamp|kaudi|cowrie|gomti|navratna|charan paduka|mukut|crown|jewellery|haar|bansuri|payal|bajuband|netra|symbol)/.test(n)) {
+    return ['tilak-stamps-coins.jpg', 'kuber-yantra-kit.jpg', 'gomti-chakra.jpg', 'peeli-kaudi.jpg', 'panchdhatu-kada.jpg'];
+  }
 
-  return (CATEGORY_META[catCode] && CATEGORY_META[catCode].asset) || 'festival-pooja-kit.jpg';
+  return CATEGORY_META[catCode]?.pool || ['festival-pooja-kit.jpg', 'brass-diya.jpg', 'brass-thali.jpg'];
 }
 
 function estimatePricing(name, catCode, id) {
@@ -867,16 +914,16 @@ function estimatePricing(name, catCode, id) {
 
   if (/(silver|marble home mandir|granite|marble deep stambh|marble singhasan|marble temple door|wooden home mandir|complete family ritual|premium pooja gift hamper)/.test(n)) {
     mrp = 3499 + ((id * 419) % 11000);
-  } else if (/(brass temple|portable pooja mandir|marble .* murti|brass .* statue|ram darbar|vishnu lakshmi|brass krishna jhula|rudrabhishek|griha pravesh|vivah pooja|maha ganapati havan|havan kund)/.test(n)) {
+  } else if (/(brass temple|portable pooja mandir|marble .* murti|brass .* statue|ram darbar|vishnu lakshmi|brass krishna jhula|rudrabhishek|griha pravesh|vivah pooja|maha ganapati havan|havan kund|mandap kalash)/.test(n)) {
     mrp = 1499 + ((id * 271) % 3800);
   } else if (/(kit|hamper|set|chowki|bajot|singhasan|saree|kurta|dhoti|brass|copper|shivling|murti|yantra|idol|jhula)/.test(n)) {
     mrp = Math.max(mrp, 499 + ((id * 113) % 1400));
-  } else if (/(sticker|wick|batti|matchbox|cotton|thread|mauli|janeu|kumkum|haldi|roli|sindoor|akshat|batasha|mishri|card|book|chalisa)/.test(n)) {
+  } else if (/(sticker|wick|batti|matchbox|cotton|thread|mauli|janeu|kumkum|haldi|roli|sindoor|akshat|batasha|mishri|card|book|chalisa|stotram)/.test(n)) {
     mrp = Math.min(mrp, 49 + ((id * 29) % 210));
   }
 
   mrp = Math.max(39, Math.round(mrp / 10) * 10 - 1);
-  const discountPct = 14 + ((id * 3) % 19); // 14% to 32%
+  const discountPct = 14 + ((id * 3) % 19);
   const priceInr = Math.max(25, Math.round((mrp * (100 - discountPct)) / 100));
   const actualDiscountPct = Math.round(((mrp - priceInr) / mrp) * 100);
   return { priceInr, mrp, discountPct: actualDiscountPct };
@@ -889,16 +936,20 @@ function pickUnit(name) {
   }
   if (/(oil|ghee|gangajal|narmada jal|water bottle|ittar|paste)/.test(n)) return '200 ml Bottle';
   if (/(agarbatti|dhoop|sticks|cones|cups|wicks|batti|stickers|cards)/.test(n)) return '1 Pack (50 Units)';
-  if (/(book|gita|puran|ramayana|ramcharitmanas|chalisa|saptashati|sahasranama|sundarkand|sangrah|katha|panchang|calendar|upanishad|vedas|sutra|vashishtha|hridayam|stotra|atharvashirsha|kavach)/.test(n)) return '1 Hardbound Book';
+  if (/(book|gita|puran|ramayana|ramcharitmanas|chalisa|saptashati|sahasranama|sundarkand|sangrah|katha|panchang|calendar|upanishad|vedas|sutra|vashishtha|hridayam|stotra|stotram|atharvashirsha|kavach)/.test(n)) return '1 Hardbound Book';
   if (/(kit|hamper)/.test(n)) return '1 Complete Kit';
   if (/(set|pair|collection|coins|seeds|stones|beads)/.test(n)) return '1 Complete Set';
   return '1 Piece';
 }
 
-function parseCatalog() {
+function buildUniqueCatalog() {
+  const assetFiles = new Set(
+    fs.readdirSync(path.join(ROOT, 'public/images/devkalash')).filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f))
+  );
+
   const lines = MASTER_TEXT.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const categories = [];
-  const products = [];
+  const rawProducts = [];
   const usedSlugs = new Set();
   let currentCat = null;
 
@@ -917,55 +968,104 @@ function parseCatalog() {
     if (prodMatch && currentCat) {
       const id = Number(prodMatch[1]);
       const name = prodMatch[2].trim();
-      const baseSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      let slug = baseSlug;
-      if (usedSlugs.has(slug)) slug = `${baseSlug}-${id}`;
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      if (usedSlugs.has(slug)) {
+        throw new Error(`Duplicate slug generated for #${id} "${name}": ${slug}`);
+      }
       usedSlugs.add(slug);
 
-      const sku = `DK-${currentCat.code}-${String(id).padStart(3, '0')}`;
-      const asset = pickAsset(name, currentCat.code);
-      const { priceInr, mrp, discountPct } = estimatePricing(name, currentCat.code, id);
-      const unit = pickUnit(name);
-      const rating = Number((4.6 + ((id % 5) * 0.1)).toFixed(1));
-      const reviewCount = 18 + ((id * 13) % 180);
-      const meta = CATEGORY_META[currentCat.code];
-
-      products.push({
+      rawProducts.push({
         id,
         slug,
-        sku,
+        sku: `DK-${currentCat.code}-${String(id).padStart(3, '0')}`,
         categoryCode: currentCat.code,
         categorySlug: currentCat.slug,
         categoryName: currentCat.name,
         name,
-        priceInr,
-        mrp,
-        discountPct,
-        unit,
-        material: meta.material,
-        rating,
-        reviewCount,
+        ...estimatePricing(name, currentCat.code, id),
+        unit: pickUnit(name),
+        material: CATEGORY_META[currentCat.code].material,
+        rating: Number((4.6 + ((id % 5) * 0.1)).toFixed(1)),
+        reviewCount: 18 + ((id * 13) % 180),
         inStock: true,
-        image: `/images/devkalash/${asset}`,
+        pool: getCandidatePool(name, currentCat.code).filter((f) => assetFiles.has(f)),
       });
+    }
+  }
+
+  // Adjacency-safe deterministic asset assignment:
+  // Ensures no consecutive cards in id order, category order, or featured sort share the same image
+  const allAssets = [...assetFiles].filter((f) => f !== 'sacred-placeholder.jpg');
+  const lastCatImgs = new Map();
+  const recentGlobal = [];
+  const recentFeatured = [];
+
+  const products = rawProducts.map((item, idx) => {
+    const catPool = CATEGORY_META[item.categoryCode]?.pool.filter((f) => assetFiles.has(f)) || [];
+    const combinedPool = [...new Set([...item.pool, ...catPool, ...allAssets])];
+    const recentCat = lastCatImgs.get(item.categoryCode) || [];
+    const isFeatured = idx % 18 === 0 || item.id <= 12;
+
+    // Pick first candidate not in recent window of 3 global, 3 within-category, or 2 featured
+    let chosen = combinedPool.find(
+      (img) =>
+        !recentGlobal.slice(-3).includes(img) &&
+        !recentCat.slice(-3).includes(img) &&
+        (!isFeatured || !recentFeatured.slice(-3).includes(img))
+    );
+    if (!chosen) {
+      chosen = combinedPool.find((img) => img !== recentGlobal[recentGlobal.length - 1] && img !== recentCat[recentCat.length - 1]);
+    }
+    if (!chosen) chosen = combinedPool[0];
+
+    recentGlobal.push(chosen);
+    recentCat.push(chosen);
+    lastCatImgs.set(item.categoryCode, recentCat);
+    if (isFeatured) recentFeatured.push(chosen);
+
+    const { pool, ...clean } = item;
+    return { ...clean, image: `/images/devkalash/${chosen}` };
+  });
+
+  // Strict Assertions
+  if (categories.length !== 33) throw new Error(`Expected 33 categories, got ${categories.length}`);
+  if (products.length !== 700) throw new Error(`Expected 700 products, got ${products.length}`);
+  const uniqueNames = new Set(products.map((p) => p.name));
+  if (uniqueNames.size !== 700) throw new Error(`Expected 700 unique product names, got ${uniqueNames.size}`);
+
+  // Check zero adjacent duplicates globally and per category
+  for (let i = 1; i < products.length; i++) {
+    if (products[i].image === products[i - 1].image) {
+      throw new Error(`Adjacent global duplicate image at #${products[i - 1].id} and #${products[i].id}: ${products[i].image}`);
+    }
+  }
+  for (const cat of categories) {
+    const catItems = products.filter((p) => p.categoryCode === cat.code);
+    for (let i = 1; i < catItems.length; i++) {
+      if (catItems[i].image === catItems[i - 1].image) {
+        throw new Error(`Adjacent category ${cat.code} duplicate image at #${catItems[i - 1].id} and #${catItems[i].id}`);
+      }
     }
   }
 
   return { categories, products };
 }
 
-const { categories, products } = parseCatalog();
+const { categories, products } = buildUniqueCatalog();
+const outPath = path.join(ROOT, 'data/devkalash-700.json');
+fs.writeFileSync(
+  outPath,
+  JSON.stringify(
+    {
+      brand: 'DevKalash',
+      totalCategories: categories.length,
+      totalProducts: products.length,
+      categories,
+      products,
+    },
+    null,
+    2
+  )
+);
 
-// Sanity assertions
-if (categories.length !== 33) {
-  throw new Error(`Expected 33 categories, got ${categories.length}`);
-}
-if (products.length !== 700) {
-  throw new Error(`Expected 700 products, got ${products.length}`);
-}
-
-const outDir = path.join(ROOT, 'data');
-fs.mkdirSync(outDir, { recursive: true });
-const outPath = path.join(outDir, 'devkalash-700.json');
-fs.writeFileSync(outPath, JSON.stringify({ brand: 'DevKalash', totalCategories: categories.length, totalProducts: products.length, categories, products }, null, 2));
-console.log(`Generated ${outPath}: ${categories.length} categories, ${products.length} products.`);
+console.log(`Built ${outPath}: ${categories.length} categories, ${products.length} unique products (${new Set(products.map((p) => p.image)).size} distinct assets used, 0 adjacent duplicates).`);

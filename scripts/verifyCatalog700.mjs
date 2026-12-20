@@ -24,6 +24,7 @@ for (let i = 0; i < 33; i++) {
 }
 
 const requiredFields = ['id', 'slug', 'sku', 'categoryCode', 'categoryName', 'name', 'priceInr', 'mrp', 'discountPct', 'unit', 'rating', 'reviewCount', 'inStock', 'image'];
+const names = new Set();
 const slugs = new Set();
 const skus = new Set();
 const badImgRe = /(egg|platter|cartoon|anime|doodle|ambahaldi-wild-turmeric\.jpg|products\/)/i;
@@ -36,10 +37,16 @@ for (let i = 0; i < 700; i++) {
       throw new Error(`Product #${p.id} missing field ${k}`);
     }
   }
+  if (names.has(p.name)) throw new Error(`Duplicate name: ${p.name}`);
   if (slugs.has(p.slug)) throw new Error(`Duplicate slug: ${p.slug}`);
   if (skus.has(p.sku)) throw new Error(`Duplicate sku: ${p.sku}`);
+  names.add(p.name);
   slugs.add(p.slug);
   skus.add(p.sku);
+
+  if (i > 0 && p.image === data.products[i - 1].image) {
+    throw new Error(`Adjacent duplicate image at #${data.products[i - 1].id} and #${p.id}: ${p.image}`);
+  }
 
   if (!p.image.startsWith('/images/devkalash/') || badImgRe.test(p.image)) {
     throw new Error(`Invalid or legacy image path on #${p.id} (${p.name}): ${p.image}`);
