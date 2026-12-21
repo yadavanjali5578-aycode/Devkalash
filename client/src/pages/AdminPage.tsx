@@ -55,7 +55,7 @@ export const AdminPage: React.FC = () => {
   const { showToast } = useToast();
   const navigate = useNavigate();
 
-  const [tab, setTab] = useState<'overview' | 'orders' | 'customers' | 'products' | 'coupons'>('overview');
+  const [tab, setTab] = useState<'overview' | 'orders' | 'customers' | 'products' | 'coupons'>('orders');
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [lowStock, setLowStock] = useState<Array<{ id: number; title: string; stock: number; price: number; category_name: string }>>([]);
   const [products, setProducts] = useState<Product[]>([]);
@@ -337,8 +337,8 @@ export const AdminPage: React.FC = () => {
       {/* Navigation Tabs */}
       <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
         {[
-          { id: 'overview', label: 'Overview & Alerts' },
           { id: 'orders', label: `Customer Orders (${orders.length})` },
+          { id: 'overview', label: 'Overview & Alerts' },
           { id: 'customers', label: `Customers (${customers.length})` },
           { id: 'products', label: `Products & Inventory (${products.length})` },
           { id: 'coupons', label: `Coupons (${coupons.length})` },
