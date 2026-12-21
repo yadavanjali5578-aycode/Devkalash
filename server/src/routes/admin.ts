@@ -42,7 +42,7 @@ router.get('/products', (_req: AuthRequest, res: Response) => {
     .prepare(
       `SELECT p.*, c.name as category_name, c.slug as category_slug
        FROM products p JOIN categories c ON c.id = p.category_id
-       ORDER BY p.id DESC`
+       ORDER BY p.id ASC`
     )
     .all() as unknown as DbProductRow[];
   res.json({ products: rows.map(serializeProduct) });
@@ -127,7 +127,7 @@ router.post('/products', (req: AuthRequest, res: Response) => {
       Number(stock),
       JSON.stringify(tags),
       JSON.stringify([{ label: 'Standard', price: Number(price), mrp: Number(mrp) }]),
-      JSON.stringify(images.length > 0 ? images : ['/images/cat-festival-kits.jpg']),
+      JSON.stringify(images.length > 0 ? images : ['/images/devkalash/sacred-placeholder.jpg']),
       isFeatured ? 1 : 0,
       isBestseller ? 1 : 0,
       isNewArrival ? 1 : 0
@@ -151,7 +151,7 @@ router.put('/products/:id', (req: AuthRequest, res: Response) => {
     return;
   }
 
-  const { title, categoryId, price, mrp, stock, material, shortDescription, isFeatured, isBestseller } = req.body as {
+  const { title, categoryId, price, mrp, stock, material, shortDescription, description, unit, isFeatured, isBestseller } = req.body as {
     title?: string;
     categoryId?: number;
     price?: number;
@@ -159,6 +159,8 @@ router.put('/products/:id', (req: AuthRequest, res: Response) => {
     stock?: number;
     material?: string;
     shortDescription?: string;
+    description?: string;
+    unit?: string;
     isFeatured?: boolean;
     isBestseller?: boolean;
   };
@@ -172,6 +174,8 @@ router.put('/products/:id', (req: AuthRequest, res: Response) => {
       stock = COALESCE(?, stock),
       material = COALESCE(?, material),
       short_description = COALESCE(?, short_description),
+      description = COALESCE(?, description),
+      unit = COALESCE(?, unit),
       is_featured = COALESCE(?, is_featured),
       is_bestseller = COALESCE(?, is_bestseller)
     WHERE id = ?`
@@ -183,6 +187,8 @@ router.put('/products/:id', (req: AuthRequest, res: Response) => {
     stock ?? null,
     material ?? null,
     shortDescription ?? null,
+    description ?? null,
+    unit ?? null,
     isFeatured !== undefined ? (isFeatured ? 1 : 0) : null,
     isBestseller !== undefined ? (isBestseller ? 1 : 0) : null,
     productId
@@ -210,7 +216,7 @@ router.get('/orders', (req: AuthRequest, res: Response) => {
 
   const orders = db
     .prepare(
-      `SELECT o.*, u.name as customer_name, u.email as customer_email
+      `SELECT o.*, u.name as customer_name, u.email as customer_email, u.phone as customer_phone
        FROM orders o
        JOIN users u ON u.id = o.user_id
        ${where}
@@ -230,7 +236,7 @@ router.get('/orders', (req: AuthRequest, res: Response) => {
 router.put('/orders/:id/status', (req: AuthRequest, res: Response) => {
   const orderId = Number(req.params.id);
   const { status, trackingNote } = req.body as { status?: string; trackingNote?: string };
-  const valid = ['Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
+  const valid = ['Pending', 'Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
   if (!status || !valid.includes(status)) {
     res.status(400).json({ error: 'Invalid order status.' });
     return;
@@ -252,6 +258,7 @@ router.get('/customers', (_req: AuthRequest, res: Response) => {
               COALESCE(SUM(o.total_amount), 0) as total_spent
        FROM users u
        LEFT JOIN orders o ON o.user_id = u.id AND o.status != 'Cancelled'
+       WHERE u.role = 'customer'
        GROUP BY u.id
        ORDER BY u.created_at DESC`
     )

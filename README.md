@@ -35,14 +35,13 @@ npm start
 
 Open `http://localhost:5173` (dev) or `http://localhost:5000` (production).
 
-## Demo Credentials
+## Authentication & Environment Variables
 
-- **Admin Account**:
-  - Email: `admin@devkalash.in`
-  - Password: `Admin@DevKalash2026`
-- **Customer Account**:
-  - Email: `ananya.sharma@example.com`
-  - Password: `Devotee@2026`
+- **Customer Accounts**: Public sign-up (`/api/auth/register` & `/api/auth/signup`) strictly registers `customer` accounts with bcrypt-hashed passwords.
+- **Owner Admin Account (`Anjali Yadav`)**: Configured strictly through server environment variables (never hardcoded):
+  - `ADMIN_EMAIL` (defaults to `yadavanjali5578@gmail.com`)
+  - `ADMIN_PASSWORD` (required secret set in Render / server `.env`)
+  - `JWT_SECRET` (required secret for signing JWT / HTTP-only session cookies)
 
 ## Active Coupon Codes
 

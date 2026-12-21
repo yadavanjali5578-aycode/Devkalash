@@ -131,7 +131,7 @@ export function initSchema(): void {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       order_number TEXT NOT NULL UNIQUE,
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      status TEXT NOT NULL DEFAULT 'Confirmed' CHECK(status IN ('Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled')),
+      status TEXT NOT NULL DEFAULT 'Confirmed' CHECK(status IN ('Pending', 'Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled')),
       subtotal INTEGER NOT NULL,
       discount_amount INTEGER NOT NULL DEFAULT 0,
       shipping_fee INTEGER NOT NULL DEFAULT 0,
@@ -179,5 +179,48 @@ export function initSchema(): void {
   }
   if (!prodCols.includes('unit')) {
     db.exec("ALTER TABLE products ADD COLUMN unit TEXT NOT NULL DEFAULT '1 Piece'");
+  }
+
+  // Safely migrate orders table CHECK constraint to allow 'Pending' status if needed
+  const ordersMeta = db
+    .prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'orders'")
+    .get() as { sql?: string } | undefined;
+  if (ordersMeta?.sql && !ordersMeta.sql.includes("'Pending'")) {
+    db.exec('PRAGMA foreign_keys = OFF;');
+    db.exec(`
+      BEGIN;
+      CREATE TABLE orders_migrated (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        order_number TEXT NOT NULL UNIQUE,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        status TEXT NOT NULL DEFAULT 'Confirmed' CHECK(status IN ('Pending', 'Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled')),
+        subtotal INTEGER NOT NULL,
+        discount_amount INTEGER NOT NULL DEFAULT 0,
+        shipping_fee INTEGER NOT NULL DEFAULT 0,
+        total_amount INTEGER NOT NULL,
+        coupon_code TEXT NOT NULL DEFAULT '',
+        payment_method TEXT NOT NULL,
+        payment_status TEXT NOT NULL DEFAULT 'Paid',
+        delivery_option TEXT NOT NULL DEFAULT 'Standard',
+        shipping_address_json TEXT NOT NULL,
+        tracking_note TEXT NOT NULL DEFAULT 'Order confirmed and queued for sacred packing',
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+      INSERT INTO orders_migrated (
+        id, order_number, user_id, status, subtotal, discount_amount, shipping_fee,
+        total_amount, coupon_code, payment_method, payment_status, delivery_option,
+        shipping_address_json, tracking_note, created_at, updated_at
+      )
+      SELECT
+        id, order_number, user_id, status, subtotal, discount_amount, shipping_fee,
+        total_amount, coupon_code, payment_method, payment_status, delivery_option,
+        shipping_address_json, tracking_note, created_at, updated_at
+      FROM orders;
+      DROP TABLE orders;
+      ALTER TABLE orders_migrated RENAME TO orders;
+      COMMIT;
+    `);
+    db.exec('PRAGMA foreign_keys = ON;');
   }
 }

@@ -1,5 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
+import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
+import { db } from '../db/schema.js';
 
 export interface AuthUser {
   id: number;
@@ -12,12 +14,33 @@ export interface AuthRequest extends Request {
   user?: AuthUser;
 }
 
-const JWT_SECRET = process.env.JWT_SECRET || 'devkalash-sacred-secret-2026-prod-key';
+export const OWNER_ADMIN_NAME = 'Anjali Yadav';
+
+export function getAdminEmail(): string {
+  return (process.env.ADMIN_EMAIL || 'yadavanjali5578@gmail.com').trim().toLowerCase();
+}
+
+let runtimeDevSecret: string | null = null;
+
+function getJwtSecret(): string {
+  const configured = (process.env.JWT_SECRET || '').trim();
+  if (configured) {
+    return configured;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET environment variable must be set in production.');
+  }
+  if (!runtimeDevSecret) {
+    runtimeDevSecret = crypto.randomBytes(32).toString('hex');
+    console.warn('[DevKalash Auth] JWT_SECRET env var not set; using ephemeral development key for this process.');
+  }
+  return runtimeDevSecret;
+}
 
 export function signToken(user: AuthUser): string {
   return jwt.sign(
     { id: user.id, email: user.email, name: user.name, role: user.role },
-    JWT_SECRET,
+    getJwtSecret(),
     { expiresIn: '7d' }
   );
 }
@@ -37,7 +60,7 @@ export function optionalAuth(req: AuthRequest, _res: Response, next: NextFunctio
   const token = extractToken(req);
   if (token) {
     try {
-      const decoded = jwt.verify(token, JWT_SECRET) as AuthUser;
+      const decoded = jwt.verify(token, getJwtSecret()) as AuthUser;
       req.user = decoded;
     } catch {
       // Invalid or expired token treated as guest
@@ -53,7 +76,7 @@ export function requireAuth(req: AuthRequest, res: Response, next: NextFunction)
     return;
   }
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as AuthUser;
+    const decoded = jwt.verify(token, getJwtSecret()) as AuthUser;
     req.user = decoded;
     next();
   } catch {
@@ -63,10 +86,22 @@ export function requireAuth(req: AuthRequest, res: Response, next: NextFunction)
 
 export function requireAdmin(req: AuthRequest, res: Response, next: NextFunction): void {
   requireAuth(req, res, () => {
-    if (req.user?.role !== 'admin') {
-      res.status(403).json({ error: 'Admin access required.' });
+    const adminEmail = getAdminEmail();
+    const tokenEmail = (req.user?.email || '').trim().toLowerCase();
+    if (!req.user || req.user.role !== 'admin' || tokenEmail !== adminEmail) {
+      res.status(403).json({ error: 'Forbidden: Owner admin access required.' });
       return;
     }
+
+    const dbUser = db
+      .prepare('SELECT id, email, role FROM users WHERE id = ?')
+      .get(req.user.id) as { id: number; email: string; role: string } | undefined;
+
+    if (!dbUser || dbUser.role !== 'admin' || dbUser.email.trim().toLowerCase() !== adminEmail) {
+      res.status(403).json({ error: 'Forbidden: Owner admin access required.' });
+      return;
+    }
+
     next();
   });
 }

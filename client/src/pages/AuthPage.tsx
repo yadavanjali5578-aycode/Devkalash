@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ShieldCheck, KeyRound, UserPlus } from 'lucide-react';
+import { KeyRound, UserPlus, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -25,29 +25,17 @@ export const AuthPage: React.FC = () => {
       if (mode === 'login') {
         const user = await login(email, password);
         showToast(`Welcome back, ${user.name}.`);
-        navigate(user.role === 'admin' ? '/admin' : redirectTo);
+        navigate(user.role === 'admin' ? '/admin' : redirectTo === '/admin' ? '/shop' : redirectTo);
       } else {
         const user = await signup(name, email, password, phone);
         showToast(`Namaste ${user.name}! Your DevKalash account is ready.`);
-        navigate(redirectTo);
+        navigate(redirectTo === '/admin' ? '/account' : redirectTo);
       }
     } catch (err) {
       showToast((err as Error).message, 'error');
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const fillDemoCustomer = () => {
-    setMode('login');
-    setEmail('ananya.sharma@example.com');
-    setPassword('Devotee@2026');
-  };
-
-  const fillDemoAdmin = () => {
-    setMode('login');
-    setEmail('admin@devkalash.in');
-    setPassword('Admin@DevKalash2026');
   };
 
   return (
@@ -61,7 +49,7 @@ export const AuthPage: React.FC = () => {
             {mode === 'login' ? 'Sign In to Your Account' : 'Create Devotee Account'}
           </h1>
           <p className="text-xs text-[#E8D5A7]/80 mt-1.5">
-            Track orders, manage saved addresses, and preserve your sacred wishlist.
+            Track your orders, manage saved delivery addresses, and preserve your sacred wishlist.
           </p>
         </div>
 
@@ -150,30 +138,9 @@ export const AuthPage: React.FC = () => {
             </button>
           </form>
 
-          {/* Quick Demo Credentials */}
-          <div className="pt-4 border-t border-[#C89B3C]/20">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6E5A4F] mb-2.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#D96B27]" />
-              <span>Instant Demo Access</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={fillDemoCustomer}
-                className="px-3 py-2 rounded-xl border border-[#C89B3C]/40 bg-[#FDF8F0] hover:bg-[#F4ECE0] text-left cursor-pointer"
-              >
-                <span className="text-xs font-bold text-[#5B1A1A] block">Demo Customer</span>
-                <span className="text-[10px] text-[#6E5A4F] block truncate">ananya.sharma@example.com</span>
-              </button>
-              <button
-                type="button"
-                onClick={fillDemoAdmin}
-                className="px-3 py-2 rounded-xl border border-[#C89B3C]/40 bg-[#FDF8F0] hover:bg-[#F4ECE0] text-left cursor-pointer"
-              >
-                <span className="text-xs font-bold text-[#D96B27] block">Demo Admin</span>
-                <span className="text-[10px] text-[#6E5A4F] block truncate">admin@devkalash.in</span>
-              </button>
-            </div>
+          <div className="pt-4 border-t border-[#C89B3C]/20 flex items-center justify-center gap-2 text-[11px] text-[#6E5A4F]">
+            <ShieldCheck className="w-4 h-4 text-[#5B1A1A] shrink-0" />
+            <span>Protected by encrypted session cookies and bcrypt verification.</span>
           </div>
         </div>
       </div>

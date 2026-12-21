@@ -29,6 +29,7 @@ export interface ProductVariant {
 export interface Product {
   id: number;
   slug: string;
+  sku?: string;
   title: string;
   categoryId: number;
   categoryName: string;
@@ -109,6 +110,7 @@ export interface OrderItem {
 }
 
 export type OrderStatus =
+  | 'Pending'
   | 'Confirmed'
   | 'Packed'
   | 'Shipped'
@@ -122,6 +124,7 @@ export interface Order {
   user_id: number;
   customer_name?: string;
   customer_email?: string;
+  customer_phone?: string;
   status: OrderStatus;
   subtotal: number;
   discount_amount: number;

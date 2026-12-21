@@ -1,9 +1,43 @@
+import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { db, initSchema } from './schema.js';
 import { CATEGORIES, PRODUCTS, COUPONS } from './seedData.js';
+import { OWNER_ADMIN_NAME, getAdminEmail } from '../middleware/auth.js';
+
+export function syncOwnerAdminAccount(): void {
+  const adminEmail = getAdminEmail();
+
+  // Remove orphaned non-owner admin accounts and demote any other rows cleanly
+  db.prepare("DELETE FROM users WHERE role = 'admin' AND LOWER(email) != ? AND id NOT IN (SELECT user_id FROM orders)").run(adminEmail);
+  db.prepare("UPDATE users SET role = 'customer' WHERE role = 'admin' AND LOWER(email) != ?").run(adminEmail);
+
+  const adminPassword = (process.env.ADMIN_PASSWORD || '').trim();
+  if (!adminPassword) {
+    return;
+  }
+
+  const existing = db
+    .prepare('SELECT id, password_hash, role, name FROM users WHERE LOWER(email) = ?')
+    .get(adminEmail) as { id: number; password_hash: string; role: string; name: string } | undefined;
+
+  if (!existing) {
+    const hash = bcrypt.hashSync(adminPassword, 12);
+    db.prepare('INSERT INTO users (name, email, password_hash, phone, role) VALUES (?, ?, ?, ?, ?)')
+      .run(OWNER_ADMIN_NAME, adminEmail, hash, '', 'admin');
+    return;
+  }
+
+  const passwordMatches = bcrypt.compareSync(adminPassword, existing.password_hash);
+  if (!passwordMatches || existing.role !== 'admin' || existing.name !== OWNER_ADMIN_NAME) {
+    const nextHash = passwordMatches ? existing.password_hash : bcrypt.hashSync(adminPassword, 12);
+    db.prepare("UPDATE users SET name = ?, email = ?, password_hash = ?, role = 'admin' WHERE id = ?")
+      .run(OWNER_ADMIN_NAME, adminEmail, nextHash, existing.id);
+  }
+}
 
 export function seedDatabase(force = false): void {
   initSchema();
+  syncOwnerAdminAccount();
 
   const existingCount = (db.prepare('SELECT COUNT(*) as count FROM products').get() as { count: number }).count;
   const existingCatCount = (db.prepare('SELECT COUNT(*) as count FROM categories').get() as { count: number }).count;
@@ -14,16 +48,14 @@ export function seedDatabase(force = false): void {
     return;
   }
 
-  // 1. Idempotent Users (Admin + Demo Customers)
-  const adminHash = bcrypt.hashSync('Admin@DevKalash2026', 10);
-  const customerHash = bcrypt.hashSync('Devotee@2026', 10);
+  // 1. Seed initial sample customer profiles for realistic starter order history (no hardcoded passwords)
+  const randomSeedHash = bcrypt.hashSync(crypto.randomBytes(24).toString('hex'), 10);
 
   const insertUser = db.prepare(
     'INSERT OR IGNORE INTO users (name, email, password_hash, phone, role) VALUES (?, ?, ?, ?, ?)'
   );
-  insertUser.run('Acharya Raghavendra', 'admin@devkalash.in', adminHash, '+91 98201 10808', 'admin');
-  insertUser.run('Ananya Sharma', 'ananya.sharma@example.com', customerHash, '+91 98765 43210', 'customer');
-  insertUser.run('Vikramaditya Joshi', 'vikram.joshi@example.com', customerHash, '+91 98112 55443', 'customer');
+  insertUser.run('Ananya Sharma', 'ananya.sharma@example.com', randomSeedHash, '+91 98765 43210', 'customer');
+  insertUser.run('Vikramaditya Joshi', 'vikram.joshi@example.com', randomSeedHash, '+91 98112 55443', 'customer');
 
   const customer = db.prepare('SELECT id FROM users WHERE email = ?').get('ananya.sharma@example.com') as { id: number };
   const customer2 = db.prepare('SELECT id FROM users WHERE email = ?').get('vikram.joshi@example.com') as { id: number };
