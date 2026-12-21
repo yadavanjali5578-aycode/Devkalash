@@ -20,21 +20,18 @@ export function getAdminEmail(): string {
   return (process.env.ADMIN_EMAIL || 'yadavanjali5578@gmail.com').trim().toLowerCase();
 }
 
-let runtimeDevSecret: string | null = null;
+let runtimeFallbackSecret: string | null = null;
 
 function getJwtSecret(): string {
   const configured = (process.env.JWT_SECRET || '').trim();
   if (configured) {
     return configured;
   }
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error('JWT_SECRET environment variable must be set in production.');
+  if (!runtimeFallbackSecret) {
+    runtimeFallbackSecret = crypto.randomBytes(32).toString('hex');
+    console.warn('[DevKalash Auth] JWT_SECRET env var not set; using ephemeral runtime key.');
   }
-  if (!runtimeDevSecret) {
-    runtimeDevSecret = crypto.randomBytes(32).toString('hex');
-    console.warn('[DevKalash Auth] JWT_SECRET env var not set; using ephemeral development key for this process.');
-  }
-  return runtimeDevSecret;
+  return runtimeFallbackSecret;
 }
 
 export function signToken(user: AuthUser): string {

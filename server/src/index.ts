@@ -26,8 +26,11 @@ const PORT = Number(process.env.PORT || 5000);
 const DEFAULT_ORIGINS = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  'http://localhost:5174',
+  'http://127.0.0.1:5174',
   'http://localhost:5000',
   'http://127.0.0.1:5000',
+  'https://devkalash.vercel.app',
 ];
 
 const envOrigins = [process.env.CLIENT_URL, process.env.ALLOWED_ORIGINS]
@@ -84,6 +87,21 @@ if (fs.existsSync(clientDistDir)) {
     res.sendFile(path.join(clientDistDir, 'index.html'));
   });
 }
+
+// Global JSON error handler (prevents raw HTML 500 responses on CORS or runtime errors)
+app.use((err: Error & { status?: number; type?: string }, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  console.error('[DevKalash Error]', err);
+  if (err.message && err.message.includes('not allowed by CORS')) {
+    res.status(403).json({ error: err.message });
+    return;
+  }
+  if (err.type === 'entity.parse.failed') {
+    res.status(400).json({ error: 'Invalid JSON request body.' });
+    return;
+  }
+  const status = err.status && err.status >= 400 && err.status < 600 ? err.status : 500;
+  res.status(status).json({ error: err.message || 'Internal server error.' });
+});
 
 app.listen(PORT, () => {
   logEnvStatus();
