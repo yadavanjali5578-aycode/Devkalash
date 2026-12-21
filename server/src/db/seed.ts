@@ -1,3 +1,4 @@
+import '../config/env.js';
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { db, initSchema } from './schema.js';

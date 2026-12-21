@@ -1,9 +1,11 @@
+import './config/env.js';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { logEnvStatus } from './config/env.js';
 import { seedDatabase } from './db/seed.js';
 import authRoutes from './routes/auth.js';
 import productRoutes from './routes/products.js';
@@ -84,5 +86,6 @@ if (fs.existsSync(clientDistDir)) {
 }
 
 app.listen(PORT, () => {
+  logEnvStatus();
   console.log(`DevKalash API server running at http://localhost:${PORT}`);
 });
